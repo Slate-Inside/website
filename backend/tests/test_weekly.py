@@ -3,9 +3,9 @@
 import json
 import unittest
 
-from raye_site import applications as apps
-from raye_site import kits, proposals as pr, tasks as tk, team as tm, verify as vf
-from raye_site import weekly
+from slate_site import applications as apps
+from slate_site import kits, proposals as pr, tasks as tk, team as tm, verify as vf
+from slate_site import weekly
 
 from helpers import Clock, TempDir, make_config
 

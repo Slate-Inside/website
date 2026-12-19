@@ -5,11 +5,11 @@ import json
 import unittest
 import unittest.mock
 
-from raye_site import applications as apps
-from raye_site import kits
-from raye_site import proposals as pr
-from raye_site import tasks as tk
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import kits
+from slate_site import proposals as pr
+from slate_site import tasks as tk
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
@@ -171,7 +171,7 @@ class LevelAndKitTests(Base):
 
     def test_every_linked_page_exists_in_the_handbook(self):
         import os
-        root = os.environ.get("RAYE_HANDBOOK", os.path.join(
+        root = os.environ.get("SLATE_HANDBOOK", os.path.join(
             os.path.dirname(__file__), "..", "..", "..", "handbook"))
         if not os.path.isdir(os.path.join(root, "en")):
             self.skipTest("no handbook next to the website")
@@ -195,7 +195,7 @@ class LevelAndKitTests(Base):
     def test_email_is_from_no_reply_in_the_language_of_the_member(self):
         m = {"discord": "Ana", "email": "ana@example.org", "lang": "fr"}
         msg = kits.email_message("developer", "member", m)
-        self.assertIn("no-reply@rayelinux.com", msg["From"])
+        self.assertIn("no-reply@slateos.invalid", msg["From"])
         self.assertEqual(msg["To"], "ana@example.org")
         self.assertEqual(msg["Content-Language"], "fr")
         body = msg.get_body(("plain",)).get_content()
@@ -254,7 +254,7 @@ class ExistingMembersTests(Base):
         out = self.kits.announce_existing(send=False)
         self.assertEqual(sorted(o["discord"] for o in out), ["dev.one", "fr.one"])
         fr = [o for o in out if o["discord"] == "fr.one"][0]
-        self.assertIn("no-reply@rayelinux.com", fr["from"])
+        self.assertIn("no-reply@slateos.invalid", fr["from"])
         self.assertIn("/fr/", fr["text"])
         self.assertEqual(self.rows("SELECT * FROM kit_mail"), [])
 
@@ -439,8 +439,8 @@ class PanelRouteTests(unittest.TestCase):
     def setUp(self):
         import os
         import threading
-        from raye_site import server as srv
-        from raye_site.store import Store
+        from slate_site import server as srv
+        from slate_site.store import Store
         from test_staff import TOKEN
         self.tmpctx = TempDir()
         tmp = self.tmpctx.__enter__()
@@ -511,7 +511,7 @@ class PanelRouteTests(unittest.TestCase):
 
 class VerificationRouteTests(PanelRouteTests):
     def test_the_verification_section_runs_and_never_declines(self):
-        from raye_site import applications as apps
+        from slate_site import applications as apps
         store = self.app.verifier.store
         ref, _ = store.add({"role": "developer", "lang": "en", "email": "z@mailinator.com",
                             "discord": "zed.dev", "languages": "", "skills": "",
@@ -551,10 +551,10 @@ class TaskReadingTests(unittest.TestCase):
 
     def offer(self):
         return {"title": "A long task", "details": self.LONG, "points": 5, "skill": "developer",
-                "link": "https://www.rayelinux.com/api/team/task?t=x"}
+                "link": "https://www.slateos.invalid/api/team/task?t=x"}
 
     def test_the_page_shows_everything_and_locks_accept_until_read(self):
-        from raye_site import pages
+        from slate_site import pages
         html = pages.render_task("offered", {"title": "A long task", "details": self.LONG + "\nLast line.",
                                              "points": 5}, "en", "tok")
         self.assertIn("Last line.", html)

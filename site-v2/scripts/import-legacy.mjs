@@ -23,7 +23,7 @@ async function visit(relative = "") {
       await cp(path.join(source, name), target);
       const html = await readFile(target, "utf8");
       const other = route.startsWith("/en/") ? "fr" : "en";
-      const alternate = html.match(new RegExp(`<link rel="alternate" hreflang="${other}" href="https://www\\.rayelinux\\.com([^\"]+)"`));
+      const alternate = html.match(new RegExp(`<link rel="alternate" hreflang="${other}" href="https://www\\.slateos\\.invalid([^\"]+)"`));
       if (alternate) languages[route] = alternate[1];
       pages.push({ source: route, destination: `/legacy/${name}` });
     }

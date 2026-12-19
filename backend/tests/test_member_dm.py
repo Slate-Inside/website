@@ -1,14 +1,14 @@
 """Task and Trust Score messages are one short dated line; the details live in the
-/tasks and /trust commands of the Raye Linux bot (DMs and server, only the member's own data)."""
+/tasks and /trust commands of the SlateOS bot (DMs and server, only the member's own data)."""
 
 import sqlite3
 import unittest
 from contextlib import closing
 
-from raye_site import applications as apps
-from raye_site import grants, member_commands, member_dm, task_rules
-from raye_site import tasks as tk
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import grants, member_commands, member_dm, task_rules
+from slate_site import tasks as tk
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
@@ -157,7 +157,7 @@ class NoticeTests(Base):
 class CommandTests(Base):
     def setUp(self):
         super().setUp()
-        from raye_site import task_proof
+        from slate_site import task_proof
         self.proofs = task_proof.Proofs(self.tasks, ai=lambda task, text, ev: None)
         self.proofs.init()
         self.cmd = member_commands.Commands(self.tasks, self.proofs)
@@ -172,14 +172,14 @@ class CommandTests(Base):
 
     def test_a_non_member_gets_the_short_answer(self):
         for view in (self.cmd.tasks_view("999"), self.cmd.trust("999", 0)):
-            self.assertEqual(view["description"], "You are not in the Raye Team.")
+            self.assertEqual(view["description"], "You are not in the Slate Team.")
             self.assertEqual(view["buttons"], [])
             self.assertIsNone(view["select"])
 
     def test_a_revoked_member_is_not_in_the_team(self):
         with self.store._connect() as conn, conn:
             conn.execute("UPDATE members SET status='revoked' WHERE discord='dev.one'")
-        self.assertEqual(self.cmd.tasks_view("111")["description"], "You are not in the Raye Team.")
+        self.assertEqual(self.cmd.tasks_view("111")["description"], "You are not in the Slate Team.")
 
     def test_the_list_is_compact_with_a_select_menu_and_no_numbered_buttons(self):
         self.task(title="Offered thing", details="Long text " * 100, points=12)
@@ -193,7 +193,7 @@ class CommandTests(Base):
         self.assertEqual(view["buttons"], [])
         self.assertEqual(view["select"]["options"][0]["value"], "o1")
         self.assertEqual(view["select"]["options"][0]["description"], "12 pts · Developer")
-        self.assertEqual(view["footer"], "Raye Team · only you see this")
+        self.assertEqual(view["footer"], "Slate Team · only you see this")
 
     def test_the_list_pages_at_five(self):
         for i in range(7):

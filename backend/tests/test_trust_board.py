@@ -1,10 +1,10 @@
-"""The Trust Score board's buttons, answered by Raye Assistant: pages and
+"""The Trust Score board's buttons, answered by Slate Assistant: pages and
 search from board.json, shown only to the person who clicks."""
 
 import json
 import unittest
 
-from raye_site import trust_board as tb
+from slate_site import trust_board as tb
 
 from helpers import TempDir
 

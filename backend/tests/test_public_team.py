@@ -12,8 +12,8 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from helpers import Clock, TempDir, make_config
-from raye_site import server, team_avatars
-from raye_site.store import Store
+from slate_site import server, team_avatars
+from slate_site.store import Store
 
 
 def member(db, name, roles, joined, user=None, probation=0):

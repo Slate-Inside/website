@@ -1,4 +1,4 @@
-"""Reviews of Raye Linux on rayelinux.com: a Raye account is required, the
+"""Reviews of SlateOS on slateos.invalid: a Slate account is required, the
 local AI moderates, and only a review it approved (or a person did) shows."""
 
 import base64
@@ -9,11 +9,11 @@ import unittest
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from raye_site import applications as apps
-from raye_site import reviews as rv
-from raye_site import server as srv
-from raye_site import staff_auth as sa
-from raye_site.store import Store
+from slate_site import applications as apps
+from slate_site import reviews as rv
+from slate_site import server as srv
+from slate_site import staff_auth as sa
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 
@@ -153,7 +153,7 @@ class ReviewHttpTests(unittest.TestCase):
     def sign_in(self, back="/en/reviews/", expect="/en/reviews/"):
         r, _ = self.request("GET", "/api/site/auth/start?return=" + back)
         self.assertEqual(r.status, 302)
-        self.assertIn("account.rayelinux.com/account/site/ticket?state=", r.getheader("Location"))
+        self.assertIn("account.slateos.invalid/account/site/ticket?state=", r.getheader("Location"))
         state = r.getheader("Location").split("state=")[1]
         cookies = "; ".join(c.split(";")[0] for c in r.headers.get_all("Set-Cookie"))
         r, data = self.request("POST", "/api/site/auth/session",
@@ -164,7 +164,7 @@ class ReviewHttpTests(unittest.TestCase):
         return r.getheader("Set-Cookie").split(";")[0]
 
     def post_review(self, cookie, **over):
-        headers = {"Content-Type": "application/json", "Origin": "https://rayelinux.com"}
+        headers = {"Content-Type": "application/json", "Origin": "https://slateos.invalid"}
         if cookie:
             headers["Cookie"] = cookie
         headers.update(over)
@@ -215,7 +215,7 @@ if __name__ == "__main__":
 
 
 def test_unanswered_reviews_are_asked_again(tmp_path):
-    from raye_site import applications, reviews
+    from slate_site import applications, reviews
     store = applications.Store(str(tmp_path / "site.db"))
     store.init()
     calls = []
@@ -231,7 +231,7 @@ def test_unanswered_reviews_are_asked_again(tmp_path):
 
 
 def test_the_ai_decides_on_swearing_and_rechecks_published(tmp_path):
-    from raye_site import applications, reviews
+    from slate_site import applications, reviews
     store = applications.Store(str(tmp_path / "site.db"))
     store.init()
     def ai(text):

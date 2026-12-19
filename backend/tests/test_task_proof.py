@@ -5,14 +5,14 @@ fake costs points, staff can undo it. The AI being down never approves."""
 import json
 import unittest
 
-from raye_site import applications as apps
-from raye_site import task_proof as tp
-from raye_site import tasks as tk
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import task_proof as tp
+from slate_site import tasks as tk
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
-PR = "https://github.com/Raye-Linux/apps/pull/12"
+PR = "https://github.com/Slate-Inside/apps/pull/12"
 GOOD = {"kind": "github-pr", "checked": True, "fake": False, "match": True,
         "title": "Translate the Store page", "note": "merged PR by dev.one"}
 FAKE = {"kind": "github-pr", "checked": True, "fake": True, "match": False,
@@ -231,7 +231,7 @@ class EvidenceTests(unittest.TestCase):
     def test_merged_pr_by_the_member_matches(self):
         ev = self.fetch(PR, self.MEMBER, {"user": {"login": "dev-one"}, "merged": True, "title": "t"})
         self.assertTrue(ev["checked"] and ev["match"] and not ev["fake"])
-        self.assertEqual(self.asked, "https://api.github.com/repos/Raye-Linux/apps/pulls/12")
+        self.assertEqual(self.asked, "https://api.github.com/repos/Slate-Inside/apps/pulls/12")
 
     def test_someone_elses_pr_is_fake(self):
         ev = self.fetch(PR, self.MEMBER, {"user": {"login": "other"}, "merged": True, "title": "t"})
@@ -241,7 +241,7 @@ class EvidenceTests(unittest.TestCase):
         ev = self.fetch(PR, self.MEMBER, {"user": {"login": "dev-one"}, "merged": False, "title": "t"})
         self.assertFalse(ev["match"] or ev["fake"])
 
-    def test_missing_pr_in_the_raye_org_is_fake_elsewhere_unknown(self):
+    def test_missing_pr_in_the_slate_org_is_fake_elsewhere_unknown(self):
         self.assertTrue(self.fetch(PR, self.MEMBER, None, 404)["fake"])
         self.assertFalse(self.fetch("https://github.com/someone/private/pull/1", self.MEMBER,
                                     None, 404)["fake"])
@@ -263,14 +263,14 @@ class PageTests(unittest.TestCase):
     TASK = {"title": "Translate", "details": "", "points": 5, "state": "taken"}
 
     def test_the_accepted_page_asks_for_a_proof_and_says_the_rules_in_both_languages(self):
-        from raye_site import pages
+        from slate_site import pages
         page = pages.render_task("accepted", self.TASK, None, None, "a" * 43)
         for text in ("name=\"link\"", "name=\"shot\"", "name=\"text\"", "multipart/form-data",
                      "local AI", "IA locale", "undo the penalty", "annule la pénalité"):
             self.assertIn(text, page)
 
     def test_every_result_and_error_has_both_languages(self):
-        from raye_site import pages
+        from slate_site import pages
         for key, texts in pages.PROOF_RESULT.items():
             self.assertTrue(texts["fr"] and texts["en"], key)
         for key in ("proof_approved", "proof_review", "proof_penalized", "proof_error", "done"):
@@ -278,7 +278,7 @@ class PageTests(unittest.TestCase):
             self.assertIn(key, pages.TASK_TEXT)
 
     def test_the_form_is_closed_for_a_finished_task(self):
-        from raye_site import pages
+        from slate_site import pages
         page = pages.render_task("done", dict(self.TASK, state="done"), "en", None)
         self.assertNotIn("name=\"link\"", page)
 
@@ -289,8 +289,8 @@ class EndpointTests(unittest.TestCase):
     def setUp(self):
         import http.client
         import threading
-        from raye_site import server as srv
-        from raye_site.store import Store
+        from slate_site import server as srv
+        from slate_site.store import Store
         self.http = http.client
         self.tmpctx = TempDir()
         self.tmp = self.tmpctx.__enter__()

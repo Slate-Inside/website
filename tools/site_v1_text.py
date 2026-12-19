@@ -25,7 +25,7 @@ def L(fr, en):
 # tools/release.json; this one is for the text.
 VERSION = "2.0"
 
-# Every figure the site prints. `version` is the Raye version measured;
+# Every figure the site prints. `version` is the Slate version measured;
 # at launch test_site_v1.py refuses anything that was not measured on 1.0.
 # `machine` is a key of MACHINES. Source: the measures of each machine.
 MEASURES = {
@@ -40,9 +40,9 @@ MEASURES = {
         "name": L("Écran noir au démarrage", "Black screen at startup"),
         "value": L("2,75 à 3 s", "2.75 to 3 s"),
         "version": "0.3", "date": "2026-11-11", "machine": "vm130",
-        "how": L("entre le micrologiciel et l'image de Raye, une capture toutes les 250 ms ; "
+        "how": L("entre le micrologiciel et l'image de Slate, une capture toutes les 250 ms ; "
                  "18,3 s en 0.2",
-                 "between the firmware and the Raye picture, one capture every 250 ms; "
+                 "between the firmware and the Slate picture, one capture every 250 ms; "
                  "18.3 s in 0.2"),
     },
     "install": {
@@ -101,7 +101,7 @@ PAGES = {
                  "name": L("Deux bureaux", "Two desktops")},
     "oldpcs": {"path": L("/vieux-pc/", "/en/old-pcs/"), "name": L("Vieux PC", "Older PCs")},
     "v1": {"path": L("/nouveautes/", "/en/whats-new/"), "name": L("Dans la V1", "What's in V1")},
-    "insider": {"path": L("/insider/", "/en/insider/"), "name": L("Raye Insider", "Raye Insider")},
+    "insider": {"path": L("/insider/", "/en/insider/"), "name": L("Slate Insider", "Slate Insider")},
 }
 
 # the pages about people, the legal pages and the shared ones (roadmap,
@@ -125,7 +125,7 @@ FOOTER = [
 UI = {
     "fr": {
         "skip": "Aller au contenu",
-        "brand_label": "Raye Linux, accueil",
+        "brand_label": "SlateOS, accueil",
         "switch": "English", "switch_lang": "en", "switch_label": "Read this page in English",
         "nav_label": "Pages",
         "download": "Télécharger",
@@ -134,8 +134,8 @@ UI = {
         "limits": "Ce qui manque encore",
         "shot_todo": "Capture à prendre",
         "shot_note": "Emplacement réservé : la capture sera prise sur la version {v}.",
-        "mail": "bonjour@rayelinux.com",
-        "rights": "© 2026 Raye Linux",
+        "mail": "bonjour@slateos.invalid",
+        "rights": "© 2026 SlateOS",
         "measured": "Mesuré le {date}, version {version}, {machine}.",
         "col_measure": "Mesure", "col_value": "Valeur", "col_where": "Machine et date",
         "planned": "prévu",
@@ -143,7 +143,7 @@ UI = {
     },
     "en": {
         "skip": "Skip to content",
-        "brand_label": "Raye Linux, home",
+        "brand_label": "SlateOS, home",
         "switch": "Français", "switch_lang": "fr", "switch_label": "Lire cette page en français",
         "nav_label": "Pages",
         "download": "Download",
@@ -152,8 +152,8 @@ UI = {
         "limits": "What is still missing",
         "shot_todo": "Screenshot to take",
         "shot_note": "Placeholder: this screenshot will be taken on version {v}.",
-        "mail": "bonjour@rayelinux.com",
-        "rights": "© 2026 Raye Linux",
+        "mail": "bonjour@slateos.invalid",
+        "rights": "© 2026 SlateOS",
         "measured": "Measured on {date}, version {version}, {machine}.",
         "col_measure": "Measure", "col_value": "Value", "col_where": "Machine and date",
         "planned": "planned",
@@ -167,16 +167,16 @@ UI = {
 # The text is the alt text of the picture, and on a placeholder it says
 # what the screenshot has to show.
 SHOTS = {
-    "desktop": L("Le bureau de Raye : le menu Démarrer ouvert sur les applications épinglées, "
+    "desktop": L("Le bureau de Slate : le menu Démarrer ouvert sur les applications épinglées, "
                  "au-dessus de la barre des tâches centrée.",
-                 "The Raye desktop: the Start menu open on the pinned apps, above the centered "
+                 "The Slate desktop: the Start menu open on the pinned apps, above the centered "
                  "taskbar."),
     "explorer": L("L'Explorateur de fichiers sur la page Accueil, avec deux onglets ouverts dans "
                   "la barre de titre.",
                   "File Explorer on its Home page, with two tabs open in the title bar."),
-    "update-live": L("Raye Update dans les Paramètres : des mises à jour déjà installées et une "
+    "update-live": L("Slate Update dans les Paramètres : des mises à jour déjà installées et une "
                      "seule marquée « Redémarrage requis ».",
-                     "Raye Update in Settings: updates already installed and a single one marked "
+                     "Slate Update in Settings: updates already installed and a single one marked "
                      "“Restart required”."),
     "start-all": L("Le menu Démarrer sur Toutes les applications, rangées en catégories.",
                    "The Start menu on All apps, sorted into categories."),
@@ -190,9 +190,9 @@ SHOTS = {
                "tuile Ethernet du réseau filaire.",
                "Quick settings opened from the taskbar: network and sound, with the Ethernet "
                "tile of the wired network."),
-    "thispc": L("Ce PC dans l'Explorateur, et la fenêtre Propriétés du lecteur Raye avec l'espace "
+    "thispc": L("Ce PC dans l'Explorateur, et la fenêtre Propriétés du lecteur Slate avec l'espace "
                 "utilisé et libre.",
-                "This PC in File Explorer, and the Properties window of the Raye drive with the "
+                "This PC in File Explorer, and the Properties window of the Slate drive with the "
                 "used and free space."),
     "taskmgr": L("Le Gestionnaire des tâches sur la page Processus, ouvert avec Ctrl+Maj+Échap.",
                  "Task Manager on the Processes page, opened with Ctrl+Shift+Esc."),
@@ -203,21 +203,21 @@ SHOTS = {
     "control": L("Le Panneau de configuration ouvert par Win+R puis control, en vue par "
                  "catégories.",
                  "Control Panel opened with Win+R then control, in the category view."),
-    "regedit": L("L'Éditeur du Registre de Raye sur une clé, avec l'invite de mot de passe "
+    "regedit": L("L'Éditeur du Registre de Slate sur une clé, avec l'invite de mot de passe "
                  "par-dessus avant une écriture système.",
-                 "The Raye Registry Editor on a key, with the password prompt on top before a "
+                 "The Slate Registry Editor on a key, with the password prompt on top before a "
                  "system write."),
     "calendar": L("L'horloge de la barre ouverte sur le mois, et un rappel du Calendrier affiché "
                   "en notification.",
                   "The taskbar clock opened on the month, and a Calendar reminder shown as a "
                   "notification."),
-    "store": L("Le Raye Store pendant l'installation d'une appli, avec la progression et le "
+    "store": L("Le Slate Store pendant l'installation d'une appli, avec la progression et le "
                "bouton Annuler.",
-               "The Raye Store while an app installs, with the progress and the Cancel "
+               "The Slate Store while an app installs, with the progress and the Cancel "
                "button."),
-    "lock": L("L'écran de verrouillage de Raye, avec l'heure, la date et le champ du mot de "
+    "lock": L("L'écran de verrouillage de Slate, avec l'heure, la date et le champ du mot de "
               "passe.",
-              "The Raye lock screen, with the time, the date and the password field."),
+              "The Slate lock screen, with the time, the date and the password field."),
     "exe-setup": L("L'installateur d'un programme Windows ouvert d'un double-clic sur son "
                    "fichier .exe, en cours d'installation.",
                    "The installer of a Windows program opened by double-clicking its .exe file, "
@@ -226,20 +226,20 @@ SHOTS = {
                    "ouvert sur le bureau.",
                    "The same Windows program in the Start menu after it installed, then open on "
                    "the desktop."),
-    "exe-native": L("Raye qui propose la version pour Raye d'un programme au double-clic sur son "
+    "exe-native": L("Slate qui propose la version pour Slate d'un programme au double-clic sur son "
                     "installateur Windows.",
-                    "Raye offering the Raye version of a program when its Windows installer is "
+                    "Slate offering the Slate version of a program when its Windows installer is "
                     "double-clicked."),
-    "update-boot": L("L'écran du redémarrage : l'œil de Raye, l'anneau et « Installation des "
+    "update-boot": L("L'écran du redémarrage : le logo de SlateOS, l'anneau et « Installation des "
                      "mises à jour » avec le pourcentage.",
-                     "The restart screen: the Raye eye, the ring and “Installing updates” with "
+                     "The restart screen: the SlateOS logo, the ring and “Installing updates” with "
                      "the percentage."),
     "restore": L("Points de restauration avec la paire « Avant les mises à jour » et « Après les "
                  "mises à jour ».",
                  "Restore points with the “Before updates” and “After updates” pair."),
-    "uac": L("L'invite de mot de passe : l'écran assombri, « Éditeur vérifié : Raye Linux », "
+    "uac": L("L'invite de mot de passe : l'écran assombri, « Éditeur vérifié : SlateOS », "
              "Oui et Non.",
-             "The password prompt: the dimmed screen, “Verified publisher: Raye Linux”, Yes and "
+             "The password prompt: the dimmed screen, “Verified publisher: SlateOS”, Yes and "
              "No."),
     "recovery-key": L("La fenêtre de la clé de récupération à la première connexion, la clé "
                       "elle-même floutée.",
@@ -249,17 +249,17 @@ SHOTS = {
                     "réglette qui partage le disque.",
                     "The installer's Disk page on “Install alongside Windows”, with the slider "
                     "that splits the disk."),
-    "setup-encrypt": L("La page Disque de l'installateur, case « Chiffrer le système Raye » cochée, "
+    "setup-encrypt": L("La page Disque de l'installateur, case « Chiffrer le système Slate » cochée, "
                        "avec les deux champs du mot de passe du disque.",
-                       "The installer's Disk page, “Encrypt the Raye system” ticked, with the two "
+                       "The installer's Disk page, “Encrypt the Slate system” ticked, with the two "
                        "disk password fields."),
     "setup-summary": L("Le résumé « Prêt pour l'installation » de l'installateur, avec le bandeau rouge qui "
                        "dit ce qui sera effacé.",
                        "The installer's “Ready to install” summary, with the red banner that "
                        "says what will be erased."),
-    "boot-menu": L("Le menu de démarrage avec deux choix, Raye Linux et Windows, et le compte à "
+    "boot-menu": L("Le menu de démarrage avec deux choix, SlateOS et Windows, et le compte à "
                    "rebours.",
-                   "The startup menu with two choices, Raye Linux and Windows, and the "
+                   "The startup menu with two choices, SlateOS and Windows, and the "
                    "countdown."),
 }
 
@@ -279,19 +279,19 @@ def H(key, fr, en):
 # ---------------------------------------------------------------- home
 
 HOME = {
-    "title": L("Raye Linux · Le bureau de Windows 11, gratuit, sur un autre système",
-               "Raye Linux · The Windows 11 desktop, free, on another system"),
-    "description": L("Raye Linux est un système gratuit pour PC qui reprend la disposition de "
+    "title": L("SlateOS · Le bureau de Windows 11, gratuit, sur un autre système",
+               "SlateOS · The Windows 11 desktop, free, on another system"),
+    "description": L("SlateOS est un système gratuit pour PC qui reprend la disposition de "
                      "Windows 11. Chaque chiffre de ce site porte sa machine et sa date.",
-                     "Raye Linux is a free system for PCs that keeps the Windows 11 layout. Every "
+                     "SlateOS is a free system for PCs that keeps the Windows 11 layout. Every "
                      "figure on this site comes with its machine and its date."),
     "h1": L("Le bureau de Windows 11, sur un système qui n'en est pas un.",
             "The Windows 11 desktop, on a system that isn't Windows."),
-    "lede": L("Raye Linux est gratuit et s'installe sur un PC ordinaire. Démarrer est au milieu de "
+    "lede": L("SlateOS est gratuit et s'installe sur un PC ordinaire. Démarrer est au milieu de "
               "la barre, <kbd>Win</kbd>+<kbd>E</kbd> ouvre l'Explorateur, "
               "<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Échap</kbd> le Gestionnaire des tâches. "
               "Dessous, ce n'est pas Windows, et ce site dit ce que ça change.",
-              "Raye Linux is free and installs on an ordinary PC. Start sits in the middle of the "
+              "SlateOS is free and installs on an ordinary PC. Start sits in the middle of the "
               "taskbar, <kbd>Win</kbd>+<kbd>E</kbd> opens File Explorer, "
               "<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> opens Task Manager. Underneath, it "
               "isn't Windows, and this site tells you what that changes."),
@@ -315,31 +315,31 @@ HOME = {
             "Windows."),
           L("L'Explorateur avec ses onglets, Ce PC et les Propriétés d'un lecteur.",
             "File Explorer with its tabs, This PC and a drive's Properties."),
-          L("Un Panneau de configuration et un Éditeur du Registre, ceux de Raye.",
-            "A Control Panel and a Registry Editor, Raye's own."),
+          L("Un Panneau de configuration et un Éditeur du Registre, ceux de Slate.",
+            "A Control Panel and a Registry Editor, Slate's own."),
           L("Un fichier .exe qui se lance d'un double-clic.",
             "An .exe file that starts with a double-click.")],
          L("Ce qui est différent", "What is different"),
-         [L("Il n'y a pas de lecteur « C: ». Le disque s'appelle Raye ; s'il y a une partition "
+         [L("Il n'y a pas de lecteur « C: ». Le disque s'appelle Slate ; s'il y a une partition "
             "Windows, elle s'appelle Windows.",
-            "There is no “C:” drive. The disk is called Raye; a Windows partition, if there is "
+            "There is no “C:” drive. The disk is called Slate; a Windows partition, if there is "
             "one, is called Windows."),
           L("Les mises à jour qui n'ont pas besoin d'un redémarrage s'installent pendant que vous "
             "travaillez. Les autres attendent que vous choisissiez « Mettre à jour et "
             "redémarrer ».",
             "Updates that don't need a restart install while you work. The others wait until "
             "you choose “Update and restart”."),
-          L("Les applis viennent du Raye Store plutôt que d'un .exe trouvé sur le web, même si "
+          L("Les applis viennent du Slate Store plutôt que d'un .exe trouvé sur le web, même si "
             "le .exe reste possible.",
-            "Apps come from the Raye Store rather than an .exe found on the web, though the .exe "
+            "Apps come from the Slate Store rather than an .exe found on the web, though the .exe "
             "still works."),
           L("Certains programmes Windows ne marchent pas, et les jeux protégés par un "
             "anti-triche du noyau de Windows ne marchent pas du tout.",
             "Some Windows programs don't run, and games protected by a Windows kernel "
             "anti-cheat don't run at all."),
-          L("Quand un programme existe aussi pour Raye, comme Discord ou Steam, Raye vous "
+          L("Quand un programme existe aussi pour Slate, comme Discord ou Steam, Slate vous "
             "propose cette version-là plutôt que celle de Windows.",
-            "When a program also exists for Raye, such as Discord or Steam, Raye offers you "
+            "When a program also exists for Slate, such as Discord or Steam, Slate offers you "
             "that version rather than the Windows one.")]),
         ("shot", "explorer"),
         H("numbers", "Trois mesures, et leurs limites", "Three measurements, and their limits"),
@@ -357,9 +357,9 @@ HOME = {
         H("start", "Par où commencer", "Where to start"),
         ("path", [
             ("desktop", L("Ce qui vous attend à l'écran : Démarrer, la barre, l'Explorateur, et "
-                          "chaque appli de Raye.",
+                          "chaque appli de Slate.",
                           "What you'll see on screen: Start, the taskbar, File Explorer, and "
-                          "each Raye app.")),
+                          "each Slate app.")),
             ("windows", L("Est-ce que mes programmes Windows vont marcher ? Ce que je sais, et ce "
                           "que je ne sais pas encore.",
                           "Will my Windows programs run? What I know, and what I don't know "
@@ -368,19 +368,19 @@ HOME = {
                         "ce qui ne marche pas.",
                         "Steam, the Windows layer for games, and anti-cheat: what runs, what "
                         "doesn't.")),
-            ("hardware", L("Ce qu'il faut comme PC, et sur quoi Raye a été essayé.",
-                           "What kind of PC you need, and what Raye was tried on.")),
+            ("hardware", L("Ce qu'il faut comme PC, et sur quoi Slate a été essayé.",
+                           "What kind of PC you need, and what Slate was tried on.")),
             ("install", L("La clé USB, l'installateur étape par étape, et Windows à côté.",
                           "The USB stick, the installer step by step, and Windows alongside.")),
             ("v1", L("Ce que contient la version {v}, et ce qui est encore en cours.",
                      "What version {v} contains, and what is still in progress.")),
         ]),
         ("note",
-         L("Pourquoi je fais Raye", "Why I make Raye"),
-         [L("Je fais Raye pour qu'on puisse changer de système sans réapprendre son ordinateur. "
+         L("Pourquoi je fais Slate", "Why I make Slate"),
+         [L("Je fais Slate pour qu'on puisse changer de système sans réapprendre son ordinateur. "
             "La barre des tâches, Démarrer et les Paramètres doivent être là où la main va déjà. "
             "Quand ce n'est pas le cas, dites-le-moi.",
-            "I make Raye so that changing systems doesn't mean learning your computer all over "
+            "I make Slate so that changing systems doesn't mean learning your computer all over "
             "again. The taskbar, Start and Settings should be where your hand already goes. When "
             "they aren't, tell me."),
            L("La première image de travail date du 30 octobre 2026. Entre elle et cette version, "
@@ -402,15 +402,15 @@ HOME = {
 
 DESKTOP = {
     "eyebrow": L("Découvrir", "Look around"),
-    "h1": L("Le bureau et les applis de Raye", "The Raye desktop and apps"),
+    "h1": L("Le bureau et les applis de Slate", "The Slate desktop and apps"),
     "description": L("La barre des tâches, Démarrer, les raccourcis, l'Explorateur et les autres "
-                     "applis de Raye : ce qu'elles font, et ce qui leur manque.",
-                     "The taskbar, Start, the shortcuts, File Explorer and the other Raye apps: "
+                     "applis de Slate : ce qu'elles font, et ce qui leur manque.",
+                     "The taskbar, Start, the shortcuts, File Explorer and the other Slate apps: "
                      "what they do, and what they still lack."),
-    "lede": L("J'ai essayé chaque chose décrite ici dans une session de Raye, pas seulement lu le "
+    "lede": L("J'ai essayé chaque chose décrite ici dans une session de Slate, pas seulement lu le "
               "code. Quand je connais un défaut, ou que je n'ai pas fini d'essayer, c'est écrit "
               "juste en dessous.",
-              "I tried everything described here in a Raye session, not just read the code. When "
+              "I tried everything described here in a Slate session, not just read the code. When "
               "I know of a flaw, or haven't finished trying something, it's written right below "
               "it."),
     "next": "windows",
@@ -487,10 +487,10 @@ DESKTOP = {
           "Folders open in tabs, in the title bar, and the address bar also searches. A drive's "
           "Properties give the used and free space to the byte, with a Clean up button to make "
           "room."),
-        P("Il n'y a pas de lettres de lecteur. Dans Ce PC, le disque du système s'appelle Raye, "
+        P("Il n'y a pas de lettres de lecteur. Dans Ce PC, le disque du système s'appelle Slate, "
           "et une partition Windows s'appelle Windows. C'est un choix : une lettre ne dit rien "
           "de ce qu'il y a dessus.",
-          "There are no drive letters. In This PC the system disk is called Raye, and a Windows "
+          "There are no drive letters. In This PC the system disk is called Slate, and a Windows "
           "partition is called Windows. It's a choice: a letter says nothing about what's on "
           "the drive."),
         ("shot", "thispc"),
@@ -524,9 +524,9 @@ DESKTOP = {
         H("settings", "Les Paramètres", "Settings"),
         P("Une seule fenêtre, la liste des catégories à gauche. On y choisit l'écran principal, "
           "les mises à jour, les pilotes. Quand une page de Windows n'a pas d'équivalent dans "
-          "Raye, elle le dit et renvoie au manuel plutôt que de rester vide.",
+          "Slate, elle le dit et renvoie au manuel plutôt que de rester vide.",
           "One window, the list of categories on the left. That's where you pick the main "
-          "screen, updates, drivers. When a Windows page has no counterpart in Raye, it says so "
+          "screen, updates, drivers. When a Windows page has no counterpart in Slate, it says so "
           "and points to the handbook instead of staying empty."),
         ("shot", "settings"),
         limits(L("Dans Applications installées, le menu « … » s'affiche transparent.",
@@ -540,13 +540,13 @@ DESKTOP = {
           "<kbd>Win</kbd>+<kbd>R</kbd>, <code>control</code>: Control Panel, by category. "
           "“Change the background” opens the right page of Settings."),
         ("shot", "control"),
-        P("<kbd>Win</kbd>+<kbd>R</kbd>, <code>regedit</code> : l'Éditeur du Registre de Raye. "
-          "Raye n'a pas de registre ; l'éditeur montre ses vrais fichiers de réglages sous la "
+        P("<kbd>Win</kbd>+<kbd>R</kbd>, <code>regedit</code> : l'Éditeur du Registre de Slate. "
+          "Slate n'a pas de registre ; l'éditeur montre ses vrais fichiers de réglages sous la "
           "forme d'un arbre, HKEY_CURRENT_USER pour les vôtres, HKEY_LOCAL_MACHINE pour ceux du "
           "système. Écrire dans le système demande votre mot de passe, une copie est faite "
           "avant chaque écriture, et Édition, Annuler remet le fichier exactement comme il "
           "était.",
-          "<kbd>Win</kbd>+<kbd>R</kbd>, <code>regedit</code>: the Raye Registry Editor. Raye "
+          "<kbd>Win</kbd>+<kbd>R</kbd>, <code>regedit</code>: the Slate Registry Editor. Slate "
           "has no registry; the editor shows its real settings files as a tree, "
           "HKEY_CURRENT_USER for yours, HKEY_LOCAL_MACHINE for the system's. Writing to the "
           "system asks for your password, a copy is made before every write, and Edit, Undo "
@@ -559,9 +559,9 @@ DESKTOP = {
                  "pendant cinq minutes sans le redemander.",
                  "Once you've typed your password, the editor can write to the system for five "
                  "minutes without asking again."),
-               L("Un fichier de réglages d'une appli de Raye modifié ici n'est plus remplacé par "
+               L("Un fichier de réglages d'une appli de Slate modifié ici n'est plus remplacé par "
                  "les mises à jour suivantes de cette appli.",
-                 "A settings file of a Raye app changed here is no longer replaced by that app's "
+                 "A settings file of a Slate app changed here is no longer replaced by that app's "
                  "later updates.")),
         H("calendar", "Le Calendrier", "Calendar"),
         P("Créez un événement, fermez la fenêtre : entre deux rappels, aucun programme du "
@@ -581,11 +581,11 @@ DESKTOP = {
                  "rappels sur 24 heures.",
                  "In English, dates are still in the French order, and reminder times on a "
                  "24-hour clock.")),
-        H("store", "Le Raye Store", "The Raye Store"),
-        P("Les applis de Flathub et celles de Raye, au même endroit. Pendant une installation, "
+        H("store", "Le Slate Store", "The Slate Store"),
+        P("Les applis de Flathub et celles de Slate, au même endroit. Pendant une installation, "
           "vous voyez la progression et pouvez annuler ; ensuite, Ouvrir et Désinstaller. Une "
           "appli proposée par deux sources n'apparaît qu'une fois.",
-          "Apps from Flathub and Raye's own, in one place. While an app installs you see the "
+          "Apps from Flathub and Slate's own, in one place. While an app installs you see the "
           "progress and can cancel; afterwards, Open and Uninstall. An app offered by two "
           "sources shows up once."),
         ("shot", "store"),
@@ -597,12 +597,12 @@ DESKTOP = {
         ("shot", "lock"),
         limits(L("L'image de compte n'est pas la même à la connexion et au verrouillage.",
                  "The account picture is not the same at sign-in and on the lock screen.")),
-        H("unfinished", "Ce qui n'a pas encore la forme de Raye",
-          "What doesn't have Raye's shape yet"),
+        H("unfinished", "Ce qui n'a pas encore la forme de Slate",
+          "What doesn't have Slate's shape yet"),
         P("Le terminal, l'outil de capture d'écran et quelques boîtes de dialogue ont les "
-          "couleurs de Raye, mais pas encore sa forme. Il n'y a pas d'appli Bloc-notes : "
+          "couleurs de Slate, mais pas encore sa forme. Il n'y a pas d'appli Bloc-notes : "
           "<code>notepad</code> ouvre l'éditeur de texte.",
-          "The terminal, the screenshot tool and a few dialogs wear Raye's colors, but not its "
+          "The terminal, the screenshot tool and a few dialogs wear Slate's colors, but not its "
           "shape yet. There is no Notepad app: <code>notepad</code> opens the text editor."),
     ],
 }
@@ -610,9 +610,9 @@ DESKTOP = {
 WINDOWS = {
     "eyebrow": L("Découvrir", "Look around"),
     "h1": L("Vos programmes Windows", "Your Windows programs"),
-    "description": L("Ce qui se passe quand on ouvre un .exe sur Raye Linux, ce qui manque encore, "
+    "description": L("Ce qui se passe quand on ouvre un .exe sur SlateOS, ce qui manque encore, "
                      "et les jeux qui ne marcheront pas.",
-                     "What happens when you open an .exe on Raye Linux, what is still missing, "
+                     "What happens when you open an .exe on SlateOS, what is still missing, "
                      "and the games that won't run."),
     "lede": L("Un double-clic sur un fichier .exe lance son installateur, sans rien à préparer "
               "avant. Ce qui se passe ensuite dépend du programme, et je n'ai pas encore de liste "
@@ -626,10 +626,10 @@ WINDOWS = {
         P("Double-cliquez sur un fichier .exe ou .msi : il s'ouvre. Il n'y a rien à installer "
           "avant, et pas de question. L'installateur du programme fait son travail et ajoute "
           "son entrée au menu Démarrer, d'où le programme se lance ensuite comme une appli de "
-          "Raye.",
+          "Slate.",
           "Double-click an .exe or .msi file: it opens. There is nothing to install first, and "
           "no question. The program's installer does its job and adds an entry to the Start "
-          "menu, and the program then starts from there like a Raye app."),
+          "menu, and the program then starts from there like a Slate app."),
         ("shot", "exe-setup"),
         P("Chaque programme a son propre espace, si bien qu'un programme qui se comporte mal ne "
           "casse pas les autres. Cet espace se prépare en arrière-plan environ deux minutes "
@@ -641,20 +641,20 @@ WINDOWS = {
           "sign-in, and again after some updates: 26 seconds of work, using up to 3 GB of "
           "memory meanwhile, measured on the test machine."),
         ("shot", "exe-start"),
-        H("native", "Quand il existe une version pour Raye", "When there is a Raye version"),
-        P("Certains programmes existent aussi pour Raye, comme Discord ou Steam. Si vous "
-          "double-cliquez sur leur installateur Windows, Raye vous propose plutôt cette "
-          "version-là, faite pour Raye, qui n'a pas besoin de la couche Windows.",
-          "Some programs also exist for Raye, such as Discord or Steam. If you double-click "
-          "their Windows installer, Raye offers you that version instead, made for Raye, which "
+        H("native", "Quand il existe une version pour Slate", "When there is a Slate version"),
+        P("Certains programmes existent aussi pour Slate, comme Discord ou Steam. Si vous "
+          "double-cliquez sur leur installateur Windows, Slate vous propose plutôt cette "
+          "version-là, faite pour Slate, qui n'a pas besoin de la couche Windows.",
+          "Some programs also exist for Slate, such as Discord or Steam. If you double-click "
+          "their Windows installer, Slate offers you that version instead, made for Slate, which "
           "doesn't need the Windows layer."),
         ("shot", "exe-native"),
         H("missing", "Ce qui manque, et pourquoi certains programmes ne démarrent pas",
           "What's missing, and why some programs don't start"),
-        P("Voici ce que la couche Windows de Raye apporte d'elle-même, et ce qui lui manque "
+        P("Voici ce que la couche Windows de Slate apporte d'elle-même, et ce qui lui manque "
           "encore. C'est ce qui manque, le plus souvent, qui explique qu'un programme ne démarre "
           "pas.",
-          "Here is what Raye's Windows layer brings by itself, and what it still lacks. What's "
+          "Here is what Slate's Windows layer brings by itself, and what it still lacks. What's "
           "missing is, most of the time, why a program doesn't start."),
         ("list", [
             L("<strong>Direct3D vers Vulkan est inclus</strong> (DXVK et VKD3D-Proton) : les "
@@ -669,10 +669,10 @@ WINDOWS = {
               "Tahoma…) are replaced by fonts of the same size, so windows keep their layout. "
               "The original Windows fonts are not included: some text can look a little different."),
             L("<strong>Ce qui manque encore</strong> : le .NET Framework d’origine de Windows "
-              "(Raye en fournit une version libre, qui suffit à la plupart des programmes) et le "
+              "(Slate en fournit une version libre, qui suffit à la plupart des programmes) et le "
               "moteur web WebView2 d'Edge. Les programmes qui exigent l'un ou l'autre ne "
               "démarrent pas encore.",
-              "<strong>What's still missing</strong>: the original .NET Framework of Windows (Raye ships "
+              "<strong>What's still missing</strong>: the original .NET Framework of Windows (Slate ships "
               "a free version that most programs are happy with) and Edge's WebView2 web engine. "
               "Programs that require either one don't start yet."),
         ]),
@@ -690,17 +690,17 @@ WINDOWS = {
           "allow Linux, and today they don't. Roblox doesn't start either: its anti-cheat "
           "refuses the Windows layer."),
         P("Je n'ai lancé aucun autre jeu sur un PC qui a une vraie carte graphique, donc je ne "
-          "publie rien sur eux. Steam s'installe depuis le Raye Store, en version pour Raye.",
+          "publie rien sur eux. Steam s'installe depuis le Slate Store, en version pour Slate.",
           "I haven't started any other game on a PC with a real graphics card, so I don't "
-          "publish anything about them. Steam installs from the Raye Store, as a Raye "
+          "publish anything about them. Steam installs from the Slate Store, as a Slate "
           "version."),
         H("report", "Si un programme ne marche pas", "If a program doesn't work"),
         P("Écrivez-moi son nom et sa version, ce que vous avez fait et ce qui s'est passé, à "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>. La liste des "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. La liste des "
           "programmes qu'on me signale, c'est ce qui décide de l'ordre dans lequel je règle les "
           "choses.",
           "Send me its name and version, what you did and what happened, at "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>. The list of "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. The list of "
           "programs people report is what sets the order I fix things in."),
     ],
 }
@@ -708,9 +708,9 @@ WINDOWS = {
 UPDATES = {
     "eyebrow": L("Découvrir", "Look around"),
     "h1": L("Les mises à jour", "Updates"),
-    "description": L("Comment Raye Linux se met à jour : ce qui s'installe pendant que vous "
+    "description": L("Comment SlateOS se met à jour : ce qui s'installe pendant que vous "
                      "travaillez, ce qui attend le redémarrage, et les points de restauration.",
-                     "How Raye Linux updates: what installs while you work, what waits for the "
+                     "How SlateOS updates: what installs while you work, what waits for the "
                      "restart, and the restore points."),
     "lede": L("Le 11 novembre 2026, trois mises à jour sont arrivées sur la machine de test. Le "
               "Store et le Calendrier se sont installés pendant que la session était ouverte ; "
@@ -738,13 +738,13 @@ UPDATES = {
         H("restart", "Le redémarrage", "The restart"),
         P("Ce qui attend s'installe quand vous choisissez « Mettre à jour et redémarrer », dans "
           "Démarrer, dans la notification ou dans les Paramètres. Un redémarrage ordinaire "
-          "n'installe rien, et Raye ne redémarre pas de lui-même, sauf si vous lui avez demandé de le faire en dehors de vos heures d'activité. Pendant l'installation, "
-          "l'image de Raye montre un anneau et « Installation des mises à jour » avec le "
+          "n'installe rien, et Slate ne redémarre pas de lui-même, sauf si vous lui avez demandé de le faire en dehors de vos heures d'activité. Pendant l'installation, "
+          "l'image de Slate montre un anneau et « Installation des mises à jour » avec le "
           "pourcentage. Pour le thème du bureau, il s'est écoulé {m:restart} entre l'image de "
           "démarrage et l'écran de connexion sur la machine de test.",
           "What waits installs when you choose “Update and restart”, in Start, in the "
-          "notification or in Settings. An ordinary restart installs nothing, and Raye doesn't "
-          "restart on its own unless you asked it to outside your active hours. While it installs, the Raye picture shows a ring and "
+          "notification or in Settings. An ordinary restart installs nothing, and Slate doesn't "
+          "restart on its own unless you asked it to outside your active hours. While it installs, the Slate picture shows a ring and "
           "“Installing updates” with the percentage. For the desktop theme, {m:restart} passed "
           "between the startup picture and the sign-in screen on the test machine."),
         ("shot", "update-boot"),
@@ -756,8 +756,8 @@ UPDATES = {
                  "proposent pas encore « Mettre à jour et redémarrer ».",
                  "The lock screen and <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd> don't offer "
                  "“Update and restart” yet.")),
-        H("when", "Quand Raye télécharge, et quand il attend",
-          "When Raye downloads, and when it waits"),
+        H("when", "Quand Slate télécharge, et quand il attend",
+          "When Slate downloads, and when it waits"),
         P("Les mises à jour se téléchargent en arrière-plan et attendent quand votre portable "
           "est sur batterie sous 40 %, sur une connexion limitée ou en train de jouer. Vous "
           "pouvez tout mettre en pause d'une à cinq semaines, sauf la sécurité. Chercher et "
@@ -771,10 +771,10 @@ UPDATES = {
                  "rien.",
                  "Below 40% battery, “Install now” does nothing, and shows nothing.")),
         H("restore", "Les points de restauration", "Restore points"),
-        P("Avant et après chaque installation de mises à jour, Raye prend un point de "
+        P("Avant et après chaque installation de mises à jour, Slate prend un point de "
           "restauration du système, et les plus anciens partent seuls. Vous pouvez aussi en "
           "créer un dans Paramètres, Récupération.",
-          "Before and after every update, Raye takes a restore point of the system, and the "
+          "Before and after every update, Slate takes a restore point of the system, and the "
           "oldest go by themselves. You can also make one in Settings, Recovery."),
         ("shot", "restore"),
         limits(L("Revenir au point « Avant les mises à jour » réinstalle ces mêmes mises à jour "
@@ -794,21 +794,21 @@ UPDATES = {
                  "démarrage.",
                  "You can't yet start from an earlier state through the startup menu.")),
         H("source", "D'où viennent les mises à jour", "Where updates come from"),
-        P("Les paquets de Raye viennent de <code>dl.rayelinux.com</code> et de "
-          "<code>raye-linux.github.io/packages</code>, deux copies identiques fichier par "
+        P("Les paquets de Slate viennent de <code>dl.slateos.invalid</code> et de "
+          "<code>slate-inside.github.io/packages</code>, deux copies identiques fichier par "
           "fichier, signées par la clé dont l'empreinte est "
-          "<code>EA73 69D4 C3A3 10B2 DF3D FC16 D3AA 2E62 5DDE 161E</code>. Firefox vient de "
+          "<code>3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1</code>. Firefox vient de "
           "Mozilla, et le reste du système des serveurs du système de base ; si le principal ne "
-          "répond plus, Raye passe tout seul à deux autres.",
-          "Raye's packages come from <code>dl.rayelinux.com</code> and "
-          "<code>raye-linux.github.io/packages</code>, two copies identical file by file, signed "
+          "répond plus, Slate passe tout seul à deux autres.",
+          "Slate's packages come from <code>dl.slateos.invalid</code> and "
+          "<code>slate-inside.github.io/packages</code>, two copies identical file by file, signed "
           "by the key whose fingerprint is "
-          "<code>EA73 69D4 C3A3 10B2 DF3D FC16 D3AA 2E62 5DDE 161E</code>. Firefox comes from "
+          "<code>3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1</code>. Firefox comes from "
           "Mozilla, and the rest of the system from the base system's servers; if the main one "
-          "stops answering, Raye moves to two others by itself."),
-        limits(L("Sans connexion, Raye Update dit qu'il n'a pas pu vérifier : il n'a pas joint "
+          "stops answering, Slate moves to two others by itself."),
+        limits(L("Sans connexion, Slate Update dit qu'il n'a pas pu vérifier : il n'a pas joint "
                  "les serveurs, rien n'est cassé.",
-                 "Without a connection, Raye Update says it could not check: it didn't reach "
+                 "Without a connection, Slate Update says it could not check: it didn't reach "
                  "the servers, nothing is broken.")),
     ],
 }
@@ -817,10 +817,10 @@ SECURITY = {
     "eyebrow": L("Découvrir", "Look around"),
     "h1": L("Sécurité et vie privée", "Security and privacy"),
     "description": L("Secure Boot, le disque chiffré ouvert par la puce TPM, la clé de "
-                     "récupération, l'invite de mot de passe, et ce que Raye Linux envoie sur "
+                     "récupération, l'invite de mot de passe, et ce que SlateOS envoie sur "
                      "Internet.",
                      "Secure Boot, the encrypted disk opened by the TPM chip, the recovery key, "
-                     "the password prompt, and what Raye Linux sends over the Internet."),
+                     "the password prompt, and what SlateOS sends over the Internet."),
     "lede": L("Sur un PC qui a une puce TPM, vous ne tapez qu'un mot de passe au démarrage, celui "
               "de votre compte, et pourtant le disque est chiffré. Voici ce que ça protège, et ce "
               "que ça ne protège pas.",
@@ -830,36 +830,36 @@ SECURITY = {
     "next": "hardware",
     "blocks": [
         H("secureboot", "Secure Boot", "Secure Boot"),
-        P("Raye démarre avec Secure Boot activé et les clés que la plupart des PC ont d'usine : "
+        P("Slate démarre avec Secure Boot activé et les clés que la plupart des PC ont d'usine : "
           "sur la machine de test, je n'ai rien eu à changer dans le micrologiciel. Certains PC, "
           "souvent vendus comme « Secured-core », n'acceptent d'office que Windows ; il faut "
           "alors autoriser, dans les réglages du micrologiciel, les clés dites « tierces » "
-          "(third-party). Si votre PC refuse quand même de démarrer Raye, écrivez-moi son "
+          "(third-party). Si votre PC refuse quand même de démarrer Slate, écrivez-moi son "
           "modèle.",
-          "Raye starts with Secure Boot turned on and the keys most PCs ship with: on the test "
+          "Slate starts with Secure Boot turned on and the keys most PCs ship with: on the test "
           "machine, I didn't have to change anything in the firmware. Some PCs, often sold as "
           "“Secured-core”, only accept Windows out of the box; you then have to allow the "
           "so-called “third-party” keys in the firmware settings. If your PC still refuses to "
-          "start Raye, send me its model."),
+          "start Slate, send me its model."),
         H("encryption", "Le disque chiffré", "The encrypted disk"),
-        P("Si vous cochez « Chiffrer le système Raye » sur la page Disque de l'installateur, vous "
+        P("Si vous cochez « Chiffrer le système Slate » sur la page Disque de l'installateur, vous "
           "choisissez un mot de passe du disque, et tout le système est chiffré. Retiré du PC et "
           "branché ailleurs, le disque ne se lit pas sans ce mot de passe ou la clé de "
           "récupération.",
-          "If you tick “Encrypt the Raye system” on the installer's Disk page, you pick a disk "
+          "If you tick “Encrypt the Slate system” on the installer's Disk page, you pick a disk "
           "password, and the whole system is encrypted. Taken out of the PC and plugged in "
           "elsewhere, the disk can't be read without that password or the recovery key."),
         ("shot", "setup-encrypt"),
         P("Sur un PC qui a une puce TPM, c'est elle qui ouvre le disque au démarrage. Sur ce "
           "PC-là, c'est donc le mot de passe de votre compte qui protège vos fichiers, comme "
           "avec BitLocker. La puce ne surveille que les réglages de Secure Boot : s'ils "
-          "changent, ou si le disque est mis dans un autre PC, Raye redemande le mot de passe "
+          "changent, ou si le disque est mis dans un autre PC, Slate redemande le mot de passe "
           "du disque. D'autres changements dans le démarrage ne le redemandent pas. Sans puce "
           "TPM, le mot de passe du disque est demandé à chaque démarrage.",
           "On a PC with a TPM chip, the chip opens the disk at startup. On that PC, your "
           "account password is therefore what protects your files, as with BitLocker. The chip "
           "only watches the Secure Boot settings: if they change, or the disk is put in another "
-          "PC, Raye asks for the disk password again. Other changes in the startup don't ask "
+          "PC, Slate asks for the disk password again. Other changes in the startup don't ask "
           "for it. Without a TPM chip, the disk password is asked at every startup."),
         P("Je l'ai essayé une fois sur la machine de test : une mise à jour du micrologiciel qui "
           "révoque d'anciennes clés de démarrage, et le disque s'est ouvert seul après. Si une "
@@ -880,11 +880,11 @@ SECURITY = {
         ("shot", "recovery-key"),
         H("prompt", "Le mot de passe avant qu'une appli change le système",
           "The password before an app changes the system"),
-        P("Quand une appli veut modifier le système, l'écran s'assombrit et Raye demande votre "
+        P("Quand une appli veut modifier le système, l'écran s'assombrit et Slate demande votre "
           "mot de passe, avec le nom de l'éditeur, comme sous Windows 11. L'invite n'expire "
           "pas : sur un compte standard, vous avez le temps d'aller demander le mot de passe à "
           "l'administrateur du PC. Les mises à jour, elles, s'installent sans le demander.",
-          "When an app wants to change the system, the screen dims and Raye asks for your "
+          "When an app wants to change the system, the screen dims and Slate asks for your "
           "password, with the publisher's name, as in Windows 11. The prompt doesn't time out: "
           "on a standard account, you have time to go and ask the PC's administrator for the "
           "password. Updates, on the other hand, install without asking for it."),
@@ -892,37 +892,37 @@ SECURITY = {
         limits(L("L'invite nomme parfois le programme technique plutôt que l'appli qui le "
                  "demande.",
                  "The prompt sometimes names the technical program rather than the app asking."),
-               L("On ne peut pas encore chiffrer ou déchiffrer le disque une fois Raye installé : "
+               L("On ne peut pas encore chiffrer ou déchiffrer le disque une fois Slate installé : "
                  "c'est un choix à faire à l'installation.",
-                 "You can't encrypt or decrypt the disk once Raye is installed yet: it's a "
+                 "You can't encrypt or decrypt the disk once Slate is installed yet: it's a "
                  "choice made when installing.")),
         H("crash", "Si le PC plante", "If the PC crashes"),
-        P("Le noyau Raye, qu'on active dans Paramètres, Pilotes, montre un écran violet avec "
-          "l'œil de Raye si le système plante, puis redémarre seul après 30 secondes. Le noyau "
+        P("Le noyau Slate, qu'on active dans Paramètres, Pilotes, montre un écran gris avec "
+          "le logo de SlateOS si le système plante, puis redémarre seul après 30 secondes. Le noyau "
           "d'origine reste installé et reste celui par défaut.",
-          "The Raye kernel, which you turn on in Settings, Drivers, shows a violet screen with "
-          "the Raye eye if the system crashes, then restarts by itself after 30 seconds. The "
+          "The Slate kernel, which you turn on in Settings, Drivers, shows a grey screen with "
+          "the SlateOS logo if the system crashes, then restarts by itself after 30 seconds. The "
           "original kernel stays installed and stays the default."),
         P("Avec Secure Boot, sa clé s'inscrit au redémarrage qui suit, en trois gestes : un "
           "écran bleu apparaît, appuyez sur une touche dans les 10 secondes, choisissez "
           "« Enroll MOK », puis tapez le code à six chiffres que les Paramètres vous ont "
-          "montré. Si les 10 secondes passent, Raye démarre sur le noyau d'origine.",
+          "montré. Si les 10 secondes passent, Slate démarre sur le noyau d'origine.",
           "With Secure Boot, its key is enrolled at the next restart, in three steps: a blue "
           "screen shows up, press a key within 10 seconds, choose “Enroll MOK”, then type the "
-          "six-digit code Settings showed you. If the 10 seconds go by, Raye starts on the "
+          "six-digit code Settings showed you. If the 10 seconds go by, Slate starts on the "
           "original kernel."),
-        H("network", "Ce que Raye envoie sur Internet", "What Raye sends over the Internet"),
-        P("Raye Update interroge les deux copies des paquets de Raye, les serveurs du système de "
+        H("network", "Ce que Slate envoie sur Internet", "What Slate sends over the Internet"),
+        P("Slate Update interroge les deux copies des paquets de Slate, les serveurs du système de "
           "base, ceux de Mozilla pour Firefox, et le service des micrologiciels pour les mises "
           "à jour du BIOS et des appareils. Le Store interroge Flathub. Le système vérifie "
           "aussi qu'Internet répond, pour repérer un réseau d'hôtel qui demande de se "
-          "connecter, et règle son heure sur un serveur de temps. Firefox ouvre rayelinux.com "
+          "connecter, et règle son heure sur un serveur de temps. Firefox ouvre slateos.invalid "
           "à son démarrage, sans publicité et sans bandeau « géré par votre organisation ».",
-          "Raye Update asks the two copies of Raye's packages, the base system's servers, "
+          "Slate Update asks the two copies of Slate's packages, the base system's servers, "
           "Mozilla's for Firefox, and the firmware service for BIOS and device updates. The "
           "Store asks Flathub. The system also checks that the Internet answers, to spot a "
           "hotel network that wants you to sign in, and sets its clock from a time server. "
-          "Firefox opens rayelinux.com when it starts, with no ads and no “managed by your "
+          "Firefox opens slateos.invalid when it starts, with no ads and no “managed by your "
           "organization” banner."),
         P("Deux choses ne partent que si vous les avez acceptées : votre position, quand une "
           "appli la demande et que vous dites oui, et des statistiques d'usage anonymes, une "
@@ -946,14 +946,14 @@ SECURITY = {
 HARDWARE = {
     "eyebrow": L("Avant d'installer", "Before you install"),
     "h1": L("Le matériel, et ce que j'ai mesuré", "Hardware, and what I measured"),
-    "description": L("La configuration minimale de Raye Linux, les mesures avec leur machine et "
+    "description": L("La configuration minimale de SlateOS, les mesures avec leur machine et "
                      "leur date, et les PC sur lesquels il a été essayé.",
-                     "Raye Linux's minimum requirements, the measurements with their machine and "
+                     "SlateOS's minimum requirements, the measurements with their machine and "
                      "date, and the PCs it was tried on."),
-    "lede": L("Voici ce que demande Raye Linux, ce qui a été mesuré sur nos machines de test et ce que "
+    "lede": L("Voici ce que demande SlateOS, ce qui a été mesuré sur nos machines de test et ce que "
               "des utilisateurs ont essayé sur leurs propres PC — y compris des PC modestes avec "
               "Intel Celeron et 4 Go de mémoire.",
-              "Here is what Raye Linux needs, what was measured on our test machines, and what "
+              "Here is what SlateOS needs, what was measured on our test machines, and what "
               "real users have run on their own PCs — including modest Intel Celeron PCs with "
               "4 GB of memory."),
     "next": "install",
@@ -967,9 +967,9 @@ HARDWARE = {
               "2012) or the older BIOS mode, MBR disks too: see "
               "<a href=\"{p:oldpcs}\">Older PCs</a>."),
             L("4 Go de mémoire au minimum (8 Go conseillés pour le multitâche et les programmes "
-              "lourds). Des utilisateurs ont fait tourner Raye sur des PC Intel Celeron avec 4 Go.",
+              "lourds). Des utilisateurs ont fait tourner Slate sur des PC Intel Celeron avec 4 Go.",
               "4 GB of memory minimum (8 GB recommended for multitasking and heavier programs). "
-              "Community users have run Raye on 4 GB Intel Celeron PCs."),
+              "Community users have run Slate on 4 GB Intel Celeron PCs."),
             L("{free} Go d'espace disque libre : c'est ce que l'installateur exige lui-même.",
               "{free} GB of free disk space: that's what the installer itself demands."),
             L("Une clé USB de 8 Go ou plus pour l'installation.",
@@ -991,10 +991,10 @@ HARDWARE = {
           "<code>free -m</code>."),
         P("Le micrologiciel de la machine de test lit le disque à environ 7 Mo/s : ses temps de "
           "démarrage servent à comparer deux versions, pas à vous promettre une vitesse. Et "
-          "après l'image de Raye, un second écran noir, de 3 à 5 s, reste avant l'écran de "
+          "après l'image de Slate, un second écran noir, de 3 à 5 s, reste avant l'écran de "
           "connexion à chaque démarrage.",
           "The test machine's firmware reads the disk at about 7 MB/s: its startup times are "
-          "for comparing two versions, not for promising you a speed. And after the Raye "
+          "for comparing two versions, not for promising you a speed. And after the Slate "
           "picture, a second black screen of 3 to 5 s remains before the sign-in screen at "
           "every startup."),
         P("Mon but était 1 Go de mémoire au repos : la machine de test est passée dessous. Les Go et Mo de ce site "
@@ -1014,41 +1014,41 @@ HARDWARE = {
           "from the previous one, before it goes out. I haven't always done it: the two rounds "
           "of fixes of 0.2 Beta 2 only got the update test."),
         P("<strong>Un Dell Latitude 5420</strong>, 16 Go, avec son écran de 1366×768 et un "
-          "écran externe de 1920×1080 en HDMI, Wi-Fi et Ethernet Intel. Raye y tourne depuis le "
+          "écran externe de 1920×1080 en HDMI, Wi-Fi et Ethernet Intel. Slate y tourne depuis le "
           "1er novembre 2026 et y reçoit ses mises à jour.",
           "<strong>A Dell Latitude 5420</strong>, 16 GB, with its 1366×768 screen and an "
-          "external 1920×1080 screen over HDMI, Intel Wi-Fi and Ethernet. Raye has run on it "
+          "external 1920×1080 screen over HDMI, Intel Wi-Fi and Ethernet. Slate has run on it "
           "since November 1, 2026, and gets its updates there."),
         P("<strong>PC de la communauté</strong> : depuis la sortie de la 1.0, des utilisateurs ont "
-          "aussi installé et fait tourner Raye Linux sur du matériel modeste, y compris des PC "
+          "aussi installé et fait tourner SlateOS sur du matériel modeste, y compris des PC "
           "Intel Celeron 64 bits avec 4 Go de mémoire.",
           "<strong>Community PCs</strong>: since the 1.0 release, users have also installed and "
-          "run Raye Linux on modest hardware, including 64-bit Intel Celeron PCs with 4 GB of "
+          "run SlateOS on modest hardware, including 64-bit Intel Celeron PCs with 4 GB of "
           "memory."),
         limits(L("Sur le Latitude, la mise en veille échoue parfois, et le Wi-Fi comme "
                  "l'Ethernet mettent du temps à revenir après la veille.",
                  "On the Latitude, sleep sometimes fails, and Wi-Fi and Ethernet are slow to "
                  "come back after sleep."),
-               L("La mise à jour de son BIOS par Raye Update a échoué une fois, faute d'une "
+               L("La mise à jour de son BIOS par Slate Update a échoué une fois, faute d'une "
                  "pièce ajoutée depuis ; je ne l'ai pas encore vue réussir.",
-                 "Updating its BIOS through Raye Update failed once, for want of a piece added "
+                 "Updating its BIOS through Slate Update failed once, for want of a piece added "
                  "since; I haven't seen it succeed yet.")),
         H("untried", "Ce que je n'ai pas essayé", "What I haven't tried"),
         P("Je n'ai pas encore fait de mesures chronométrées contre Windows sur le même PC, ni "
           "mesuré le démarrage sur un vrai disque NVMe, l'autonomie sur batterie, ni un jeu sur "
-          "chaque carte graphique AMD ou NVIDIA. Si vous avez essayé Raye sur votre PC, dites-moi "
+          "chaque carte graphique AMD ou NVIDIA. Si vous avez essayé Slate sur votre PC, dites-moi "
           "comment ça s'est passé : "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>.",
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>.",
           "I still haven't run formal timed benchmarks against Windows on the same PC, or "
           "measured startup on a real NVMe disk, battery life, or games across every AMD and "
-          "NVIDIA graphics card. If you tried Raye on your PC, tell me how it went: "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>."),
+          "NVIDIA graphics card. If you tried Slate on your PC, tell me how it went: "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>."),
     ],
 }
 
 INSTALL = {
     "eyebrow": L("Avant d'installer", "Before you install"),
-    "h1": L("Installer Raye, étape par étape", "Installing Raye, step by step"),
+    "h1": L("Installer Slate, étape par étape", "Installing Slate, step by step"),
     "description": L("Préparer la clé USB, l'installateur étape par étape, garder Windows à côté, "
                      "et ce que l'installateur ne fait pas.",
                      "Making the USB stick, the installer step by step, keeping Windows "
@@ -1073,13 +1073,13 @@ INSTALL = {
           "keeping Windows, shut it down properly: turn off fast startup and hibernation. The "
           "installer warns you if Windows wasn't fully shut down."),
         P("Si Windows est chiffré, par BitLocker ou par le « Chiffrement de l'appareil » que "
-          "beaucoup de PC vendus avec Windows 11 ont d'office, Raye ne peut pas réduire sa "
+          "beaucoup de PC vendus avec Windows 11 ont d'office, Slate ne peut pas réduire sa "
           "partition. Désactivez ce chiffrement dans Windows et attendez la fin du "
           "déchiffrement, en gardant votre clé de récupération BitLocker. L'installateur dit "
           "encore de « suspendre la protection » : ça ne suffit pas, la partition reste "
           "chiffrée.",
           "If Windows is encrypted, by BitLocker or by the “Device encryption” many PCs sold "
-          "with Windows 11 have turned on, Raye can't shrink its partition. Turn that encryption "
+          "with Windows 11 have turned on, Slate can't shrink its partition. Turn that encryption "
           "off in Windows and wait for the decryption to finish, keeping your BitLocker "
           "recovery key. The installer still says to “suspend protection”: that isn't enough, "
           "the partition stays encrypted."),
@@ -1099,19 +1099,19 @@ INSTALL = {
                "be erased.")),
             (L("Démarrez sur la clé", "Start from the stick"),
              L("À l'allumage, souvent avec F12, F11, F8 ou Échap. Le menu de la clé, en anglais "
-               "seulement, démarre par défaut sur « Try Raye Linux without installing » : une "
-               "session d'essai qui ne touche pas au disque. L'icône « Install Raye Linux » est "
+               "seulement, démarre par défaut sur « Try SlateOS without installing » : une "
+               "session d'essai qui ne touche pas au disque. L'icône « Install SlateOS » est "
                "sur le bureau et en tête de Démarrer, et ouvre l'installateur en plein écran. "
-               "Sur la ligne d'en dessous du menu, « Install Raye Linux » l'ouvre directement ; "
+               "Sur la ligne d'en dessous du menu, « Install SlateOS » l'ouvre directement ; "
                "« Safe graphics » aide quand l'écran reste noir.",
                "At power on, often with F12, F11, F8 or Esc. The stick's menu, in English only, "
-               "starts by default on “Try Raye Linux without installing”: a trial session that "
-               "doesn't touch the disk. The “Install Raye Linux” icon is on the desktop and at "
+               "starts by default on “Try SlateOS without installing”: a trial session that "
+               "doesn't touch the disk. The “Install SlateOS” icon is on the desktop and at "
                "the top of Start, and opens the installer full screen. On the line below in the "
-               "menu, “Install Raye Linux” opens it directly; “Safe graphics” helps when the "
+               "menu, “Install SlateOS” opens it directly; “Safe graphics” helps when the "
                "screen stays black.")),
         ]),
-        ("shot", "try-raye"),
+        ("shot", "try-slate"),
         H("pages", "L'installateur, étape par étape", "The installer, step by step"),
         ("steps", [
             (L("Région", "Region"),
@@ -1125,17 +1125,17 @@ INSTALL = {
             (L("Disque", "Disk"),
              L("Quatre choix : effacer le disque, installer à côté de Windows en réduisant sa "
                "partition, utiliser l'espace libre, ou remplacer une partition. La case "
-               "« Chiffrer le système Raye » est sur la même page : cochée, elle vous fait "
+               "« Chiffrer le système Slate » est sur la même page : cochée, elle vous fait "
                "choisir un mot de passe du disque. Avec une puce TPM, vous n'aurez pas à le "
                "taper au démarrage.",
                "Four choices: erase the disk, install alongside Windows by shrinking its "
-               "partition, use the free space, or replace a partition. The “Encrypt the Raye "
+               "partition, use the free space, or replace a partition. The “Encrypt the Slate "
                "system” box is on the same page: ticked, it has you pick a disk password. With "
                "a TPM chip, you won't have to type it at startup.")),
             (L("Compte", "Account"),
-             L("Le nom du PC, puis votre nom et votre mot de passe. La page du compte Raye se "
+             L("Le nom du PC, puis votre nom et votre mot de passe. La page du compte Slate se "
                "passe avec « Utiliser plutôt un compte local ».",
-               "The PC's name, then your name and your password. The Raye account page can be "
+               "The PC's name, then your name and your password. The Slate account page can be "
                "skipped with “Use a local account instead”.")),
             (L("Confidentialité", "Privacy"),
              L("La position et les statistiques d'usage, que vous pourrez changer plus tard "
@@ -1156,11 +1156,11 @@ INSTALL = {
         H("alongside", "Garder Windows à côté", "Keeping Windows alongside"),
         P("« Installer à côté de Windows » réduit la partition Windows pour faire de la place, "
           "et les deux systèmes partagent la partition de démarrage. Au démarrage, un menu "
-          "propose Raye Linux et Windows pendant 10 secondes. Depuis Raye, « Redémarrer sous "
+          "propose SlateOS et Windows pendant 10 secondes. Depuis Slate, « Redémarrer sous "
           "Windows », dans Démarrer, redémarre directement dans Windows, une fois.",
           "“Install alongside Windows” shrinks the Windows partition to make room, and both "
-          "systems share the startup partition. At startup, a menu offers Raye Linux and Windows "
-          "for 10 seconds. From Raye, “Restart to Windows” in Start restarts straight into "
+          "systems share the startup partition. At startup, a menu offers SlateOS and Windows "
+          "for 10 seconds. From Slate, “Restart to Windows” in Start restarts straight into "
           "Windows, once."),
         ("shot", "boot-menu"),
         limits(L("Je l'ai prouvé sur une partition Windows de test, dans la machine de test : "
@@ -1169,9 +1169,9 @@ INSTALL = {
                  "I proved it on a test Windows partition, in the test machine: 50 GB shrunk to "
                  "23 GB, and every Windows file identical before and after. Not yet on a real "
                  "Windows shrunk and then restarted. Back up first."),
-               L("Le menu de démarrage affiche encore « Raye Linux GNU/Linux » au lieu de « Raye "
+               L("Le menu de démarrage affiche encore « SlateOS GNU/Linux » au lieu de « Slate "
                  "Linux ».",
-                 "The startup menu still shows “Raye Linux GNU/Linux” instead of “Raye "
+                 "The startup menu still shows “SlateOS GNU/Linux” instead of “Slate "
                  "Linux”."),
                L("Sur un PC en mode BIOS d'autrefois, j'ai vu la clé démarrer jusqu'à "
                  "l'installateur, pas l'installation complète : voir la page "
@@ -1188,14 +1188,14 @@ INSTALL = {
               "A disk that already holds another Linux only gets “Erase”: no third system."),
             L("Pas de PC 32 bits.", "No 32-bit PC."),
         ]),
-        H("key", "La clé de Raye et l'écran bleu", "Raye's key and the blue screen"),
-        P("Le noyau de Raye est signé avec une clé de Raye. Pour que Secure Boot l'accepte, "
+        H("key", "La clé de Slate et l'écran bleu", "Slate's key and the blue screen"),
+        P("Le noyau de Slate est signé avec une clé de Slate. Pour que Secure Boot l'accepte, "
           "il faut inscrire cette clé une seule fois, et c'est le micrologiciel de votre PC qui "
-          "le demande, sur un écran bleu au redémarrage, pas Raye. Avant de redémarrer, Raye vous "
+          "le demande, sur un écran bleu au redémarrage, pas Slate. Avant de redémarrer, Slate vous "
           "montre un code à six chiffres à retenir.",
-          "Raye's kernel is signed with a Raye key. For Secure Boot to accept it, that key has "
+          "Slate's kernel is signed with a Slate key. For Secure Boot to accept it, that key has "
           "to be enrolled once, and it's your PC's firmware that asks, on a blue screen at "
-          "restart, not Raye. Before restarting, Raye shows you a six-digit code to remember."),
+          "restart, not Slate. Before restarting, Slate shows you a six-digit code to remember."),
         ("steps", [
             (L("Appuyez sur une touche", "Press a key"),
              L("Vous avez environ 10 secondes à l'écran bleu pour appuyer sur une touche.",
@@ -1204,47 +1204,47 @@ INSTALL = {
              L("Puis Continue, puis Yes.",
                "Then Continue, then Yes.")),
             (L("Tapez le code", "Type the code"),
-             L("Le code à six chiffres que Raye vous a montré, puis Reboot.",
-               "The six-digit code Raye showed you, then Reboot.")),
+             L("Le code à six chiffres que Slate vous a montré, puis Reboot.",
+               "The six-digit code Slate showed you, then Reboot.")),
         ]),
         ("shot", "enroll-key"),
         P("Si vous manquez l'écran bleu, rien de grave : le PC démarre comme avant, avec le noyau "
-          "du système de base, et Raye vous le redemandera. Sans Secure Boot, il n'y a pas "
+          "du système de base, et Slate vous le redemandera. Sans Secure Boot, il n'y a pas "
           "d'écran bleu.",
           "If you miss the blue screen, no harm done: the PC starts as before, with the base "
-          "system's kernel, and Raye will ask again. Without Secure Boot, there is no blue "
+          "system's kernel, and Slate will ask again. Without Secure Boot, there is no blue "
           "screen."),
         limits(L("Je l'ai vu marcher dans la machine de test, avec Secure Boot et une puce TPM "
                  "virtuelle : écran bleu manqué, puis écran bleu réussi, puis démarrage sur le "
-                 "noyau de Raye. Pas encore sur un vrai PC.",
+                 "noyau de Slate. Pas encore sur un vrai PC.",
                  "I saw it work in the test machine, with Secure Boot and a virtual TPM chip: "
-                 "blue screen missed, then blue screen done, then start on Raye's kernel. Not "
+                 "blue screen missed, then blue screen done, then start on Slate's kernel. Not "
                  "yet on a real PC."),
                L("La clé USB d'essai garde le noyau signé d'origine : on n'inscrit rien pour "
-                 "essayer Raye.",
+                 "essayer Slate.",
                  "The trial USB stick keeps the original signed kernel: nothing is enrolled just "
-                 "to try Raye.")),
+                 "to try Slate.")),
         H("after", "Après", "Afterwards"),
         P("Au premier démarrage, si vous avez chiffré le disque, la puce TPM l'ouvre (sans puce, "
-          "Raye demande le mot de passe du disque), puis vous tapez le mot de passe de votre "
+          "Slate demande le mot de passe du disque), puis vous tapez le mot de passe de votre "
           "compte. La clé de récupération s'affiche à la première connexion (voir "
-          "<a href=\"{p:security}\">Sécurité</a>). Deux minutes plus tard, Raye prépare "
+          "<a href=\"{p:security}\">Sécurité</a>). Deux minutes plus tard, Slate prépare "
           "l'espace des programmes Windows en arrière-plan.",
           "At first startup, if you encrypted the disk, the TPM chip opens it (without a chip, "
-          "Raye asks for the disk password), then you type your account password. The recovery "
+          "Slate asks for the disk password), then you type your account password. The recovery "
           "key shows at your first sign-in (see <a href=\"{p:security}\">Security</a>). Two "
-          "minutes later, Raye prepares the space for Windows programs in the background."),
+          "minutes later, Slate prepares the space for Windows programs in the background."),
         limits(L("Sans chiffrement, le menu de démarrage reste affiché 5 secondes à chaque "
                  "démarrage.",
                  "Without encryption, the startup menu stays on screen for 5 seconds at every "
                  "startup.")),
         H("back", "Revenir à Windows", "Going back to Windows"),
         P("Si vous avez gardé Windows à côté, il reste là : choisissez-le dans le menu de "
-          "démarrage, ou « Redémarrer sous Windows » dans Démarrer. Retirer Raye du disque pour "
+          "démarrage, ou « Redémarrer sous Windows » dans Démarrer. Retirer Slate du disque pour "
           "rendre toute la place à Windows n'a pas encore d'outil, et je n'ai pas encore essayé "
           "de marche à suivre : je ne vous en donne donc pas une.",
           "If you kept Windows alongside, it's still there: pick it in the startup menu, or "
-          "“Restart to Windows” in Start. Removing Raye from the disk to give all the room back "
+          "“Restart to Windows” in Start. Removing Slate from the disk to give all the room back "
           "to Windows has no tool yet, and I haven't tried a way to do it: so I'm not giving "
           "you one."),
     ],
@@ -1261,67 +1261,67 @@ QUESTIONS = {
     "blocks": [
         ("qa", [
             (L("C'est gratuit ?", "Is it free?"),
-             L("Oui. Raye ne coûte rien à télécharger ni à utiliser, et il n'y a pas de "
+             L("Oui. Slate ne coûte rien à télécharger ni à utiliser, et il n'y a pas de "
                "publicité dedans.",
-               "Yes. Raye costs nothing to download or use, and there are no ads in it.")),
+               "Yes. Slate costs nothing to download or use, and there are no ads in it.")),
             (L("Est-ce que c'est Windows ?", "Is it Windows?"),
-             L("Non. Raye reprend la disposition de Windows 11 pour que vos réflexes marchent, "
+             L("Non. Slate reprend la disposition de Windows 11 pour que vos réflexes marchent, "
                "mais c'est un autre système. Les programmes Windows passent par une couche de "
                "compatibilité, avec les limites décrites sur la page "
                "<a href=\"{p:windows}\">Programmes Windows</a>.",
-               "No. Raye keeps the Windows 11 layout so your habits work, but it's a different "
+               "No. Slate keeps the Windows 11 layout so your habits work, but it's a different "
                "system. Windows programs go through a compatibility layer, with the limits "
                "described on the <a href=\"{p:windows}\">Windows programs</a> page.")),
             (L("Sur quoi c'est basé ?", "What is it built on?"),
-             L("Raye Linux est basé sur Ubuntu 26.04 LTS, qui fournit des années de correctifs "
+             L("SlateOS est basé sur Ubuntu 26.04 LTS, qui fournit des années de correctifs "
                "de sécurité pour le système de base et des pilotes pour la plupart des PC. Le "
                "bureau, les applis, l'installateur et les mises à jour par-dessus sont ceux de "
-               "Raye, et c'est Raye qui les tient à jour. Raye n'est ni affilié à Canonical ni "
+               "Slate, et c'est Slate qui les tient à jour. Slate n'est ni affilié à Canonical ni "
                "approuvé par elle.",
-               "Raye Linux is based on Ubuntu 26.04 LTS, which provides years of security fixes "
+               "SlateOS is based on Ubuntu 26.04 LTS, which provides years of security fixes "
                "for the base system and drivers for most PCs. The desktop, the apps, the "
-               "installer and the updates on top are Raye's, and Raye keeps them up to date. "
-               "Raye is not affiliated with Canonical or endorsed by it.")),
+               "installer and the updates on top are Slate's, and Slate keeps them up to date. "
+               "Slate is not affiliated with Canonical or endorsed by it.")),
             (L("Je peux l'essayer sans l'installer ?", "Can I try it without installing?"),
-             L("Oui, et c'est ce que fait la clé USB d'office : elle démarre sur « Try Raye "
-               "Linux without installing ». Raye tourne depuis la clé et ne touche ni au disque "
+             L("Oui, et c'est ce que fait la clé USB d'office : elle démarre sur « Try Slate "
+               "Linux without installing ». Slate tourne depuis la clé et ne touche ni au disque "
                "ni à la mémoire d'échange de votre PC. L'icône Installer est sur le bureau quand "
                "vous voulez passer à l'installation.",
-               "Yes, and that's what the USB stick does by default: it starts on “Try Raye Linux "
-               "without installing”. Raye runs from the stick and touches neither your PC's disk "
+               "Yes, and that's what the USB stick does by default: it starts on “Try SlateOS "
+               "without installing”. Slate runs from the stick and touches neither your PC's disk "
                "nor its swap. The Install icon is on the desktop when you want to go on to the "
                "install.")),
             (L("Mes programmes vont-ils marcher ?", "Will my programs work?"),
-             L("Un .exe se lance d'un double-clic. Au premier lancement, Raye lui donne seul ce "
+             L("Un .exe se lance d'un double-clic. Au premier lancement, Slate lui donne seul ce "
                "qu'il demande souvent (.NET 6 à 9, Visual Basic 6, MFC, OpenAL, PhysX). Le Store "
                "a des programmes Windows installés et essayés un par un, et dit lesquels ne "
                "marchent qu'en partie, comme FL Studio et Affinity. Discord, Steam, VLC, GIMP ou "
-               "LibreOffice existent en version pour Raye, dans le Store.",
-               "An .exe starts with a double-click. On its first start, Raye gives it what "
+               "LibreOffice existent en version pour Slate, dans le Store.",
+               "An .exe starts with a double-click. On its first start, Slate gives it what "
                "programs often ask for (.NET 6 to 9, Visual Basic 6, MFC, OpenAL, PhysX) by "
                "itself. The Store has Windows programs installed and tried one by one, and says "
                "which ones only partly work, such as FL Studio and Affinity. Discord, Steam, VLC, "
-               "GIMP or LibreOffice exist as Raye versions, in the Store.")),
+               "GIMP or LibreOffice exist as Slate versions, in the Store.")),
             (L("Et mes jeux ?", "What about my games?"),
              L("Steam et Heroic sont dans le Store, et le mode jeu s'active tout seul pendant "
                "une partie. Roblox passe par Sober. Les jeux qui ont un anti-triche dans le "
                "noyau de Windows, comme Valorant, ne marchent pas. Easy Anti-Cheat v2 attend "
-               "que la clé de Raye soit acceptée par Epic : tout est sur la page "
+               "que la clé de Slate soit acceptée par Epic : tout est sur la page "
                "<a href=\"{p:games}\">Jeux</a>.",
                "Steam and Heroic are in the Store, and Game Mode turns on by itself while you "
                "play. Roblox runs through Sober. Games with an anti-cheat in the Windows kernel, "
-               "such as Valorant, don't work. Easy Anti-Cheat v2 waits for Raye's key to be "
+               "such as Valorant, don't work. Easy Anti-Cheat v2 waits for Slate's key to be "
                "accepted by Epic: it's all on the <a href=\"{p:games}\">Games</a> page.")),
             (L("Qu'est-ce que c'est, cet écran bleu au redémarrage ?",
                "What is that blue screen at restart?"),
-             L("Si Secure Boot est actif et que vous passez au noyau de Raye, le micrologiciel "
-               "de votre PC demande une fois d'inscrire la clé de Raye. Raye vous montre "
+             L("Si Secure Boot est actif et que vous passez au noyau de Slate, le micrologiciel "
+               "de votre PC demande une fois d'inscrire la clé de Slate. Slate vous montre "
                "avant un code à six chiffres : appuyez sur une touche dans les 10 secondes, "
                "choisissez Enroll MOK, Continue, Yes, tapez le code, puis Reboot. Si vous "
                "manquez l'écran, rien de grave. Voir la page "
                "<a href=\"{p:install}\">Installer</a>.",
-               "If Secure Boot is on and you move to Raye's kernel, your PC's firmware asks once "
-               "to enroll Raye's key. Raye shows you a six-digit code beforehand: press a key "
+               "If Secure Boot is on and you move to Slate's kernel, your PC's firmware asks once "
+               "to enroll Slate's key. Slate shows you a six-digit code beforehand: press a key "
                "within 10 seconds, choose Enroll MOK, Continue, Yes, type the code, then Reboot. "
                "If you miss the screen, no harm done. See the <a href=\"{p:install}\">Install</a> "
                "page.")),
@@ -1334,21 +1334,21 @@ QUESTIONS = {
                "with the keyboard. Both are in the same install. See "
                "<a href=\"{p:desktops}\">Two desktops</a>.")),
             (L("Puis-je garder Windows ?", "Can I keep Windows?"),
-             L("Oui, Raye peut s'installer à côté. Si Windows est chiffré par BitLocker, il faut "
+             L("Oui, Slate peut s'installer à côté. Si Windows est chiffré par BitLocker, il faut "
                "d'abord désactiver ce chiffrement dans Windows. Lisez la mise en garde de la page "
                "<a href=\"{p:install}\">Installer</a>, et sauvegardez vos fichiers.",
-               "Yes, Raye can go alongside it. If Windows is encrypted by BitLocker, you first "
+               "Yes, Slate can go alongside it. If Windows is encrypted by BitLocker, you first "
                "have to turn that encryption off in Windows. Read the warning on the "
                "<a href=\"{p:install}\">Install</a> page, and back up your files.")),
             (L("Et mes fichiers Windows ?", "What about my Windows files?"),
              L("Si Windows est à côté, sa partition apparaît dans Ce PC sous le nom Windows, et "
-               "après la première connexion, Raye propose Paramètres > Comptes > Fichiers de "
-               "Windows pour copier vos dossiers, le fond d'écran et les favoris. Si Raye "
+               "après la première connexion, Slate propose Paramètres > Comptes > Fichiers de "
+               "Windows pour copier vos dossiers, le fond d'écran et les favoris. Si Slate "
                "remplace Windows, « Remplacer Windows et garder mes fichiers » garde vos dossiers, "
                "le fond d'écran, les réseaux Wi-Fi et le profil du navigateur.",
                "If Windows is alongside, its partition shows in This PC under the name Windows, "
-               "and after the first sign-in Raye offers Settings > Accounts > Files from Windows "
-               "to copy your folders, wallpaper and favorites. If Raye replaces Windows, “Replace "
+               "and after the first sign-in Slate offers Settings > Accounts > Files from Windows "
+               "to copy your folders, wallpaper and favorites. If Slate replaces Windows, “Replace "
                "Windows and keep my files” keeps your folders, wallpaper, Wi-Fi networks and "
                "browser profile.")),
             (L("Je peux avoir le look de Windows 10 ?", "Can I have the Windows 10 look?"),
@@ -1358,7 +1358,7 @@ QUESTIONS = {
                "Yes: Settings > Personalization > Desktop style > Windows 10 style. The taskbar "
                "moves to the left with a search box, corners become square and Start gets an "
                "app list with tiles.")),
-            (L("Combien de mémoire Raye utilise-t-il ?", "How much memory does Raye use?"),
+            (L("Combien de mémoire Slate utilise-t-il ?", "How much memory does Slate use?"),
              L("{m:ram} une fois la session ouverte, mesurés sur la machine de test, qui n'a pas "
                "de carte graphique. Sur un vrai PC, ce sera un autre chiffre, et il sera sur la "
                "page <a href=\"{p:hardware}\">Matériel</a>. 8 Go sont conseillés.",
@@ -1366,28 +1366,28 @@ QUESTIONS = {
                "graphics card. On a real PC the figure will differ, and it will be on the "
                "<a href=\"{p:hardware}\">Hardware</a> page. 8 GB is recommended.")),
             (L("Et sur un vieux PC ?", "What about an older PC?"),
-             L("Raye démarre en UEFI, et la clé démarre aussi dans l'ancien mode BIOS : je l'ai "
+             L("Slate démarre en UEFI, et la clé démarre aussi dans l'ancien mode BIOS : je l'ai "
                "vu dans une machine virtuelle de 2 Go. Si le processeur est ancien, "
                "l'installateur le dit dès sa première page, sans bloquer : certaines applis et "
                "certains jeux en demandent un plus récent. Aucun vrai vieux PC n'a encore été "
                "essayé : tout est sur la page <a href=\"{p:oldpcs}\">Vieux PC</a>.",
-               "Raye starts in UEFI, and the stick also starts in the older BIOS mode: I saw it "
+               "Slate starts in UEFI, and the stick also starts in the older BIOS mode: I saw it "
                "in a 2 GB virtual machine. If the processor is old, the installer says so on its "
                "first page, without stopping: some apps and games need a newer one. No real old "
                "PC has been tried yet: it's all on the <a href=\"{p:oldpcs}\">Older PCs</a> "
                "page.")),
             (L("Mon portable ne sort pas de la veille.", "My laptop doesn't wake from sleep."),
-             L("Raye le voit : la première fois, il prévient, la deuxième fois de suite, il "
+             L("Slate le voit : la première fois, il prévient, la deuxième fois de suite, il "
                "désactive la veille, et fermer le capot verrouille le PC et éteint l'écran. "
                "Paramètres > Système > Alimentation et batterie la réactive.",
-               "Raye notices: the first time it warns you, the second time in a row it turns "
+               "Slate notices: the first time it warns you, the second time in a row it turns "
                "sleep off, and closing the lid locks the PC and turns the screen off. Settings > "
                "System > Power & battery turns it back on.")),
             (L("Pourquoi n'y a-t-il pas de lecteur C: ?", "Why is there no C: drive?"),
              L("Parce qu'une lettre ne dit rien de ce qu'il y a sur un disque. Le disque du "
-               "système s'appelle Raye, une partition Windows s'appelle Windows.",
+               "système s'appelle Slate, une partition Windows s'appelle Windows.",
                "Because a letter says nothing about what's on a disk. The system disk is called "
-               "Raye, a Windows partition is called Windows.")),
+               "Slate, a Windows partition is called Windows.")),
             (L("Une mise à jour va-t-elle redémarrer mon PC pendant que je travaille ?",
                "Will an update restart my PC while I work?"),
              L("Non. Celles qui n'ont pas besoin d'un redémarrage s'installent pendant que vous "
@@ -1396,7 +1396,7 @@ QUESTIONS = {
                "No. The ones that don't need a restart install while you work; the others wait "
                "until you choose “Update and restart”. See "
                "<a href=\"{p:updates}\">Updates</a>.")),
-            (L("Qu'est-ce que Raye ne fait pas ?", "What doesn't Raye do?"),
+            (L("Qu'est-ce que Slate ne fait pas ?", "What doesn't Slate do?"),
              L("Pas de dictée vocale, pas d'éclairage RVB, pas de diffusion sans fil vers un "
                "écran, pas d'Assistance rapide, pas de sous-titres en direct, pas de "
                "localisation de l'appareil, pas de comptes familiaux ni de sauvegarde vers le "
@@ -1404,42 +1404,42 @@ QUESTIONS = {
                "No voice typing, no RGB lighting, no wireless casting to a screen, no Quick "
                "Assist, no live captions, no find-my-device, no family accounts or backup to the "
                "Windows cloud. The handbook says, for each, what you can do instead.")),
-            (L("Raye envoie-t-il des données sur moi ?", "Does Raye send data about me?"),
+            (L("Slate envoie-t-il des données sur moi ?", "Does Slate send data about me?"),
              L("Non : aucun rapport d'utilisation ni de plantage, et pas de publicité. Comme "
                "tout téléchargement, les serveurs de mises à jour voient l'adresse IP de votre "
-               "PC et ce qui est téléchargé (Raye Update, le Store, Firefox). Le détail, avec les "
+               "PC et ce qui est téléchargé (Slate Update, le Store, Firefox). Le détail, avec les "
                "durées, est sur la page <a href=\"{p:privacy}\">Confidentialité</a>, et celle "
                "des <a href=\"{p:cookies}\">témoins</a> dit ce que le site garde dans votre "
                "navigateur.",
                "No: no usage reports and no crash reports, and no ads. Like any download, the "
-               "update servers see your PC's IP address and what is downloaded (Raye Update, the "
+               "update servers see your PC's IP address and what is downloaded (Slate Update, the "
                "Store, Firefox). The detail, with the durations, is on the "
                "<a href=\"{p:privacy}\">Privacy</a> page, and the "
                "<a href=\"{p:cookies}\">cookies</a> page says what the site keeps in your "
                "browser.")),
-            (L("Faut-il un compte Raye ?", "Do I need a Raye account?"),
-             L("Non, il est facultatif : Raye marche pareil sans. Un compte Raye, ouvert depuis "
-               "la 1.0 sur account.rayelinux.com, garde une liste de réglages, votre photo et "
+            (L("Faut-il un compte Slate ?", "Do I need a Slate account?"),
+             L("Non, il est facultatif : Slate marche pareil sans. Un compte Slate, ouvert depuis "
+               "la 1.0 sur account.slateos.invalid, garde une liste de réglages, votre photo et "
                "votre bibliothèque d'applications d'un PC à l'autre ; jamais vos mots de passe ni "
-               "vos fichiers. Il sert aussi à entrer dans Raye Community et à débloquer les "
-               "canaux Bêta et Dev de <a href=\"{p:insider}\">Raye Insider</a>.",
-               "No, it's optional: Raye works the same without one. A Raye account, open since "
-               "1.0 on account.rayelinux.com, keeps a list of settings, your picture and your app "
+               "vos fichiers. Il sert aussi à entrer dans Slate Community et à débloquer les "
+               "canaux Bêta et Dev de <a href=\"{p:insider}\">Slate Insider</a>.",
+               "No, it's optional: Slate works the same without one. A Slate account, open since "
+               "1.0 on account.slateos.invalid, keeps a list of settings, your picture and your app "
                "library from one PC to another; never your passwords or your files. It is also "
-               "how you enter Raye Community and unlock the Beta and Dev channels of "
-               "<a href=\"{p:insider}\">Raye Insider</a>.")),
-            (L("Qui fait Raye ?", "Who makes Raye?"),
-             L("Moi, techoraye, au Québec. Il y a plus de détails sur la page "
+               "how you enter Slate Community and unlock the Beta and Dev channels of "
+               "<a href=\"{p:insider}\">Slate Insider</a>.")),
+            (L("Qui fait Slate ?", "Who makes Slate?"),
+             L("SlateOS est un fork libre de Raye Linux 2.0. Il y a plus de détails sur la page "
                "<a href=\"{p:about}\">À propos</a>.",
-               "Me, techoraye, in Quebec. There's more on the <a href=\"{p:about}\">About</a> "
-               "page.")),
+               "SlateOS is a free fork of Raye Linux 2.0. There's more on the "
+               "<a href=\"{p:about}\">About</a> page.")),
             (L("Comment signaler un problème ?", "How do I report a problem?"),
              L("Sur le serveur Discord, dans #bugs, ou à "
-               "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a> : "
+               "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> : "
                "quel PC vous avez, ce que vous avez fait, ce que vous attendiez et ce qui s'est "
                "passé. Une photo de l'écran aide beaucoup.",
                "On the Discord server, in #bugs, or at "
-               "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>: "
+               "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>: "
                "which PC you have, what you did, what you expected and what happened. A photo of "
                "the screen helps a lot.")),
         ]),
@@ -1449,23 +1449,23 @@ QUESTIONS = {
 RELEASES = {
     "eyebrow": L("Le projet", "The project"),
     "h1": L("Les versions, de la 0.1 à la {v}", "The releases, from 0.1 to {v}"),
-    "description": L("L'histoire de Raye Linux version par version, avec les dates.",
-                     "The history of Raye Linux release by release, with the dates."),
-    "lede": L("Avant la {v}, Raye n'a tourné que sur mes machines de test : aucune image n'a été "
-              "publiée, et les bêtas leur sont arrivées par Raye Update, comme les mises à jour "
+    "description": L("L'histoire de SlateOS version par version, avec les dates.",
+                     "The history of SlateOS release by release, with the dates."),
+    "lede": L("Avant la {v}, Slate n'a tourné que sur mes machines de test : aucune image n'a été "
+              "publiée, et les bêtas leur sont arrivées par Slate Update, comme les mises à jour "
               "arriveront chez vous. Voici ce que chacune a apporté.",
-              "Before {v}, Raye only ran on my test machines: no image was published, and the "
-              "betas reached them through Raye Update, the way updates will reach you. Here is "
+              "Before {v}, Slate only ran on my test machines: no image was published, and the "
+              "betas reached them through Slate Update, the way updates will reach you. Here is "
               "what each one brought."),
     "next": "about",
     "blocks": [
         ("timeline", [
             ("", L("{v}", "{v}"),
-             L("Les applis Horloge et Carte graphique, des avis dans le Raye Store, le mode Essayer "
-               "Raye sans l'installer, une installation qui garde vos fichiers, et Raye Update plus "
+             L("Les applis Horloge et Carte graphique, des avis dans le Slate Store, le mode Essayer "
+               "Slate sans l'installer, une installation qui garde vos fichiers, et Slate Update plus "
                "fiable.",
-               "The Clock and Graphics Card apps, reviews in the Raye Store, Try Raye without "
-               "installing, a Setup that keeps your files, and a more reliable Raye Update.")),
+               "The Clock and Graphics Card apps, reviews in the Slate Store, Try Slate without "
+               "installing, a Setup that keeps your files, and a more reliable Slate Update.")),
             ("2026-11-14", L("0.5 Bêta", "0.5 Beta"),
              L("La première image que tout le monde peut télécharger. Les archives dans l'Explorateur, le chiffrement du disque depuis les Paramètres, "
                "un Panneau de configuration rempli, et des correctifs : le clignotement de la "
@@ -1491,10 +1491,10 @@ RELEASES = {
              L("Deux séries de correctifs dans la nuit du 8 au 9 novembre, à moins de cinq heures "
                "d'écart. La seconde ajoute la pièce qui manquait pour mettre à jour le BIOS d'un "
                "PC Dell, cache une estimation de batterie quand elle dépasse 24 heures et "
-               "redresse l'icône de Raye Update.",
+               "redresse l'icône de Slate Update.",
                "Two rounds of fixes on the night of November 8 to 9, less than five hours apart. "
                "The second adds the piece that was missing to update the BIOS of a Dell PC, "
-               "hides a battery estimate when it goes past 24 hours and straightens the Raye "
+               "hides a battery estimate when it goes past 24 hours and straightens the Slate "
                "Update icon.")),
             ("2026-11-08", L("0.2 Bêta", "0.2 Beta"),
              L("Les premiers paquets publiés. L'installateur a sa propre page Disque, qui relit "
@@ -1504,8 +1504,8 @@ RELEASES = {
                "the disk again before writing. A French session finally gets French folder "
                "names. A minimized window keeps its taskbar button.")),
             ("2026-10-31", L("Le site", "The website"),
-             L("rayelinux.com ouvre, avec une page « bientôt » et une liste d'inscription.",
-               "rayelinux.com opens, with a “coming soon” page and a signup list.")),
+             L("slateos.invalid ouvre, avec une page « bientôt » et une liste d'inscription.",
+               "slateos.invalid opens, with a “coming soon” page and a signup list.")),
             ("2026-10-30", L("0.1", "0.1"),
              L("La première image de travail, jamais publiée : de quoi installer, démarrer et "
                "commencer à mesurer.",
@@ -1517,34 +1517,34 @@ RELEASES = {
 
 ABOUT = {
     "eyebrow": L("Le projet", "The project"),
-    "h1": L("Qui fait Raye, et comment", "Who makes Raye, and how"),
-    "description": L("Qui fait Raye Linux, pourquoi, comment il est construit et vérifié, ses "
+    "h1": L("Qui fait Slate, et comment", "Who makes Slate, and how"),
+    "description": L("Qui fait SlateOS, pourquoi, comment il est construit et vérifié, ses "
                      "licences et le code source.",
-                     "Who makes Raye Linux, why, how it's built and checked, its licenses and "
+                     "Who makes SlateOS, why, how it's built and checked, its licenses and "
                      "the source code."),
-    "lede": L("Raye est fait par une seule personne, moi, au Québec. La première image de travail "
-              "date du 30 octobre 2026.",
-              "Raye is made by one person, me, in Quebec. The first working image dates from "
-              "October 30, 2026."),
+    "lede": L("SlateOS est un fork libre de Raye Linux 2.0 (github.com/Raye-Linux), sous un "
+              "autre nom et avec un autre logo.",
+              "SlateOS is a free fork of Raye Linux 2.0 (github.com/Raye-Linux), under its own "
+              "name and logo."),
     "next": "home",
     "blocks": [
         H("why", "Pourquoi", "Why"),
-        P("Je fais Raye pour quelqu'un qui connaît Windows 11 et qui veut changer de système "
+        P("Je fais Slate pour quelqu'un qui connaît Windows 11 et qui veut changer de système "
           "sans réapprendre où sont les choses : la barre des tâches, Démarrer, les raccourcis, "
-          "les Paramètres. Raye reprend cette disposition. Quand il s'en écarte, comme pour les "
+          "les Paramètres. Slate reprend cette disposition. Quand il s'en écarte, comme pour les "
           "lettres de lecteur, la page qui en parle dit pourquoi.",
-          "I make Raye for someone who knows Windows 11 and wants to change systems without "
-          "learning again where things are: the taskbar, Start, the shortcuts, Settings. Raye "
+          "I make Slate for someone who knows Windows 11 and wants to change systems without "
+          "learning again where things are: the taskbar, Start, the shortcuts, Settings. Slate "
           "keeps that layout. When it departs from it, as with drive letters, the page about it "
           "says why."),
         H("how", "Comment c'est fait", "How it's made"),
-        P("Raye Linux est basé sur Ubuntu 26.04 LTS. Par-dessus, une quinzaine de dépôts de code "
-          "sont ceux de Raye : le bureau et son thème, l'installateur, les Paramètres, le "
-          "Store, Raye Update, l'Explorateur, le Gestionnaire des tâches et les autres applis, "
+        P("SlateOS est basé sur Ubuntu 26.04 LTS. Par-dessus, une quinzaine de dépôts de code "
+          "sont ceux de Slate : le bureau et son thème, l'installateur, les Paramètres, le "
+          "Store, Slate Update, l'Explorateur, le Gestionnaire des tâches et les autres applis, "
           "le noyau optionnel, le manuel et ce site.",
-          "Raye Linux is based on Ubuntu 26.04 LTS. On top of it, about fifteen code "
-          "repositories are Raye's own: the desktop and its theme, the installer, Settings, the "
-          "Store, Raye Update, File Explorer, Task Manager and the other apps, the optional "
+          "SlateOS is based on Ubuntu 26.04 LTS. On top of it, about fifteen code "
+          "repositories are Slate's own: the desktop and its theme, the installer, Settings, the "
+          "Store, Slate Update, File Explorer, Task Manager and the other apps, the optional "
           "kernel, the handbook and this website."),
         P("Avant de publier une version, je l'installe de zéro sur la machine de test et je la "
           "mets à jour depuis la précédente ; depuis la 0.3, des captures d'écran sont prises "
@@ -1555,31 +1555,31 @@ ABOUT = {
           "startup. The packages are signed, and published on two copies checked to be "
           "identical file by file."),
         H("licence", "Licences et code source", "Licenses and source code"),
-        P("Raye est fait surtout de logiciels libres ; certains micrologiciels de matériel, dont "
-          "des cartes Wi-Fi ou graphiques ont besoin, ne le sont pas. Ce que j'écris pour Raye "
+        P("Slate est fait surtout de logiciels libres ; certains micrologiciels de matériel, dont "
+          "des cartes Wi-Fi ou graphiques ont besoin, ne le sont pas. Ce que j'écris pour Slate "
           "est sous licence GPL, version 3 ou ultérieure ; les pièces reprises d'ailleurs "
           "gardent leur licence (GPL, LGPL, MIT, BSD), et le manuel est sous CC BY-SA 4.0. Vous "
           "pouvez l'utiliser, le copier et le modifier selon ces licences.",
-          "Raye is mostly made of free software; some hardware firmware, which Wi-Fi or "
-          "graphics cards need, is not. What I write for Raye is under the GPL, version 3 or "
+          "Slate is mostly made of free software; some hardware firmware, which Wi-Fi or "
+          "graphics cards need, is not. What I write for Slate is under the GPL, version 3 or "
           "later; pieces taken from elsewhere keep their license (GPL, LGPL, MIT, BSD), and the "
           "handbook is under CC BY-SA 4.0. You may use, copy and change it under those "
           "licenses."),
-        P("Pour le code source d'un paquet de Raye, écrivez à "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a> en nommant le "
+        P("Pour le code source d'un paquet de Slate, écrivez à "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> en nommant le "
           "paquet et sa version : je vous l'envoie.",
-          "For the source code of a Raye package, write to "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a> naming the package "
+          "For the source code of a Slate package, write to "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> naming the package "
           "and its version: I'll send it to you."),
         H("marks", "Les marques", "Trademarks"),
-        P("Raye Linux n'est ni affilié à Canonical Ltd. ni approuvé par elle. Windows est une "
-          "marque de Microsoft Corporation, avec qui Raye n'a aucun lien.",
-          "Raye Linux is not affiliated with Canonical Ltd. or endorsed by it. Windows is a "
-          "trademark of Microsoft Corporation; Raye has no tie to that company."),
+        P("SlateOS n'est ni affilié à Canonical Ltd. ni approuvé par elle. Windows est une "
+          "marque de Microsoft Corporation, avec qui Slate n'a aucun lien.",
+          "SlateOS is not affiliated with Canonical Ltd. or endorsed by it. Windows is a "
+          "trademark of Microsoft Corporation; Slate has no tie to that company."),
         H("contact", "Me joindre", "Getting in touch"),
-        P("<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>, pour un problème, "
+        P("<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, pour un problème, "
           "un programme qui ne marche pas, ou une question. Je lis tout.",
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>, for a problem, a "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, for a problem, a "
           "program that doesn't run, or a question. I read everything."),
     ],
 }
@@ -1587,15 +1587,15 @@ ABOUT = {
 # The site privacy page and the page not found carry their own description:
 # the coming-soon one invites a signup the V1 site does not have.
 PRIVACY_DESCRIPTION = L(
-    "Ce que rayelinux.com garde quand vous vous inscrivez à sa liste, combien de temps, et "
+    "Ce que slateos.invalid garde quand vous vous inscrivez à sa liste, combien de temps, et "
     "comment tout faire effacer.",
-    "What rayelinux.com keeps when you sign up to its list, for how long, and how to have it "
+    "What slateos.invalid keeps when you sign up to its list, for how long, and how to have it "
     "all deleted.")
 
 NOT_FOUND = {
     "title": "Page introuvable · Page not found",
-    "description": "Cette adresse n'existe pas sur rayelinux.com. "
-                   "This address does not exist on rayelinux.com.",
+    "description": "Cette adresse n'existe pas sur slateos.invalid. "
+                   "This address does not exist on slateos.invalid.",
     "h1": L("Page introuvable", "Page not found"),
     "text": L("Cette adresse n'existe pas sur le site. Ces pages-là existent :",
               "This address does not exist on the site. These pages do:"),

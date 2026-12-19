@@ -12,15 +12,15 @@ from urllib.parse import urlsplit
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from raye_site import kits, member_commands, member_mail
-from raye_site import reviews as rv
-from raye_site import server as srv
-from raye_site.store import Store
+from slate_site import kits, member_commands, member_mail
+from slate_site import reviews as rv
+from slate_site import server as srv
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 64
-ORIGIN = {"Origin": "https://rayelinux.com"}
+ORIGIN = {"Origin": "https://slateos.invalid"}
 
 
 def b64(raw):
@@ -342,10 +342,10 @@ class MailTests(Base):
             self.assertEqual(msg["Subject"], subject)
             text = msg.get_body(("plain",)).get_content()
             self.assertIn(hello, text)
-            self.assertIn(word + ": https://www.rayelinux.com/api/team/me", text)
+            self.assertIn(word + ": https://www.slateos.invalid/api/team/me", text)
             self.assertIn("5 points", text)
             self.assertEqual(msg["To"], "%s@example.org" % name.replace(".", ""))
-            self.assertIn('href="https://www.rayelinux.com/api/team/me"', msg.get_body(("html",)).get_content())
+            self.assertIn('href="https://www.slateos.invalid/api/team/me"', msg.get_body(("html",)).get_content())
 
     def test_no_mail_once_the_offer_is_taken(self):
         tid = self.make_task()

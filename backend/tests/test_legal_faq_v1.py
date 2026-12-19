@@ -20,7 +20,7 @@ def v1_root():
     return os.path.join(WEBSITE, "site" if build_pages.V1_LIVE else "site-v1")
 sys.path.insert(0, os.path.join(WEBSITE, "tools"))
 
-from raye_site import applications as apps  # noqa: E402
+from slate_site import applications as apps  # noqa: E402
 
 
 def page(rel):
@@ -63,7 +63,7 @@ class LegalFaqTests(unittest.TestCase):
             with self.subTest(page=rel):
                 text = page(rel)
                 self.assertIn(notice, text)
-                self.assertIn("Raye" , text)
+                self.assertIn("Slate" , text)
                 self.assertNotIn(promise, text)
 
     def test_privacy_describes_the_staff_panel_as_the_code_keeps_it(self):
@@ -86,7 +86,7 @@ class LegalFaqTests(unittest.TestCase):
             start = text.index("Trust Score")
             self.assertNotRegex(text[start:start + 2500], r"\b(IA|AI)\b")
 
-    def test_privacy_and_terms_say_raye_community_is_open_as_a_beta(self):
+    def test_privacy_and_terms_say_slate_community_is_open_as_a_beta(self):
         # open since 1.0: the pages say what it keeps now, not what it will
         for rel in ("en/privacy", "en/terms", "confidentialite", "conditions",
                     "en/community", "communaute"):
@@ -106,25 +106,25 @@ class LegalFaqTests(unittest.TestCase):
                 self.assertNotRegex(text, r"(not open yet|pas encore ouverts?|once they open|"
                                           r"quand ils ouvriront|planned and not open|"
                                           r"sont prévus|not built yet|pas encore construit)")
-        self.assertIn("Settings › Raye Update › Raye Insider", page("en/beta-terms"))
-        self.assertIn("account.rayelinux.com", page("en/privacy"))
+        self.assertIn("Settings › Slate Update › Slate Insider", page("en/beta-terms"))
+        self.assertIn("account.slateos.invalid", page("en/privacy"))
 
     def test_the_faq_answers_data_and_accounts(self):
         en, fr = page("en/questions"), page("questions")
-        self.assertIn("Does Raye send data about me?", en)
-        self.assertIn("Do I need a Raye account?", en)
-        self.assertIn("Raye envoie-t-il des données sur moi ?", fr)
-        self.assertIn("Faut-il un compte Raye ?", fr)
+        self.assertIn("Does Slate send data about me?", en)
+        self.assertIn("Do I need a Slate account?", en)
+        self.assertIn("Slate envoie-t-il des données sur moi ?", fr)
+        self.assertIn("Faut-il un compte Slate ?", fr)
 
     def test_the_assistant_facts_match_the_faq_on_data(self):
-        with open(os.path.join(WEBSITE, "backend", "raye_site", "support_facts.md"),
+        with open(os.path.join(WEBSITE, "backend", "slate_site", "support_facts.md"),
                   encoding="utf-8") as f:
             facts = f.read()
         self.assertIn("DATA AND PRIVACY", facts)
         self.assertIn("no usage reports and no crash reports", facts)
         self.assertNotIn("not open yet", facts)
-        self.assertIn("account.rayelinux.com", facts)
-        self.assertIn("community.rayelinux.com", facts)
+        self.assertIn("account.slateos.invalid", facts)
+        self.assertIn("community.slateos.invalid", facts)
 
         # The roadmap has its own V1.2 section since 2026-11-27 (owner's choice).
 

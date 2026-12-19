@@ -25,7 +25,7 @@ async function LiveStats({ locale }: { locale: Locale }) {
   );
 }
 
-/** Downloads and PCs running Raye, from stats.json; nothing while loading or when unavailable. */
+/** Downloads and PCs running Slate, from stats.json; nothing while loading or when unavailable. */
 export function SiteStats({ locale }: { locale: Locale }) {
   return (
     <Suspense fallback={null}>

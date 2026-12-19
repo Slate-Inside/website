@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from raye_site import discord_media as media
+from slate_site import discord_media as media
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"x" * 20
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the static pages of rayelinux.com, French and English, from one
+"""Writes the static pages of slateos.invalid, French and English, from one
 template so the two languages never drift apart.
 
     python3 tools/build_pages.py
@@ -23,11 +23,11 @@ import legal_text  # noqa: E402
 import roadmap_text  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
-URL = "https://www.rayelinux.com"
+URL = "https://www.slateos.invalid"
 # the community server; a permanent invite to #welcome
-DISCORD = "https://discord.gg/rayelinux"
-# Raye Community, Raye's own chat (open as a beta since 1.0)
-COMMUNITY_CHAT = "https://community.rayelinux.com/"
+DISCORD = "https://www.slateos.invalid/discord"
+# Slate Community, Slate's own chat (open as a beta since 1.0)
+COMMUNITY_CHAT = "https://community.slateos.invalid/"
 RELEASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release.json")
 # the same list as #roadmap on the Discord, copied here by roadmap/update.sh
 ROADMAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "roadmap.json")
@@ -43,8 +43,8 @@ DOWNLOAD_LIVE = True
 # steps of the site plan (measures redone, screenshots taken).
 V1_LIVE = True
 
-# The GitHub mirror needs the Raye-Linux/releases repository to be public.
-# Until it is, the page offers dl.rayelinux.com only, and no step mentions parts.
+# The GitHub mirror needs the Slate-Inside/releases repository to be public.
+# Until it is, the page offers dl.slateos.invalid only, and no step mentions parts.
 GITHUB_MIRROR = False
 
 # IndexNow (Bing, Yandex, Seznam, Naver): this key is public by design, the
@@ -67,11 +67,11 @@ GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 T = {
     "fr": {
-        "description": "Raye Linux est un bureau Linux gratuit pour votre PC : la barre des tâches, "
+        "description": "SlateOS est un bureau Linux gratuit pour votre PC : la barre des tâches, "
                        "le menu Démarrer et les Paramètres là où vous les cherchez. "
-                       "Téléchargez Raye Linux 1.0 Bêta Sundog.",
+                       "Téléchargez SlateOS 1.0 Bêta Sundog.",
         "skip": "Aller à l'inscription",
-        "brand_label": "Raye Linux, accueil",
+        "brand_label": "SlateOS, accueil",
         "switch": "English",
         "switch_lang": "en",
         "switch_label": "Read this page in English",
@@ -81,21 +81,21 @@ T = {
         "email_label": "Adresse courriel",
         "email_placeholder": "vous@exemple.com",
         "button": "M'inscrire",
-        "consent": "J'accepte de recevoir un courriel au lancement de Raye Linux.",
+        "consent": "J'accepte de recevoir un courriel au lancement de SlateOS.",
         "required": "(obligatoire)",
         "hp": "Laissez ce champ vide",
         "small": "Vous recevrez d'abord un courriel pour confirmer votre adresse. Détails "
                  "dans la <a href=\"/fr/confidentialite/\">politique de confidentialité</a>.",
         "privacy": "Confidentialité",
         "download": "Télécharger",
-        "rights": "© 2026 Raye Linux",
+        "rights": "© 2026 SlateOS",
         "privacy_title": "Politique de confidentialité",
     },
     "en": {
-        "description": "Raye Linux is a free Linux desktop for your PC: the taskbar, Start menu "
-                       "and Settings where you expect them. Download Raye Linux 1.0 Beta Sundog.",
+        "description": "SlateOS is a free Linux desktop for your PC: the taskbar, Start menu "
+                       "and Settings where you expect them. Download SlateOS 1.0 Beta Sundog.",
         "skip": "Skip to signup",
-        "brand_label": "Raye Linux, home",
+        "brand_label": "SlateOS, home",
         "switch": "Français",
         "switch_lang": "fr",
         "switch_label": "Lire cette page en français",
@@ -105,14 +105,14 @@ T = {
         "email_label": "Email address",
         "email_placeholder": "you@example.com",
         "button": "Sign me up",
-        "consent": "I agree to get an email when Raye Linux launches.",
+        "consent": "I agree to get an email when SlateOS launches.",
         "required": "(required)",
         "hp": "Leave this field empty",
         "small": "You'll first get an email to confirm your address. Details in the "
                  "<a href=\"/en/privacy/\">privacy policy</a>.",
         "privacy": "Privacy",
         "download": "Download",
-        "rights": "© 2026 Raye Linux",
+        "rights": "© 2026 SlateOS",
         "privacy_title": "Privacy policy",
     },
 }
@@ -123,17 +123,17 @@ PRIVACY = {lang: legal_text.body("privacy", lang, PATHS[lang]) for lang in PATHS
 
 DOWNLOAD = {
     "fr": {
-        "title": "Télécharger Raye Linux",
-        "description": "Téléchargez gratuitement Raye Linux 1.0 Bêta Sundog : l'image ISO, sa "
+        "title": "Télécharger SlateOS",
+        "description": "Téléchargez gratuitement SlateOS 1.0 Bêta Sundog : l'image ISO, sa "
                        "somme de contrôle, comment la vérifier et l'écrire sur une clé USB.",
         "accept_title": "Avant de télécharger : c'est une bêta publique",
         "accept_items": [
-            "Raye Linux 1.0 Bêta est une version bêta. Elle peut contenir beaucoup de bugs, planter "
+            "SlateOS 1.0 Bêta est une version bêta. Elle peut contenir beaucoup de bugs, planter "
             "et, dans de rares cas, faire perdre des données.",
             "L'installation peut effacer tout le disque choisi. Sauvegardez vos fichiers "
             "importants avant d'installer, et préférez un PC de test ou une machine virtuelle.",
             "Le logiciel est fourni « tel quel », sans aucune garantie, comme le prévoient ses "
-            "licences libres. Dans toute la mesure permise par la loi, Raye Linux et ses "
+            "licences libres. Dans toute la mesure permise par la loi, SlateOS et ses "
             "contributeurs ne sont pas responsables des dommages, pertes de données ou autres "
             "problèmes liés à son téléchargement, son installation ou son utilisation.",
             "Vous l'installez et l'utilisez à vos propres risques, et vous êtes responsable de "
@@ -148,7 +148,7 @@ DOWNLOAD = {
         "accept_close": "Annuler",
         "status": "Bêta publique",
         "get_title": "Télécharger",
-        "lede": "L'image de Raye Linux, à écrire sur une clé USB pour l'installer. "
+        "lede": "L'image de SlateOS, à écrire sur une clé USB pour l'installer. "
                 "Si quelque chose ne marche pas, écrivez-moi.",
         "file": "Image ISO",
         "kind": "ISO 64 bits, démarrage UEFI",
@@ -165,7 +165,7 @@ DOWNLOAD = {
         "verify": "Vérifier le téléchargement",
         "verify_steps": [
             ("Recollez les morceaux, si vous avez pris le miroir GitHub :", "join"),
-            ("Vérifiez que la liste des sommes vient bien de Raye Linux. "
+            ("Vérifiez que la liste des sommes vient bien de SlateOS. "
              "La commande doit afficher « Good signature » :", "gpg"),
             ("Vérifiez l'image. La commande doit afficher « OK » :", "sum"),
         ],
@@ -193,13 +193,13 @@ DOWNLOAD = {
             "<strong>Anciennes cartes AMD</strong> (RX 400 et 500, comme la RX 550) : sur "
             "certains PC, elles démarrent encore en basse résolution, avec peu d'images par "
             "seconde. Nous y travaillons. Si l'écran reste noir, choisissez « Safe graphics » "
-            "sur la clé ; une fois installé, Raye passe tout seul à un mode d'affichage plus "
+            "sur la clé ; une fois installé, Slate passe tout seul à un mode d'affichage plus "
             "simple si le bureau ne s'affiche pas deux fois de suite.",
             "<strong>Cartes NVIDIA</strong> : le correctif de vitesse des jeux n'a pas encore été "
             "essayé par nous sur une vraie carte NVIDIA. Si vos jeux restent lents, dites-le sur "
             "Discord.",
             "Le terminal, l'outil de capture et quelques boîtes de dialogue sont aux couleurs "
-            "de Raye, mais pas encore redessinés en applis Raye.",
+            "de Slate, mais pas encore redessinés en applis Slate.",
             "Les programmes .exe : le premier lancement prend quelques secondes et tous ne fonctionnent pas.",
             "Hors ligne, les Paramètres indiquent que les mises à jour n'ont pas pu être vérifiées.",
         ],
@@ -210,17 +210,17 @@ DOWNLOAD = {
         "bug_mail": "Ou écrivez à",
     },
     "en": {
-        "title": "Download Raye Linux",
-        "description": "Download Raye Linux 1.0 Beta Sundog for free: the ISO image, its "
+        "title": "Download SlateOS",
+        "description": "Download SlateOS 1.0 Beta Sundog for free: the ISO image, its "
                        "checksum, how to check it and write it to a USB stick.",
         "accept_title": "Before you download: this is a public beta",
         "accept_items": [
-            "Raye Linux 1.0 Beta is a beta. It can have many bugs, crash and, in rare cases, "
+            "SlateOS 1.0 Beta is a beta. It can have many bugs, crash and, in rare cases, "
             "lose data.",
             "Installing can erase the whole disk you pick. Back up your important files "
             "before you install, and prefer a test PC or a virtual machine.",
             "The software is provided “as is”, without any warranty, as its free licenses "
-            "say. To the fullest extent the law allows, Raye Linux and its contributors are "
+            "say. To the fullest extent the law allows, SlateOS and its contributors are "
             "not liable for any damage, data loss or other problem that comes from "
             "downloading, installing or using it.",
             "You install and use it at your own risk, and you are responsible for the "
@@ -235,7 +235,7 @@ DOWNLOAD = {
         "accept_close": "Cancel",
         "status": "Public beta",
         "get_title": "Download",
-        "lede": "The Raye Linux image, to write to a USB stick to install it. If "
+        "lede": "The SlateOS image, to write to a USB stick to install it. If "
                 "something doesn't work, write to me.",
         "file": "ISO image",
         "kind": "64-bit ISO, UEFI start",
@@ -252,7 +252,7 @@ DOWNLOAD = {
         "verify": "Check the download",
         "verify_steps": [
             ("Put the parts back together, if you took the GitHub mirror:", "join"),
-            ("Check that the checksum list really comes from Raye Linux. "
+            ("Check that the checksum list really comes from SlateOS. "
              "It must say “Good signature”:", "gpg"),
             ("Check the image. It must say “OK”:", "sum"),
         ],
@@ -279,13 +279,13 @@ DOWNLOAD = {
         "known_items": [
             "<strong>Older AMD cards</strong> (RX 400 and 500, like the RX 550): on some PCs they "
             "still start at a low resolution with low frame rates. We are working on it. If the "
-            "screen stays black, pick \"Safe graphics\" on the USB stick; once installed, Raye "
+            "screen stays black, pick \"Safe graphics\" on the USB stick; once installed, Slate "
             "switches to a simpler display mode by itself if the desktop fails to show twice "
             "in a row.",
             "<strong>NVIDIA cards</strong>: the game speed fix has not been tried by us on a "
             "real NVIDIA card yet. If your games are still slow, say so on Discord.",
-            "The terminal, the screenshot tool and a few dialogs wear Raye's colors but are "
-            "not redrawn as Raye apps yet.",
+            "The terminal, the screenshot tool and a few dialogs wear Slate's colors but are "
+            "not redrawn as Slate apps yet.",
             ".exe programs: the first start takes a few seconds, and not all of them run.",
             "Offline, Settings says updates could not be checked.",
         ],
@@ -297,7 +297,7 @@ DOWNLOAD = {
     },
 }
 
-FINGERPRINT = "EA73 69D4 C3A3 10B2 DF3D  FC16 D3AA 2E62 5DDE 161E"
+FINGERPRINT = "3A9B 618D E52B 2BBF A09F  044B BFA3 AB67 9829 BDB1"
 MONTHS = {
     "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
            "septembre", "octobre", "novembre", "décembre"],
@@ -359,10 +359,10 @@ def site_stats(lang):
               ("complete", "downloads"), ("machines", "PCs"))
     items = "".join(f'<div><dt>{label}</dt><dd data-stat="{key}">{num(s[key])}</dd></div>' for key, label in labels)
     note = (f"Téléchargements : toutes les copies complètes de l'image servies par Cloudflare depuis le 14 novembre. PC : toutes "
-            f"les adresses qui ont cherché des mises à jour Raye depuis le 12 novembre. Au <span data-stat='date'>{date_text(lang, s['date'])}</span>."
+            f"les adresses qui ont cherché des mises à jour Slate depuis le 12 novembre. Au <span data-stat='date'>{date_text(lang, s['date'])}</span>."
             if lang == "fr" else
             f"Downloads: every full copy of the image served by Cloudflare since November 14. PCs: every address "
-            f"that has checked for Raye updates since November 12. As of <span data-stat='date'>{date_text(lang, s['date'])}</span>.")
+            f"that has checked for Slate updates since November 12. As of <span data-stat='date'>{date_text(lang, s['date'])}</span>.")
     return f'<dl class="site-stats">{items}</dl>\n<p class="site-stats-note">{note}</p>'
 
 
@@ -370,7 +370,7 @@ def download(lang, shell=None):
     """The download page. `shell` is the V1 site, which brings its own
     head, top bar and footer; without it the page wears the coming-soon ones."""
     t, d = T[lang], DOWNLOAD[lang]
-    page_head = (shell.head if shell else head)(lang, 'download', d['get_title'] + ' · Raye Linux',
+    page_head = (shell.head if shell else head)(lang, 'download', d['get_title'] + ' · SlateOS',
                                                  d['description'])
     page_top = shell.topbar(lang, 'download') if shell else topbar(lang, 'download')
     page_foot = shell.footer(lang) if shell else footer(lang)
@@ -385,7 +385,7 @@ def download(lang, shell=None):
         "join": pre(f"cat {parts} &gt; {iso}")
                 + f'<p class="small">{d["join_other"]}</p>'
                 + pre(f"copy /b {' + '.join(info['parts'])} {iso}"),
-        "gpg": pre("gpg --import raye-archive.asc\ngpg --verify SHA256SUMS.asc SHA256SUMS"),
+        "gpg": pre("gpg --import slate-archive.asc\ngpg --verify SHA256SUMS.asc SHA256SUMS"),
         "sum": pre("sha256sum --check --ignore-missing SHA256SUMS"),
     }
     steps = "\n".join(f"<li><p>{text}</p>\n{commands[key]}</li>"
@@ -432,7 +432,7 @@ def download(lang, shell=None):
 <ul class="dl-links">
 <li><a href="{folder}SHA256SUMS">{d['sums']}</a></li>
 <li><a href="{folder}SHA256SUMS.asc">{d['sig']}</a></li>
-<li><a href="{folder}raye-archive.asc">{d['key']}</a></li>
+<li><a href="{folder}slate-archive.asc">{d['key']}</a></li>
 <li><a href="{folder}{notes}">{d['notes']}</a></li>
 </ul>
 </section>
@@ -482,7 +482,7 @@ def download(lang, shell=None):
 <h2 id="bug-title">{d['bug']}</h2>
 <p>{d['bug_text']}</p>
 <p><a href="{DISCORD}" rel="noopener">{d['bug_issue']}</a> · {d['bug_mail']}
-<a href="mailto:bonjour@rayelinux.com">bonjour@rayelinux.com</a></p>
+<a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a></p>
 </section>
 </div>
 </main>
@@ -509,7 +509,7 @@ def head(lang, page, title, description, extra=""):
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#141318">
+<meta name="theme-color" content="#131414">
 <link rel="canonical" href="{URL}{here}">
 <link rel="alternate" hreflang="{lang}" href="{URL}{here}">
 <link rel="alternate" hreflang="{other}" href="{URL}{there}">
@@ -517,7 +517,7 @@ def head(lang, page, title, description, extra=""):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Raye Linux">
+<meta property="og:site_name" content="SlateOS">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{URL}{here}">
@@ -535,7 +535,7 @@ def head(lang, page, title, description, extra=""):
 
 
 def structured_data(lang):
-    """schema.org data for the home page: what Raye Linux is and who makes it,
+    """schema.org data for the home page: what SlateOS is and who makes it,
     so a search for the name finds this site. A data block, not a script:
     the CSP does not apply to it and nothing runs."""
     info = release_info()
@@ -543,11 +543,11 @@ def structured_data(lang):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "SoftwareApplication",
-             "name": "Raye Linux",
+             "name": "SlateOS",
              "description": T[lang]["description"],
              "applicationCategory": "OperatingSystem",
              "operatingSystem": "Linux",
-             "softwareVersion": info["title"].replace("Raye Linux ", ""),
+             "softwareVersion": info["title"].replace("SlateOS ", ""),
              "datePublished": info["date"],
              "isAccessibleForFree": True,
              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"},
@@ -558,12 +558,12 @@ def structured_data(lang):
              "publisher": {"@id": URL + "/#organization"}},
             {"@type": "Organization",
              "@id": URL + "/#organization",
-             "name": "Raye Linux",
+             "name": "SlateOS",
              "url": URL + "/",
-             "logo": URL + "/assets/raye-eye.svg",
-             "email": "bonjour@rayelinux.com",
-             "sameAs": ["https://github.com/Raye-Linux", "https://codeberg.org/Raye-Linux",
-                        "https://gitlab.com/raye-linux", DISCORD]},
+             "logo": URL + "/assets/slate-eye.svg",
+             "email": "bonjour@slateos.invalid",
+             "sameAs": ["https://github.com/Slate-Inside", "https://codeberg.org/Slate-Inside",
+                        "https://gitlab.com/slate-inside", DISCORD]},
         ],
     }
     text = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
@@ -615,7 +615,7 @@ def topbar(lang, page):
     return f"""<header class="topbar">
 <div class="topbar-in">
 <a class="brand" href="{PATHS[lang]['home']}" aria-label="{t['brand_label']}">
-<img src="/assets/raye-mark.svg" alt="" width="28" height="28"><span>Raye Linux</span></a>
+<img src="/assets/slate-mark.svg" alt="" width="28" height="28"><span>SlateOS</span></a>
 <nav class="nav" aria-label="{h['nav_label']}">
 <ul>
 {links}
@@ -632,10 +632,10 @@ def topbar(lang, page):
 
 
 FOOTER = {
-    "fr": {"made": "Fait au Québec par une seule personne.", "site": "Raye Linux",
+    "fr": {"made": "Un fork libre de Raye Linux 2.0.", "site": "SlateOS",
            "shots": "Captures", "inside": "Ce qu'il y a dedans", "questions": "Questions",
            "help": "Aide", "legal": "Légal", "licenses": "Licences"},
-    "en": {"made": "Made in Québec by one person.", "site": "Raye Linux",
+    "en": {"made": "A free fork of Raye Linux 2.0.", "site": "SlateOS",
            "shots": "Screenshots", "inside": "What's in it", "questions": "Questions",
            "help": "Help", "legal": "Legal", "licenses": "Licenses"},
 }
@@ -650,7 +650,7 @@ def footer(lang, note=""):
 <div class="wrap">
 <div class="footer-cols">
 <div class="footer-brand">
-<img src="/assets/raye-mark.svg" alt="" width="28" height="28">
+<img src="/assets/slate-mark.svg" alt="" width="28" height="28">
 <p>{t['rights']}<br>{f['made']}</p>
 </div>
 <div>
@@ -666,7 +666,7 @@ def footer(lang, note=""):
 <h2>{f['help']}</h2>
 <ul>
 <li><a href="{DISCORD}" rel="noopener">Discord</a></li>
-<li><a href="mailto:bonjour@rayelinux.com">bonjour@rayelinux.com</a></li>
+<li><a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a></li>
 </ul>
 </div>
 <div>
@@ -693,26 +693,26 @@ SHOT_DATE = {"fr": "8 novembre 2026", "en": "November 8, 2026"}
 
 HOME = {
     "fr": {
-        "title": "Raye Linux — un bureau Linux gratuit que vous savez déjà utiliser",
+        "title": "SlateOS — un bureau Linux gratuit que vous savez déjà utiliser",
         "nav_label": "Sur cette page",
         "nav": [("captures", "Captures"), ("nouveautes", "Dedans"),
                 ("questions", "Questions")],
         "nav_signup": "M'inscrire",
         "status": "Bêta publique",
         "h1": "Un bureau que vous savez déjà utiliser.",
-        "lede": "Raye Linux est un système gratuit pour votre PC. La barre des tâches, le "
+        "lede": "SlateOS est un système gratuit pour votre PC. La barre des tâches, le "
                 "menu Démarrer et les Paramètres sont là où vous les cherchez, donc pas "
                 "besoin de tout réapprendre. La bêta publique vient de sortir et dure une "
                 "à deux semaines avant la 1.0. Il reste des bugs, c'est le but de la bêta.",
         "cta": "Télécharger la bêta",
         "cta_more": "Voir les captures",
         "facts": ["Gratuit", "En français et en anglais", "Prévu pour Secure Boot et TPM"],
-        "byline": "Fait par une seule personne, au Québec. Bêta publiée le {date}.",
-        "hero_alt": "Le haut du menu Démarrer de Raye : la barre de recherche, puis onze "
+        "byline": "Un fork libre de Raye Linux 2.0. Version du {date}.",
+        "hero_alt": "Le haut du menu Démarrer de Slate : la barre de recherche, puis onze "
                     "applications épinglées, dont Fichiers, Firefox, Store, Paramètres, "
                     "Terminal et Calculatrice.",
         "hero_caption": "Le haut du menu Démarrer. Toutes les images de cette page "
-                        "sont des captures de Raye, prises sur un PC de test le "
+                        "sont des captures de Slate, prises sur un PC de test le "
                         "{date}.",
         "shots_title": "Faites le tour",
         "shots_lede": "Quatre écrans de la version de test, sans retouche. Cliquez sur "
@@ -741,7 +741,7 @@ HOME = {
              "les aviez laissées. Sur cette capture, la date est encore en anglais : "
              "c'est noté, et ce sera corrigé avant la sortie.",
              "L'écran de verrouillage : une grande horloge et la date sur le fond violet "
-             "de Raye."),
+             "de Slate."),
         ],
         "coming_title": "Ce qu'il y a dedans",
         "coming_lede": "Ce qui marche déjà dans la bêta. Le reste se peaufine d'ici la 1.0.",
@@ -755,7 +755,7 @@ HOME = {
              "Celles qui touchent au système lui-même, comme le noyau ou les pilotes, "
              "attendent que vous choisissiez de redémarrer."),
             ("Secure Boot et chiffrement",
-             "Raye démarre sur un PC où Secure Boot est activé. Si vous chiffrez le disque, la puce "
+             "Slate démarre sur un PC où Secure Boot est activé. Si vous chiffrez le disque, la puce "
              "TPM le déverrouille au démarrage sur votre PC ; branché sur un autre, il "
              "reste illisible."),
             ("En français et en anglais",
@@ -767,29 +767,29 @@ HOME = {
         "full_list": {False: "La liste complète sera sur la page de téléchargement, au lancement.",
                       True: "La liste complète est sur la page de téléchargement."},
         "faq": [
-            ("Qui fait Raye Linux ?",
-             "Une seule personne, techoraye, au Québec. Raye a commencé en 2026 parce que "
-             "je voulais un Linux qu'on prend en main sans tout réapprendre. La bêta publique "
-             "est sortie le 14 novembre 2026. Pour me parler, le plus simple est le serveur "
-             "Discord, ou bonjour@rayelinux.com."),
+            ("Qui fait SlateOS ?",
+             "SlateOS est un fork libre de Raye Linux 2.0, repris sous un autre nom et avec "
+             "une autre identité visuelle, comme le demandent les licences et la marque de "
+             "Raye Linux. Pour nous écrire : bonjour@slateos.invalid, ou "
+             "github.com/Slate-Inside."),
             ("C'est gratuit ?",
-             "Oui. Raye Linux ne coûte rien à télécharger ni à utiliser, et il n'y a "
+             "Oui. SlateOS ne coûte rien à télécharger ni à utiliser, et il n'y a "
              "aucune publicité dedans."),
             ("Sur quoi c'est basé ?",
-             "Raye Linux est basé sur Ubuntu 26.04 LTS. Cela lui donne des années de "
+             "SlateOS est basé sur Ubuntu 26.04 LTS. Cela lui donne des années de "
              "correctifs de sécurité et des pilotes pour la plupart des PC. Le bureau, les "
              "applications et les réglages par-dessus sont les nôtres."),
             ("Je peux l'essayer avant de l'installer ?",
              "Oui. Écrivez l'image sur une clé USB, démarrez dessus et choisissez « Essayer "
-             "Raye Linux sans l'installer » : Raye tourne depuis la clé et rien ne change sur "
-             "votre PC. Pour l'installer ensuite, redémarrez et choisissez « Installer Raye "
+             "SlateOS sans l'installer » : Slate tourne depuis la clé et rien ne change sur "
+             "votre PC. Pour l'installer ensuite, redémarrez et choisissez « Installer Slate "
              "Linux »."),
             ("Je peux garder mon système actuel et mes fichiers ?",
-             "Oui. L'installation peut mettre Raye à côté de votre système, en le réduisant "
-             "sans risque, et demande avant de toucher à quoi que ce soit. Si Raye le remplace, "
+             "Oui. L'installation peut mettre Slate à côté de votre système, en le réduisant "
+             "sans risque, et demande avant de toucher à quoi que ce soit. Si Slate le remplace, "
              "le choix « Remplacer … et garder mes fichiers » garde le Bureau, les Documents, les "
              "Téléchargements, la Musique, les Images et les Vidéos, avec le fond d'écran, les "
-             "réseaux Wi-Fi et le profil du navigateur. Installé à côté, Raye propose de "
+             "réseaux Wi-Fi et le profil du navigateur. Installé à côté, Slate propose de "
              "copier vos fichiers après la première connexion. Faites quand même une "
              "sauvegarde avant."),
             ("Mes programmes vont-ils fonctionner ?",
@@ -804,31 +804,31 @@ HOME = {
              "anti-triche dans le noyau, comme Valorant ou Fortnite, ne fonctionnent pas."),
             ("Quel PC faut-il ?",
              "Un PC Intel ou AMD 64 bits, qui démarre en mode UEFI ou dans l'ancien mode BIOS, "
-             "avec au moins 4 Go de mémoire. Une fois démarré, sans rien d'ouvert, Raye en "
+             "avec au moins 4 Go de mémoire. Une fois démarré, sans rien d'ouvert, Slate en "
              "utilise environ 850 Mo (mesuré dans une machine virtuelle "
              "de test) : le reste est pour vos applis, et 8 Go valent mieux pour beaucoup "
              "d'onglets ou les jeux. {full_list}"),
             ("Et sur un vieux PC ?",
-             "Raye démarre aussi dans l'ancien mode BIOS. Si le processeur est ancien, "
-             "l'installation le dit dès sa première page : Raye fonctionne, mais certaines "
+             "Slate démarre aussi dans l'ancien mode BIOS. Si le processeur est ancien, "
+             "l'installation le dit dès sa première page : Slate fonctionne, mais certaines "
              "applis et certains jeux en demandent un plus récent. Nous l'avons essayé dans une "
              "machine virtuelle de test en mode BIOS, avec un processeur ancien, sans 3D et "
-             "2 Go de mémoire : Raye démarre, s'installe et ouvre le bureau. 4 Go ou plus "
+             "2 Go de mémoire : Slate démarre, s'installe et ouvre le bureau. 4 Go ou plus "
              "restent conseillés."),
             ("Et sur un Chromebook ?",
-             "Beaucoup de Chromebooks à processeur Intel ou AMD peuvent faire tourner Raye, "
-             "avec un micrologiciel communautaire appelé MrChromebox. Raye règle la rangée de "
+             "Beaucoup de Chromebooks à processeur Intel ou AMD peuvent faire tourner Slate, "
+             "avec un micrologiciel communautaire appelé MrChromebox. Slate règle la rangée de "
              "touches du haut. C'est plus de travail que sur un PC : les étapes sont dans le "
-             "manuel de Raye, sur la page <a href=\"/fr/code-source/\">code source</a>. Les "
+             "manuel de Slate, sur la page <a href=\"/fr/code-source/\">code source</a>. Les "
              "Chromebooks à processeur ARM ne sont pas pris en charge."),
             ("L'écran reste noir, que faire ?",
-             "Sur le menu de la clé USB, choisissez « Safe graphics ». Une fois Raye installé, "
-             "si le bureau ne s'affiche pas deux fois de suite, Raye passe tout seul à un "
+             "Sur le menu de la clé USB, choisissez « Safe graphics ». Une fois Slate installé, "
+             "si le bureau ne s'affiche pas deux fois de suite, Slate passe tout seul à un "
              "mode d'affichage plus simple. Certaines cartes AMD plus anciennes (RX 550…) "
              "posent encore problème : dites-le sur le serveur Discord, dans #bugs, avec le "
              "nom de votre carte."),
             ("Mon portable ne sort pas de la veille.",
-             "Raye s'en rend compte : la première fois, il vous prévient, et la deuxième fois "
+             "Slate s'en rend compte : la première fois, il vous prévient, et la deuxième fois "
              "de suite, il désactive la veille. Fermer le capot verrouille alors le PC et "
              "éteint l'écran. Vous pouvez la réactiver dans Paramètres > Système > "
              "Alimentation et batterie."),
@@ -838,7 +838,7 @@ HOME = {
              "disque, la puce TPM ne le déverrouille que sur votre PC. Le DNS chiffré est à "
              "un clic dans les réglages du réseau. Les mises à jour arrivent toutes seules."),
             ("Comment marchent les mises à jour ?",
-             "Raye Update les trouve et les installe tout seul ; celles qui touchent au "
+             "Slate Update les trouve et les installe tout seul ; celles qui touchent au "
              "système attendent que vous choisissiez de redémarrer. Celles du système de base "
              "viennent d'un serveur de votre pays quand il y en a un. La bêta n'expire pas : pas besoin "
              "de réinstaller pour avoir la suivante."),
@@ -849,14 +849,14 @@ HOME = {
             ("Je peux avoir un autre bureau que KDE Plasma ?",
              "L'installation vous laisse choisir KDE Plasma (conseillé) ou Hyprland, un "
              "bureau en mosaïque. Les deux ont la barre des tâches et le menu Démarrer de "
-             "Raye. Hyprland est plus récent et moins essayé."),
-            ("Je peux aider à faire Raye ?",
+             "Slate. Hyprland est plus récent et moins essayé."),
+            ("Je peux aider à faire Slate ?",
              "Oui, l'équipe recrute : développeurs, modérateurs, aide aux utilisateurs, testeurs, "
              "traducteurs, designers et créateurs de vidéos. Rejoignez le serveur Discord et postulez "
              "dans le salon #join-the-team : quelques questions, puis l'équipe vous répond."),
             ("Et la version 1.0 ?",
              "Les bêtas de la 1.0 sortent l'une après l'autre, et vous téléchargez toujours "
-             "la plus récente. Raye Update apporte chaque nouvelle bêta à un Raye déjà "
+             "la plus récente. Slate Update apporte chaque nouvelle bêta à un Slate déjà "
              "installé. Ce qui reste avant la 1.0 finale est dans la "
              "<a href=\"/fr/feuille-de-route/\">feuille de route</a>. Laissez votre courriel si "
              "vous voulez que je vous écrive le jour de sa sortie."),
@@ -870,7 +870,7 @@ HOME = {
         "shots_note": "Captures : version de test du {date}, sur un PC de test.",
         "note_title": "Un mot",
         "note": [
-            "Je fais Raye pour qu'on puisse changer de système sans réapprendre son "
+            "Je fais Slate pour qu'on puisse changer de système sans réapprendre son "
             "ordinateur. La barre des tâches, Démarrer et les Paramètres doivent être là "
             "où la main va déjà, et quand ce n'est pas le cas, c'est un bogue.",
             "La bêta publique est sortie le 14 novembre. Elle a encore des défauts, et "
@@ -882,26 +882,26 @@ HOME = {
         "log_next": "Et ensuite ? La feuille de route",
     },
     "en": {
-        "title": "Raye Linux — a free Linux desktop you already know how to use",
+        "title": "SlateOS — a free Linux desktop you already know how to use",
         "nav_label": "On this page",
         "nav": [("captures", "Screenshots"), ("nouveautes", "What's in it"),
                 ("questions", "Questions")],
         "nav_signup": "Sign up",
         "status": "Public beta",
         "h1": "A desktop you already know how to use.",
-        "lede": "Raye Linux is a free system for your PC. The taskbar, the Start menu and "
+        "lede": "SlateOS is a free system for your PC. The taskbar, the Start menu and "
                 "Settings sit where you expect them, so there's nothing to relearn. The "
                 "public beta just came out and runs for one to two weeks before 1.0. "
                 "There are still bugs, that's what the beta is for.",
         "cta": "Download the beta",
         "cta_more": "See the screenshots",
         "facts": ["Free", "In English and French", "Made for Secure Boot and TPM"],
-        "byline": "Made by one person in Québec. Beta out on {date}.",
-        "hero_alt": "The top of the Raye Start menu: the search box, then eleven pinned "
+        "byline": "A free fork of Raye Linux 2.0. Release of {date}.",
+        "hero_alt": "The top of the Slate Start menu: the search box, then eleven pinned "
                     "apps, among them Files, Firefox, Store, Settings, Terminal and "
                     "Calculator.",
         "hero_caption": "The top of the Start menu. Every picture on this page is a "
-                        "screenshot of Raye, taken on a test PC on {date}.",
+                        "screenshot of Slate, taken on a test PC on {date}.",
         "shots_title": "Have a look around",
         "shots_lede": "Four screens from the test version, not touched up. Click a picture "
                       "to open it full size.",
@@ -926,7 +926,7 @@ HOME = {
             ("lock", "Lock screen",
              "Press a key, type your password, and every open app is where you left "
              "it.",
-             "The lock screen: a large clock and the date over the purple Raye "
+             "The lock screen: a large clock and the date over the purple Slate "
              "background."),
         ],
         "coming_title": "What's in it",
@@ -941,7 +941,7 @@ HOME = {
              "system itself, like the kernel or drivers, wait until you choose to "
              "restart."),
             ("Secure Boot and encryption",
-             "Raye starts on a PC with Secure Boot turned on. If you encrypt the disk, the TPM chip "
+             "Slate starts on a PC with Secure Boot turned on. If you encrypt the disk, the TPM chip "
              "unlocks it at startup on your PC; put it in another one and it can't be "
              "read."),
             ("In English and French",
@@ -952,28 +952,27 @@ HOME = {
         "full_list": {False: "The full list will be on the download page at launch.",
                       True: "The full list is on the download page."},
         "faq": [
-            ("Who makes Raye Linux?",
-             "One person, techoraye, in Québec. I started Raye in 2026 because I wanted a "
-             "Linux you can pick up without relearning everything. The public beta came out "
-             "on November 14, 2026. The easiest way to reach me is the Discord server, or "
-             "bonjour@rayelinux.com."),
+            ("Who makes SlateOS?",
+             "SlateOS is a free fork of Raye Linux 2.0, carried on under its own name and "
+             "look, as Raye Linux's licenses and trademark ask. To reach us: "
+             "bonjour@slateos.invalid, or github.com/Slate-Inside."),
             ("Is it free?",
-             "Yes. Raye Linux costs nothing to download or use, and there are no ads in "
+             "Yes. SlateOS costs nothing to download or use, and there are no ads in "
              "it."),
             ("What is it built on?",
-             "Raye Linux is based on Ubuntu 26.04 LTS. That gives it years of security "
+             "SlateOS is based on Ubuntu 26.04 LTS. That gives it years of security "
              "fixes and drivers for most PCs. The desktop, the apps and the settings on "
              "top are ours."),
             ("Can I try it before installing?",
-             "Yes. Write the image to a USB stick, start from it and pick \"Try Raye Linux "
-             "without installing\": Raye runs from the stick and nothing changes on your PC. "
-             "To install it later, restart and pick \"Install Raye Linux\"."),
+             "Yes. Write the image to a USB stick, start from it and pick \"Try SlateOS "
+             "without installing\": Slate runs from the stick and nothing changes on your PC. "
+             "To install it later, restart and pick \"Install SlateOS\"."),
             ("Can I keep my current system and my files?",
-             "Yes. Setup can put Raye next to the system you have, shrinking it safely, and "
-             "asks before it changes anything. If Raye replaces it, the \"Replace … and keep "
+             "Yes. Setup can put Slate next to the system you have, shrinking it safely, and "
+             "asks before it changes anything. If Slate replaces it, the \"Replace … and keep "
              "my files\" choice keeps your Desktop, Documents, Downloads, Music, Pictures and Videos, "
              "with your wallpaper, Wi-Fi networks and browser profile. Installed next to it, "
-             "Raye offers to copy your files over after the first sign-in. Back up first "
+             "Slate offers to copy your files over after the first sign-in. Back up first "
              "anyway."),
             ("Will my programs still work?",
              "Many .exe programs install and open with a double-click, and get what they "
@@ -986,28 +985,28 @@ HOME = {
              "anti-cheat, like Valorant or Fortnite, don't run."),
             ("What kind of PC do I need?",
              "A 64-bit Intel or AMD PC that starts in UEFI mode or the older BIOS mode, with "
-             "at least 4 GB of memory. Once started, with nothing open, Raye uses about "
+             "at least 4 GB of memory. Once started, with nothing open, Slate uses about "
              "850 MB of it (measured in a test virtual machine): the rest is "
              "for your apps, and 8 GB is better for lots of tabs or games. {full_list}"),
             ("What about an older PC?",
-             "Raye also starts in the older BIOS mode. If the processor is old, Setup says so "
-             "on its first page: Raye runs, but some apps and games need a newer one. We tried "
+             "Slate also starts in the older BIOS mode. If the processor is old, Setup says so "
+             "on its first page: Slate runs, but some apps and games need a newer one. We tried "
              "it in a test virtual machine in BIOS mode, with an older processor, no 3D and "
-             "2 GB of memory: Raye starts, installs and opens the desktop. 4 GB or more is "
+             "2 GB of memory: Slate starts, installs and opens the desktop. 4 GB or more is "
              "still recommended."),
             ("What about a Chromebook?",
-             "Many Chromebooks with an Intel or AMD processor can run Raye, with a community "
-             "firmware called MrChromebox. Raye sets up the top row of keys. It takes more "
-             "work than a PC: the steps are in the Raye handbook, on the "
+             "Many Chromebooks with an Intel or AMD processor can run Slate, with a community "
+             "firmware called MrChromebox. Slate sets up the top row of keys. It takes more "
+             "work than a PC: the steps are in the Slate handbook, on the "
              "<a href=\"/en/source/\">source code</a> page. Chromebooks with an ARM "
              "processor are not supported."),
             ("The screen stays black. What do I do?",
-             "On the USB stick's menu, pick \"Safe graphics\". Once Raye is installed, if the "
-             "desktop fails to show twice in a row, Raye switches to a simpler display mode "
+             "On the USB stick's menu, pick \"Safe graphics\". Once Slate is installed, if the "
+             "desktop fails to show twice in a row, Slate switches to a simpler display mode "
              "by itself. Some older AMD cards (RX 550…) still have trouble: say so on the "
              "Discord server, in #bugs, with the name of your card."),
             ("My laptop doesn't wake up from sleep.",
-             "Raye notices: the first time it warns you, and the second time in a row it "
+             "Slate notices: the first time it warns you, and the second time in a row it "
              "turns sleep off. Closing the lid then locks the PC and turns the screen off. "
              "You can turn sleep back on in Settings > System > Power & battery."),
             ("Is it safe?",
@@ -1016,7 +1015,7 @@ HOME = {
              "unlocks it on your PC only. Encrypted DNS is one click away in the network's "
              "settings. Updates come by themselves."),
             ("How do updates work?",
-             "Raye Update finds and installs them by itself; the ones that touch the system "
+             "Slate Update finds and installs them by itself; the ones that touch the system "
              "wait until you choose to restart. Those of the base system come from a server in "
              "your country when there is one. The beta doesn't expire: you never need to reinstall to get the "
              "next one."),
@@ -1026,14 +1025,14 @@ HOME = {
              "a list of apps with tiles."),
             ("Can I use another desktop than KDE Plasma?",
              "Setup lets you pick KDE Plasma (recommended) or Hyprland, a tiling desktop. "
-             "Both get Raye's taskbar and Start menu. Hyprland is newer and less tested."),
-            ("Can I help build Raye?",
+             "Both get Slate's taskbar and Start menu. Hyprland is newer and less tested."),
+            ("Can I help build Slate?",
              "Yes, the team is recruiting: developers, moderators, support helpers, testers, "
              "translators, designers and video creators. Join the Discord server and apply in "
              "the #join-the-team channel: a few questions, then the team replies to you."),
             ("What about 1.0?",
              "The 1.0 betas come out one after the other, and you always download the "
-             "newest. Raye Update brings each new beta to Raye already installed. What's left "
+             "newest. Slate Update brings each new beta to Slate already installed. What's left "
              "before the final 1.0 is on the <a href=\"/en/roadmap/\">roadmap</a>. Leave your "
              "email if you want me to write you the day it's out."),
         ],
@@ -1046,7 +1045,7 @@ HOME = {
         "shots_note": "Screenshots: test version of {date}, on a test PC.",
         "note_title": "A word",
         "note": [
-            "I'm making Raye so that switching systems doesn't mean learning your "
+            "I'm making Slate so that switching systems doesn't mean learning your "
             "computer all over again. The taskbar, Start and Settings should be where "
             "your hand already goes, and when they aren't, that's a bug.",
             "The public beta came out on November 14. It still has rough edges, and "
@@ -1063,34 +1062,34 @@ HOME = {
 # newest first; rewrite the old ones out rather than letting the list grow.
 CHANGES = [
     ("2026-11-21", "1.0 Beta Sundog",
-     {"fr": "Raye Linux 1.0 Bêta Sundog : KDE Plasma ou Hyprland au choix, un style de bureau classique, vos "
+     {"fr": "SlateOS 1.0 Bêta Sundog : KDE Plasma ou Hyprland au choix, un style de bureau classique, vos "
             "fichiers de votre ancien système dans Paramètres, un mode jeu automatique, moins de mémoire et des mises à "
             "jour qui finissent toujours sur la dernière version. Nouveau téléchargement, et mise à jour par "
-            "Raye Update.",
-      "en": "Raye Linux 1.0 Beta Sundog: pick KDE Plasma or Hyprland, a classic desktop style, your files "
+            "Slate Update.",
+      "en": "SlateOS 1.0 Beta Sundog: pick KDE Plasma or Hyprland, a classic desktop style, your files "
             "from your old system in Settings, an automatic game mode, less memory, and updates that always end on the "
-            "newest version. New download, and an update through Raye Update."}),
+            "newest version. New download, and an update through Slate Update."}),
     ("2026-11-20", "Urgent fixes",
      {"fr": "Deux mises à jour urgentes : les jeux retrouvent leur pleine vitesse sur les cartes NVIDIA, et "
             "les mises à jour ne s'arrêtent plus à moitié (les PC bloqués se réparent seuls).",
       "en": "Two urgent updates: games run at full speed again on NVIDIA cards, and updates no longer stop "
             "halfway (stuck PCs repair themselves)."}),
     ("2026-11-19", "1.0 Beta",
-     {"fr": "Raye Linux 1.0 Bêta Brocken : les applis Horloge et Carte graphique, des avis dans le Raye Store, "
-            "le mode Essayer Raye sans l'installer, et l'installation qui garde vos fichiers en remplaçant "
-            "un autre système. Nouveau téléchargement, et mise à jour par Raye Update.",
-      "en": "Raye Linux 1.0 Beta Brocken: the Clock and Graphics Card apps, reviews in the Raye Store, "
-            "Try Raye without installing, and Setup keeps your files when it replaces another system. "
-            "New download, and an update through Raye Update."}),
+     {"fr": "SlateOS 1.0 Bêta Brocken : les applis Horloge et Carte graphique, des avis dans le Slate Store, "
+            "le mode Essayer Slate sans l'installer, et l'installation qui garde vos fichiers en remplaçant "
+            "un autre système. Nouveau téléchargement, et mise à jour par Slate Update.",
+      "en": "SlateOS 1.0 Beta Brocken: the Clock and Graphics Card apps, reviews in the Slate Store, "
+            "Try Slate without installing, and Setup keeps your files when it replaces another system. "
+            "New download, and an update through Slate Update."}),
     ("2026-11-18", "Graphics",
-     {"fr": "Cartes graphiques plus anciennes : si le bureau ne s'affiche pas deux fois de suite, Raye passe "
+     {"fr": "Cartes graphiques plus anciennes : si le bureau ne s'affiche pas deux fois de suite, Slate passe "
             "tout seul à un mode d'affichage plus simple. Nouveau téléchargement disponible.",
-      "en": "Older graphics cards: if the desktop fails to show twice in a row, Raye switches to a simpler "
+      "en": "Older graphics cards: if the desktop fails to show twice in a row, Slate switches to a simpler "
             "display mode by itself. New download available."}),
-    ("2026-11-16", "Raye Update",
+    ("2026-11-16", "Slate Update",
      {"fr": "Mises à jour plus simples : plus d'étape « Install now », « Restart now » seulement à la toute fin, "
-            "les applis Raye ouvertes se ferment et se rouvrent seules, et plus d'écran « 0 % » à la fin d'une installation.",
-      "en": "Simpler updates: no more \"Install now\" step, \"Restart now\" only at the very end, open Raye apps "
+            "les applis Slate ouvertes se ferment et se rouvrent seules, et plus d'écran « 0 % » à la fin d'une installation.",
+      "en": "Simpler updates: no more \"Install now\" step, \"Restart now\" only at the very end, open Slate apps "
             "close and reopen by themselves, and no more \"0%\" screen at the end of an install."}),
     ("2026-11-16", "Desktop",
      {"fr": "Les applis s'ouvrent à leur propre taille, la réduction s'anime vers la barre des tâches, les icônes "
@@ -1159,7 +1158,7 @@ def home(lang):
 <a class="btn btn-accent" href="{PATHS[lang]['download'] if DOWNLOAD_LIVE else '#signup'}">{h['cta']}</a>
 <a class="more-link" href="#captures">{h['cta_more']}</a>
 </div>
-<p class="byline"><strong>{release_info()['title'].replace('Raye Linux ', '')}</strong> · {h['byline'].format(date=date_text(lang, release_info()['date']))}</p>
+<p class="byline"><strong>{release_info()['title'].replace('SlateOS ', '')}</strong> · {h['byline'].format(date=date_text(lang, release_info()['date']))}</p>
 {site_stats(lang)}
 </div>
 <figure class="hero-shot">
@@ -1199,7 +1198,7 @@ def home(lang):
 <div class="author-note">
 <h2 id="note-title">{h['note_title']}</h2>
 {note}
-<p class="signature">techoraye</p>
+<p class="signature">SlateOS</p>
 </div>
 <div class="changes">
 <h3 id="log-title">{h['log_title']}</h3>
@@ -1262,21 +1261,21 @@ def privacy(lang):
 
 
 LEGAL_DESCRIPTION = {
-    "privacy": {"en": "How Raye Linux and rayelinux.com handle your personal information: "
+    "privacy": {"en": "How SlateOS and slateos.invalid handle your personal information: "
                       "what is kept, why, for how long, and your rights.",
-                "fr": "Comment Raye Linux et rayelinux.com traitent vos renseignements "
+                "fr": "Comment SlateOS et slateos.invalid traitent vos renseignements "
                       "personnels : ce qui est gardé, pourquoi, combien de temps, et vos droits."},
-    "terms": {"en": "The terms of use of Raye Linux and of the rayelinux.com website, "
+    "terms": {"en": "The terms of use of SlateOS and of the slateos.invalid website, "
                     "including the public beta.",
-              "fr": "Les conditions d'utilisation de Raye Linux et du site rayelinux.com, "
+              "fr": "Les conditions d'utilisation de SlateOS et du site slateos.invalid, "
                     "y compris la bêta publique."},
-    "notice": {"en": "Legal notice of rayelinux.com: who publishes the Raye Linux website "
+    "notice": {"en": "Legal notice of slateos.invalid: who publishes the SlateOS website "
                      "and how to reach us.",
-               "fr": "Mentions légales de rayelinux.com : qui publie le site de Raye Linux "
+               "fr": "Mentions légales de slateos.invalid : qui publie le site de SlateOS "
                      "et comment nous joindre."},
-    "licenses": {"en": "The free licenses of Raye Linux and of the software it includes, "
+    "licenses": {"en": "The free licenses of SlateOS and of the software it includes, "
                        "and the trademarks it names.",
-                 "fr": "Les licences libres de Raye Linux et des logiciels qu'il contient, "
+                 "fr": "Les licences libres de SlateOS et des logiciels qu'il contient, "
                        "et les marques qu'il cite."},
 }
 
@@ -1284,7 +1283,7 @@ LEGAL_DESCRIPTION = {
 def legal(lang, page):
     t = T[lang]
     title = legal_text.TITLES[page][lang]
-    return f"""{head(lang, page, title + ' · Raye Linux', LEGAL_DESCRIPTION[page][lang])}
+    return f"""{head(lang, page, title + ' · SlateOS', LEGAL_DESCRIPTION[page][lang])}
 <body>
 <a class="skip-link" href="#main">{'Aller au contenu' if lang == 'fr' else 'Skip to content'}</a>
 {topbar(lang, page)}
@@ -1301,64 +1300,64 @@ def legal(lang, page):
 
 
 # The source code page. Every repository is on GitHub and copied, commit for
-# commit, to Codeberg, GitLab, a copy on Cloudflare (dl.rayelinux.com/git) and our
-# own Forgejo server (git.rayelinux.com).
+# commit, to Codeberg, GitLab, a copy on Cloudflare (dl.slateos.invalid/git) and our
+# own Forgejo server (git.slateos.invalid).
 # GitLab reserves the names "files" and "update", so those two carry a prefix there.
 REPOS = [
     ("iso", "The build of the installation image and the base packages.",
      "La fabrication de l'image d'installation et les paquets de base."),
     ("installer", "Everything from the USB stick to the first desktop.",
      "Tout ce qui se passe entre la clé USB et le premier bureau."),
-    ("theme", "How Raye looks: colours, icons, taskbar, Start menu.",
-     "L'apparence de Raye : couleurs, icônes, barre des tâches, menu Démarrer."),
-    ("desktop", "Raye's builds of the desktop, with its patches.",
-     "Les paquets du bureau, avec les correctifs de Raye."),
-    ("files", "Raye Explorer, the file manager.", "L'Explorateur Raye, le gestionnaire de fichiers."),
+    ("theme", "How Slate looks: colours, icons, taskbar, Start menu.",
+     "L'apparence de Slate : couleurs, icônes, barre des tâches, menu Démarrer."),
+    ("desktop", "Slate's builds of the desktop, with its patches.",
+     "Les paquets du bureau, avec les correctifs de Slate."),
+    ("files", "Slate Explorer, the file manager.", "L'Explorateur Slate, le gestionnaire de fichiers."),
     ("settings", "The Settings app.", "L'application Paramètres."),
-    ("store", "Raye Store, for apps and games.", "Le Raye Store, pour les applis et les jeux."),
-    ("update", "Raye Update, the system updates.", "Raye Update, les mises à jour du système."),
+    ("store", "Slate Store, for apps and games.", "Le Slate Store, pour les applis et les jeux."),
+    ("update", "Slate Update, the system updates.", "Slate Update, les mises à jour du système."),
     ("apps", "Terminal, Notepad, Task Manager, Calculator and the other small apps.",
      "Terminal, Bloc-notes, Gestionnaire des tâches, Calculatrice et les autres petites applis."),
     ("archive", "Opening and extracting ZIP, 7z, RAR and other archives.",
      "L'ouverture et l'extraction des ZIP, 7z, RAR et autres archives."),
     # the Windows layer repo is left off this page until it is renamed (its
     # current name must not appear in what users read); it is public all the same
-    ("account", "Raye accounts: the server and the client.", "Les comptes Raye : le serveur et le client."),
-    ("kernel", "The Raye kernel: CachyOS x XanMod patches plus Raye's own patches and tuning, signed for Secure Boot.",
-     "Le noyau Raye : les correctifs CachyOS x XanMod plus ceux et les réglages de Raye, signé pour le Secure Boot."),
-    ("community", "Raye Community, Raye's own chat: the server and the app.",
-     "Raye Community, le chat de Raye : le serveur et l'appli."),
+    ("account", "Slate accounts: the server and the client.", "Les comptes Slate : le serveur et le client."),
+    ("kernel", "The Slate kernel: CachyOS x XanMod patches plus Slate's own patches and tuning, signed for Secure Boot.",
+     "Le noyau Slate : les correctifs CachyOS x XanMod plus ceux et les réglages de Slate, signé pour le Secure Boot."),
+    ("community", "Slate Community, Slate's own chat: the server and the app.",
+     "Slate Community, le chat de Slate : le serveur et l'appli."),
     ("handbook", "The user guide.", "Le guide d'utilisation."),
     ("website", "This website.", "Ce site."),
-    ("bot", "The Discord bot, and the tools that publish Raye's code and updates.",
-     "Le bot Discord, et les outils qui publient le code et les mises à jour de Raye."),
+    ("bot", "The Discord bot, and the tools that publish Slate's code and updates.",
+     "Le bot Discord, et les outils qui publient le code et les mises à jour de Slate."),
 ]
-GITLAB_NAME = {"files": "raye-files", "update": "raye-update"}
+GITLAB_NAME = {"files": "slate-files", "update": "slate-update"}
 SOURCE = {
     "en": {"title": "Source code",
-           "description": "All the source code of Raye Linux, free software: every repository, "
+           "description": "All the source code of SlateOS, free software: every repository, "
                           "on GitHub, Codeberg, GitLab, Cloudflare and our own server.",
-           "lead": "Raye Linux is free software. All of its code is public, mostly under the GPL; "
+           "lead": "SlateOS is free software. All of its code is public, mostly under the GPL; "
                    "each repository says which licence applies. It lives on GitHub and is copied to "
                    "four other places, so it stays available if one of them goes down.",
            "clone": "To get a copy, clone from any of the five, for example from our own server:",
-           "where": "Where to find it", "repo": "Repository", "ours": "Raye server",
+           "where": "Where to find it", "repo": "Repository", "ours": "Slate server",
            "help": "Found a bug or want to suggest something? Tell us on "
                    "<a href=\"{discord}\" rel=\"noopener\">Discord</a> or at "
-                   "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>. Want to contribute? Read the "
-                   "<a href=\"https://github.com/Raye-Linux/.github/blob/main/CONTRIBUTING.md\" rel=\"noopener\">contributor guide</a>."},
+                   "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. Want to contribute? Read the "
+                   "<a href=\"https://github.com/Slate-Inside/.github/blob/main/CONTRIBUTING.md\" rel=\"noopener\">contributor guide</a>."},
     "fr": {"title": "Code source",
-           "description": "Tout le code source de Raye Linux, un logiciel libre : chaque dépôt, "
+           "description": "Tout le code source de SlateOS, un logiciel libre : chaque dépôt, "
                           "sur GitHub, Codeberg, GitLab, Cloudflare et notre propre serveur.",
-           "lead": "Raye Linux est un logiciel libre. Tout son code est public, surtout sous licence GPL ; "
+           "lead": "SlateOS est un logiciel libre. Tout son code est public, surtout sous licence GPL ; "
                    "chaque dépôt indique la sienne. Il est sur GitHub et copié à quatre autres endroits, "
                    "pour rester disponible si l'un d'eux tombe.",
            "clone": "Pour en avoir une copie, clonez depuis n'importe lequel des cinq, par exemple depuis notre serveur :",
-           "where": "Où le trouver", "repo": "Dépôt", "ours": "Serveur Raye",
+           "where": "Où le trouver", "repo": "Dépôt", "ours": "Serveur Slate",
            "help": "Un bogue, une idée ? Dites-le-nous sur "
                    "<a href=\"{discord}\" rel=\"noopener\">Discord</a> ou à "
-                   "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>. Envie de contribuer ? Lisez le "
-                   "<a href=\"https://github.com/Raye-Linux/.github/blob/main/CONTRIBUTING.md\" rel=\"noopener\">guide des contributeurs</a> (en anglais)."},
+                   "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. Envie de contribuer ? Lisez le "
+                   "<a href=\"https://github.com/Slate-Inside/.github/blob/main/CONTRIBUTING.md\" rel=\"noopener\">guide des contributeurs</a> (en anglais)."},
 }
 
 
@@ -1366,15 +1365,15 @@ def source(lang):
     t, s = T[lang], SOURCE[lang]
     rows = []
     for name, en, fr in REPOS:
-        links = [("GitHub", f"https://github.com/Raye-Linux/{name}"),
-                 ("Codeberg", f"https://codeberg.org/Raye-Linux/{name}"),
-                 ("GitLab", f"https://gitlab.com/raye-linux/{GITLAB_NAME.get(name, name)}"),
-                 ("Cloudflare", f"https://dl.rayelinux.com/git/{name}.git"),
-                 (s["ours"], f"https://git.rayelinux.com/Raye-Linux/{name}")]
+        links = [("GitHub", f"https://github.com/Slate-Inside/{name}"),
+                 ("Codeberg", f"https://codeberg.org/Slate-Inside/{name}"),
+                 ("GitLab", f"https://gitlab.com/slate-inside/{GITLAB_NAME.get(name, name)}"),
+                 ("Cloudflare", f"https://dl.slateos.invalid/git/{name}.git"),
+                 (s["ours"], f"https://github.com/Slate-Inside/{name}")]
         buttons = " · ".join(f'<a href="{url}" rel="noopener">{label}</a>' for label, url in links)
         rows.append(f'<tr><th scope="row">{name}</th><td>{fr if lang == "fr" else en}</td>'
                     f'<td class="source-links">{buttons}</td></tr>')
-    return f"""{head(lang, 'source', s['title'] + ' · Raye Linux', s['description'])}
+    return f"""{head(lang, 'source', s['title'] + ' · SlateOS', s['description'])}
 <body>
 <a class="skip-link" href="#main">{'Aller au contenu' if lang == 'fr' else 'Skip to content'}</a>
 {topbar(lang, 'source')}
@@ -1383,7 +1382,7 @@ def source(lang):
 <h1>{s['title']}</h1>
 <p>{s['lead']}</p>
 <p>{s['clone']}</p>
-{pre("git clone https://git.rayelinux.com/Raye-Linux/iso.git")}
+{pre("git clone https://github.com/Slate-Inside/iso.git")}
 <h2>{s['where']}</h2>
 <div class="table-wrap"><table class="source-table">
 <thead><tr><th scope="col">{s['repo']}</th><th scope="col"></th><th scope="col"></th></tr></thead>
@@ -1518,7 +1517,7 @@ def roadmap(lang):
 </ul>
 </section>""")
     blocks = "\n".join(blocks)
-    return f"""{head(lang, 'roadmap', r['title'] + ' · Raye Linux', r['description'])}
+    return f"""{head(lang, 'roadmap', r['title'] + ' · SlateOS', r['description'])}
 <body>
 <a class="skip-link" href="#main">{'Aller au contenu' if lang == 'fr' else 'Skip to content'}</a>
 {topbar(lang, 'roadmap')}
@@ -1545,8 +1544,8 @@ def not_found():
     """One page for both languages: nginx cannot know which one was meant."""
     return f"""{head('fr', 'home', 'Page introuvable · Page not found', T['fr']['description'])}
 <body class="page-result">
-<header class="topbar"><a class="brand" href="/" aria-label="Raye Linux">
-<img src="/assets/raye-mark.svg" alt="" width="28" height="28"><span>Raye Linux</span></a></header>
+<header class="topbar"><a class="brand" href="/" aria-label="SlateOS">
+<img src="/assets/slate-mark.svg" alt="" width="28" height="28"><span>SlateOS</span></a></header>
 <main id="main" class="result card">
 <section class="result-block" lang="fr"><h1>Page introuvable</h1>
 <p>Cette adresse n'existe pas sur le site.</p>
@@ -1562,7 +1561,7 @@ def not_found():
 
 
 def chooser():
-    """The bare rayelinux.com: no language of its own. lang.js sends the
+    """The bare slateos.invalid: no language of its own. lang.js sends the
     visitor on to /fr/ or /en/ before the page draws; without scripts, the
     two links are all there is."""
     links = "\n".join(
@@ -1573,10 +1572,10 @@ def chooser():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raye Linux</title>
+<title>SlateOS</title>
 <meta name="description" content="{T['en']['description']}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#141318">
+<meta name="theme-color" content="#131414">
 <link rel="canonical" href="{URL}/">
 <link rel="alternate" hreflang="fr" href="{URL}{PATHS['fr']['home']}">
 <link rel="alternate" hreflang="en" href="{URL}{PATHS['en']['home']}">
@@ -1586,11 +1585,11 @@ def chooser():
 <script src="/assets/lang.js"></script>
 </head>
 <body class="page-result">
-<header class="topbar"><a class="brand" href="/" aria-label="Raye Linux">
-<img src="/assets/raye-mark.svg" alt="" width="28" height="28"><span>Raye Linux</span></a></header>
+<header class="topbar"><a class="brand" href="/" aria-label="SlateOS">
+<img src="/assets/slate-mark.svg" alt="" width="28" height="28"><span>SlateOS</span></a></header>
 <main id="main" class="result card">
 <noscript>
-<section class="result-block"><h1>Raye Linux</h1>
+<section class="result-block"><h1>SlateOS</h1>
 <ul class="lang-choice">
 {links}
 </ul></section>
@@ -1670,7 +1669,7 @@ def main():
     if V1_LIVE:
         # The coming-soon French pages lived under /fr/. The V1 site puts
         # French at the root, and nginx sends every old /fr/ address there
-        # (deploy/nginx/raye-site.conf). The old files must not stay in
+        # (deploy/nginx/slate-site.conf). The old files must not stay in
         # site/: deploy copies site/ as it is, and they would be served to
         # anyone who reached them some other way.
         import shutil

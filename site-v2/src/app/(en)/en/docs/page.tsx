@@ -7,11 +7,11 @@ import { notFound } from "next/navigation";
 export function generateMetadata(): Metadata {
   const doc = getDocBySlug("en");
   return {
-    title: doc ? `${doc.title} — Raye Linux` : "Documentation — Raye Linux",
-    description: doc?.description ?? "Complete documentation for Raye Linux 1.0.",
+    title: doc ? `${doc.title} — SlateOS` : "Documentation — SlateOS",
+    description: doc?.description ?? "Complete documentation for SlateOS 1.0.",
     alternates: {
-      canonical: "https://www.rayelinux.com/en/docs/",
-      languages: { en: "https://www.rayelinux.com/en/docs/", fr: "https://www.rayelinux.com/docs/" },
+      canonical: "https://www.slateos.invalid/en/docs/",
+      languages: { en: "https://www.slateos.invalid/en/docs/", fr: "https://www.slateos.invalid/docs/" },
     },
   };
 }

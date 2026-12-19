@@ -9,7 +9,7 @@ const publishedShape = () => ({
       name: "hesaboat",
       avatar: "/api/team/avatar/554847371561926667.png",
       roles: ["developers", "translators"],
-      role_names: ["Raye Developer", "Translator"],
+      role_names: ["Slate Developer", "Translator"],
     }],
   }],
 });

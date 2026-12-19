@@ -13,7 +13,7 @@ Each screenshot is three files, for each language:
 the picture has to show. Until the three files exist, the page shows a
 labelled placeholder.
 
-`manifest.json` says which Raye version and which day each screenshot
+`manifest.json` says which Slate version and which day each screenshot
 shows, one entry per `<id>-<lang>`:
 
     {"desktop-fr": {"version": "1.0", "date": "2026-12-01"}}

@@ -30,7 +30,7 @@ class NoRoadmapTests(unittest.TestCase):
 
 
     def test_old_addresses_lead_to_whats_new(self):
-        with open(os.path.join(NGINX, "raye-site.conf"), encoding="utf-8") as f:
+        with open(os.path.join(NGINX, "slate-site.conf"), encoding="utf-8") as f:
             conf = f.read()
         for path, target in (("en/roadmap", "/en/whats-new/"), ("feuille-de-route", "/nouveautes/"),
                              ("en/whats-next", "/en/whats-new/"), ("ensuite", "/nouveautes/"),

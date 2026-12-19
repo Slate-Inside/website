@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL(path, root), "utf8");
 
 test("the partners page is native in both languages", async () => {
   const content = await read("src/content/partners.ts");
-  for (const link of ["https://discord.gg/sched", "https://www.tiktok.com/@scheduleteams/", "https://github.com/Raye-Linux/security"]) {
+  for (const link of ["https://discord.gg/sched", "https://www.tiktok.com/@scheduleteams/", "https://github.com/Slate-Inside/security"]) {
     assert.ok(content.includes(link));
   }
   for (const page of ["src/app/(fr)/partenaires/page.tsx", "src/app/(en)/en/partners/page.tsx"]) await access(new URL(page, root));
@@ -19,9 +19,9 @@ test("the partners page is native in both languages", async () => {
 });
 
 for (const path of ["../site/telecharger/index.html", "../site/en/download/index.html"]) {
-  test(`${path} announces Raye Linux Security without inline styles`, async () => {
+  test(`${path} announces SlateOS Security without inline styles`, async () => {
     const html = await read(path);
-    assert.ok(html.includes("https://github.com/Raye-Linux/security"));
+    assert.ok(html.includes("https://github.com/Slate-Inside/security"));
     assert.ok(html.includes('id="security-edition"'));
     assert.doesNotMatch(html.match(/<main[\s\S]*<\/main>/)[0], /<style|style="/);
   });

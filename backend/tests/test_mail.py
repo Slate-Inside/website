@@ -2,16 +2,16 @@ import logging
 import os
 import unittest
 
-from raye_site import mailer
-from raye_site.emails import build_confirmation
-from raye_site.mailer import Worker, load_smtp_settings
-from raye_site.store import Store
+from slate_site import mailer
+from slate_site.emails import build_confirmation
+from slate_site.mailer import Worker, load_smtp_settings
+from slate_site.store import Store
 
 from helpers import Clock, FakeSMTP, TempDir, make_certs, make_config, write_smtp_env
 
-CONFIRM = "https://www.rayelinux.com/api/confirm?t=AAA"
-UNSUB = "https://www.rayelinux.com/api/unsubscribe?t=BBB"
-SENDER = "Raye Linux <bonjour@rayelinux.com>"
+CONFIRM = "https://www.slateos.invalid/api/confirm?t=AAA"
+UNSUB = "https://www.slateos.invalid/api/unsubscribe?t=BBB"
+SENDER = "SlateOS <bonjour@slateos.invalid>"
 
 
 class EmailTests(unittest.TestCase):
@@ -22,9 +22,9 @@ class EmailTests(unittest.TestCase):
         self.assertIn("Confirmez", msg["Subject"])
         self.assertEqual(msg["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click")
         lu = msg["List-Unsubscribe"]
-        self.assertIn("<mailto:bonjour@rayelinux.com?subject=unsubscribe>", lu)
+        self.assertIn("<mailto:bonjour@slateos.invalid?subject=unsubscribe>", lu)
         self.assertIn(f"<{UNSUB}>", lu)
-        self.assertTrue(msg["Message-ID"].endswith("@rayelinux.com>"))
+        self.assertTrue(msg["Message-ID"].endswith("@slateos.invalid>"))
         self.assertTrue(msg.is_multipart())
         text = msg.get_body(("plain",)).get_content()
         html = msg.get_body(("html",)).get_content()
@@ -33,7 +33,7 @@ class EmailTests(unittest.TestCase):
         self.assertIn("48 heures", text)
         self.assertIn("En confirmant, vous acceptez de recevoir un seul courriel", text)
         self.assertIn("nouvelles", text)
-        self.assertIn('href="https://www.rayelinux.com/api/confirm?t=AAA"', html)
+        self.assertIn('href="https://www.slateos.invalid/api/confirm?t=AAA"', html)
         self.assertIn('lang="fr"', html)
         self.assertNotIn("<img", html)
         self.assertNotIn("http://", html)
@@ -57,7 +57,7 @@ class EmailTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_confirmation("a@x.ca\r\nBcc: evil@y.ca", "fr", CONFIRM, UNSUB, SENDER)
         with self.assertRaises(ValueError):
-            build_confirmation("a@x.ca", "fr", CONFIRM, UNSUB, "Raye <b@x.ca>\nBcc: e@y.ca")
+            build_confirmation("a@x.ca", "fr", CONFIRM, UNSUB, "Slate <b@x.ca>\nBcc: e@y.ca")
 
 
 class SettingsTests(unittest.TestCase):
@@ -67,7 +67,7 @@ class SettingsTests(unittest.TestCase):
             self.assertIsNone(load_smtp_settings([p]))
             write_smtp_env(p, port=587)
             s = load_smtp_settings([os.path.join(tmp, "nope"), p])
-            self.assertEqual((s.host, s.port, s.user), ("127.0.0.1", 587, "bonjour@rayelinux.com"))
+            self.assertEqual((s.host, s.port, s.user), ("127.0.0.1", 587, "bonjour@slateos.invalid"))
             self.assertEqual(s.password, "s3cret-pass")
             self.assertEqual(s.sender, SENDER)
             self.assertNotIn("s3cret", repr(s))
@@ -86,7 +86,7 @@ class SettingsTests(unittest.TestCase):
                         "garbage line\n")
             s = load_smtp_settings([p])
             self.assertEqual(s.host, "x")
-            self.assertEqual(s.sender, "Raye Linux <bonjour@rayelinux.com>")
+            self.assertEqual(s.sender, "SlateOS <bonjour@slateos.invalid>")
 
 
 class WorkerTests(unittest.TestCase):
@@ -117,7 +117,7 @@ class WorkerTests(unittest.TestCase):
 
     def test_missing_credentials_keeps_mail_and_logs_retry(self):
         self.store.subscribe("a@x.ca", "fr")
-        with self.assertLogs("raye_site.mailer", level="INFO") as logs:
+        with self.assertLogs("slate_site.mailer", level="INFO") as logs:
             out = self.worker().process_once()
         self.assertEqual(out, {"sent": 0, "retry": 1, "dropped": 0})
         self.assertIn("retry in 300 s", "\n".join(logs.output))
@@ -134,11 +134,11 @@ class WorkerTests(unittest.TestCase):
             out = self.worker().process_once()
         self.assertEqual(out["sent"], 1)
         self.assertEqual(self.store.queue_size(), 0)
-        self.assertEqual(smtp.auth_ok, [("bonjour@rayelinux.com", True)])
+        self.assertEqual(smtp.auth_ok, [("bonjour@slateos.invalid", True)])
         sent = smtp.messages[0]
         self.assertTrue(sent["tls"])
         self.assertEqual(sent["rcpts"], ["<a@x.ca>"])
-        self.assertIn("bonjour@rayelinux.com", sent["from"])
+        self.assertIn("bonjour@slateos.invalid", sent["from"])
         text = sent["msg"].get_body(("plain",)).get_content()
         token = text.split("/api/confirm?t=")[1].split()[0]
         self.assertEqual(self.store.confirm(token), ("confirmed", "en"))
@@ -147,7 +147,7 @@ class WorkerTests(unittest.TestCase):
         self.store.subscribe("a@x.ca", "fr")
         with FakeSMTP(self.cert, self.key) as smtp:
             write_smtp_env(os.path.join(self.tmp, "smtp.env"), port=smtp.port)
-            with self.assertLogs("raye_site.mailer", level="WARNING"):
+            with self.assertLogs("slate_site.mailer", level="WARNING"):
                 out = self.worker(smtp_tls_name="other.example").process_once()
         self.assertEqual(out["retry"], 1)
         self.assertEqual(smtp.auth_ok, [])
@@ -157,7 +157,7 @@ class WorkerTests(unittest.TestCase):
         self.store.subscribe("a@x.ca", "fr")
         with FakeSMTP(offer_tls=False) as smtp:
             write_smtp_env(os.path.join(self.tmp, "smtp.env"), port=smtp.port)
-            with self.assertLogs("raye_site.mailer", level="WARNING"):
+            with self.assertLogs("slate_site.mailer", level="WARNING"):
                 out = self.worker().process_once()
         self.assertEqual(out["retry"], 1)
         self.assertEqual(smtp.auth_ok, [])
@@ -166,7 +166,7 @@ class WorkerTests(unittest.TestCase):
         self.store.subscribe("a@x.ca", "fr")
         with FakeSMTP(self.cert, self.key, password="other") as smtp:
             write_smtp_env(os.path.join(self.tmp, "smtp.env"), port=smtp.port)
-            with self.assertLogs("raye_site.mailer", level="WARNING") as logs:
+            with self.assertLogs("slate_site.mailer", level="WARNING") as logs:
                 self.worker().process_once()
                 self.clock.advance(61)
                 self.worker().process_once()
@@ -180,7 +180,7 @@ class WorkerTests(unittest.TestCase):
         self.store.subscribe("a@x.ca", "fr")
         with FakeSMTP(self.cert, self.key, reject_rcpt=True) as smtp:
             write_smtp_env(os.path.join(self.tmp, "smtp.env"), port=smtp.port)
-            with self.assertLogs("raye_site.mailer", level="WARNING"):
+            with self.assertLogs("slate_site.mailer", level="WARNING"):
                 out = self.worker().process_once()
         self.assertEqual(out["dropped"], 1)
         self.assertEqual(self.store.counts()["pending"], 0)
@@ -193,13 +193,13 @@ class WorkerTests(unittest.TestCase):
     def test_thread_runs_and_stops(self):
         w = self.worker()
         w.poll_seconds = 0.05
-        logging.getLogger("raye_site.mailer").setLevel(logging.ERROR)
+        logging.getLogger("slate_site.mailer").setLevel(logging.ERROR)
         try:
             w.start()
             w.wake()
             w.stop()
         finally:
-            logging.getLogger("raye_site.mailer").setLevel(logging.NOTSET)
+            logging.getLogger("slate_site.mailer").setLevel(logging.NOTSET)
         self.assertFalse(w.thread.is_alive())
 
 
@@ -232,7 +232,7 @@ class LaunchMailTests(WorkerTests):
         launch = [m for m in smtp.messages if "bêta publique" in str(m["msg"]["Subject"])]
         self.assertEqual([m["rcpts"] for m in launch], [["<a@x.ca>"]])
         text = launch[0]["msg"].get_body(("plain",)).get_content()
-        self.assertIn("https://www.rayelinux.com/fr/telecharger/", text)
+        self.assertIn("https://www.slateos.invalid/fr/telecharger/", text)
         self.assertNotIn("/api/confirm?t=", text)
         self.assertIn("List-Unsubscribe", launch[0]["msg"])
         token = text.split("/api/unsubscribe?t=")[1].split()[0]

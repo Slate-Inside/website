@@ -7,11 +7,11 @@ import { DocsLayout } from "@/components/docs/docs-layout";
 export function generateMetadata(): Metadata {
   const doc = getDocBySlug("fr");
   return {
-    title: doc ? `${doc.title} — Raye Linux` : "Documentation — Raye Linux",
-    description: doc?.description ?? "Documentation complète de Raye Linux 1.0.",
+    title: doc ? `${doc.title} — SlateOS` : "Documentation — SlateOS",
+    description: doc?.description ?? "Documentation complète de SlateOS 1.0.",
     alternates: {
-      canonical: "https://www.rayelinux.com/docs/",
-      languages: { fr: "https://www.rayelinux.com/docs/", en: "https://www.rayelinux.com/en/docs/" },
+      canonical: "https://www.slateos.invalid/docs/",
+      languages: { fr: "https://www.slateos.invalid/docs/", en: "https://www.slateos.invalid/en/docs/" },
     },
   };
 }

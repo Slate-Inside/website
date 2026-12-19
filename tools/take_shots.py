@@ -10,7 +10,7 @@ ISO, and write them where the site builder reads them (shots/).
 Run it AFTER the final ISO is installed in VM 130 (not before: the pictures
 carry the version) and while you hold the lock:
 
-    flock /root/raye-final/v1/vm130.lock tools/take_shots.py --stage desktop --version 1.0
+    flock /root/slate-final/v1/vm130.lock tools/take_shots.py --stage desktop --version 1.0
 
 The stages follow what the VM shows, because the live stick, the installer and
 the installed system are three different screens:
@@ -28,7 +28,7 @@ Rules the script enforces:
     sign-in), never by pressing keys in a menu;
   * a picture is only written when it is not blank (it has to show something).
 
-How it drives the VM: /var/tmp/raye/pvectl.py for the screen (screendump,
+How it drives the VM: /var/tmp/slate/pvectl.py for the screen (screendump,
 keys) and the guest agent (`qm guest exec` on the Proxmox host) for commands:
 programs are started in the example user's own graphical session. Where no
 key reaches a screen safely (a drag, an install in progress, a real restart)
@@ -55,11 +55,11 @@ REPO = os.path.normpath(os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 
 SHOTS_DIR = os.path.join(REPO, "shots")
-PVECTL = os.environ.get("RAYE_PVECTL", "/var/tmp/raye/pvectl.py")
+PVECTL = os.environ.get("SLATE_PVECTL", "/var/tmp/slate/pvectl.py")
 USER, FULL_NAME = "sam", "Sam Rivers"
 LANGS = ("en", "fr")
 WIDTHS = ((1600, "webp"), (800, "webp"), (1600, "jpg"))
-TESTISH = re.compile(r"test|raye|admin|root|demo|vm", re.I)
+TESTISH = re.compile(r"test|slate|admin|root|demo|vm", re.I)
 # what a build that is not the final release says about itself
 PRERELEASE = re.compile(r"development|dev build|\bbeta\b|\brc ?\d|release candidate|sundog|brocken",
                         re.I)
@@ -74,9 +74,9 @@ PRERELEASE = re.compile(r"development|dev build|\bbeta\b|\brc ?\d|release candid
 #   ask TEXT       the person sets the screen up by hand, then presses Enter:
 #                  for what no key can reach safely (a drag, a running install,
 #                  a password prompt over a write, a real restart)
-# Keys are the Windows ones Raye keeps. Program names and Settings page ids are
-# the real ones (raye-settings --page <id of settings/data/layout.json>,
-# raye-store --open <app>, dolphin raye:thispc).
+# Keys are the Windows ones Slate keeps. Program names and Settings page ids are
+# the real ones (slate-settings --page <id of settings/data/layout.json>,
+# slate-store --open <app>, dolphin slate:thispc).
 DESKTOP = {
     "desktop": [("key", "super"), ("wait", 2), ("shot",), ("key", "esc")],
     "start-all": [("key", "super"), ("wait", 2),
@@ -90,11 +90,11 @@ DESKTOP = {
                      "in this terminal)"),
              ("shot",), ("key", "alt-f4")],
     "quick": [("key", "super-a"), ("wait", 2), ("shot",), ("key", "esc")],
-    "thispc": [("run", "dolphin --new-window raye:thispc"), ("wait", 3),
-               ("ask", "right-click the Raye drive, then Properties"), ("shot",),
+    "thispc": [("run", "dolphin --new-window slate:thispc"), ("wait", 3),
+               ("ask", "right-click the Slate drive, then Properties"), ("shot",),
                ("key", "alt-f4"), ("key", "alt-f4")],
     "taskmgr": [("key", "ctrl-shift-esc"), ("wait", 3), ("shot",), ("key", "alt-f4")],
-    "settings": [("run", "raye-settings --page system"), ("wait", 4), ("shot",), ("key", "alt-f4")],
+    "settings": [("run", "slate-settings --page system"), ("wait", 4), ("shot",), ("key", "alt-f4")],
     "control": [("key", "super-r"), ("wait", 1), ("type", "control\n"), ("wait", 3), ("shot",),
                 ("key", "alt-f4")],
     "regedit": [("key", "super-r"), ("wait", 1), ("type", "regedit\n"), ("wait", 3),
@@ -103,29 +103,29 @@ DESKTOP = {
                 ("shot",), ("key", "esc"), ("key", "alt-f4")],
     "calendar": [("ask", "add a Calendar reminder due in one minute and wait for it"),
                  ("key", "super-n"), ("wait", 2), ("shot",), ("key", "esc")],
-    "store": [("run", "raye-store"), ("wait", 5),
+    "store": [("run", "slate-store"), ("wait", 5),
               ("ask", "start installing a small app and stay on its page while it installs"),
               ("shot",), ("key", "alt-f4")],
     "lock": [("key", "super-l"), ("wait", 4), ("shot",), ("root", "loginctl unlock-sessions"),
              ("wait", 2)],
     "uac": [("key", "super-r"), ("wait", 1), ("type", "pkexec true\n"), ("wait", 3), ("shot",),
             ("key", "esc")],
-    "update-live": [("run", "raye-settings --page update/raye-update"), ("wait", 4),
+    "update-live": [("run", "slate-settings --page update/slate-update"), ("wait", 4),
                     ("ask", "the page has to show the installed updates and one that says "
                             "Restart required (install one first if needed)"),
                     ("shot",), ("key", "alt-f4")],
-    "restore": [("run", "raye-settings --page system/recovery"), ("wait", 4),
+    "restore": [("run", "slate-settings --page system/recovery"), ("wait", 4),
                 ("ask", "the list has to show a Before updates / After updates pair"),
                 ("shot",), ("key", "alt-f4")],
-    "desktop-choice": [("run", "raye-settings --page personalization/desktop"), ("wait", 4),
+    "desktop-choice": [("run", "slate-settings --page personalization/desktop"), ("wait", 4),
                        ("shot",), ("key", "alt-f4")],
-    "steam-store": [("run", "raye-store --open steam"), ("wait", 6), ("shot",), ("key", "alt-f4")],
+    "steam-store": [("run", "slate-store --open steam"), ("wait", 6), ("shot",), ("key", "alt-f4")],
     "exe-setup": [("ask", "double-click the installer .exe of a small free Windows program "
                           "(in Downloads) and go halfway through it"),
                   ("shot",)],
     "exe-start": [("ask", "finish that install, open the program from the Start menu"),
                   ("shot",), ("key", "alt-f4")],
-    "exe-native": [("ask", "double-click a Windows installer Raye has its own version of "
+    "exe-native": [("ask", "double-click a Windows installer Slate has its own version of "
                            "(for example the VLC .exe)"),
                    ("shot",), ("key", "esc")],
     "update-boot": [("ask", "install an update that needs a restart and restart: the picture is "
@@ -135,10 +135,10 @@ DESKTOP = {
     "hypr-session": [("ask", "Settings > Desktop environment > Hyprland, sign in again, then "
                              "open two windows side by side"),
                      ("shot",),
-                     ("ask", "switch back to Raye's desktop the same way")],
+                     ("ask", "switch back to Slate's desktop the same way")],
 }
 LIVE = {
-    "try-raye": [("wait", 5), ("shot",)],
+    "try-slate": [("wait", 5), ("shot",)],
     "enroll-key": [("wait", 3), ("shot",)],
     "boot-menu": [("wait", 3), ("shot",)],
 }
@@ -232,7 +232,7 @@ class VM:
 
     def __init__(self, dry=False, host=None, user=USER):
         self.dry = dry
-        self.host = host or os.environ.get("RAYE_PVE_HOST", "pve")
+        self.host = host or os.environ.get("SLATE_PVE_HOST", "pve")
         self.user = user        # another account only for a --trial
 
     def pvectl(self, *args):
@@ -285,9 +285,9 @@ class VM:
             sys.exit(f"the example user must be '{FULL_NAME}' ({USER}); the VM says '{name}'. "
                      "Install the final ISO with that name.")
         text = self.guest("grep -h -i -E '^(PRETTY_NAME|VERSION)=' /etc/os-release "
-                          "/etc/raye-release 2>/dev/null")
+                          "/etc/slate-release 2>/dev/null")
         if PRERELEASE.search(text) or not re.search(rf"(?<![\d.]){re.escape(version)}(?![\d.~])", text):
-            sys.exit(f"the VM does not say it is Raye {version} (final): {text.strip()!r}")
+            sys.exit(f"the VM does not say it is Slate {version} (final): {text.strip()!r}")
 
     def signed_in(self):
         """True when the example user has a graphical session (seat0) open."""
@@ -350,7 +350,7 @@ def take(vm, stage, sid, lang, out_dir=None):
     taken = None
     for step in STAGES[stage][sid]:
         if step[0] == "shot":
-            with tempfile.TemporaryDirectory(prefix="raye-shot-") as tmp:
+            with tempfile.TemporaryDirectory(prefix="slate-shot-") as tmp:
                 png = os.path.join(tmp, "s.png")
                 if vm.screendump(png):
                     files = write_pictures(png, sid, lang, out_dir)

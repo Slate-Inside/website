@@ -9,10 +9,10 @@ import http.client
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from raye_site import applications as apps
-from raye_site import reviews as rv
-from raye_site import server as srv
-from raye_site.store import Store
+from slate_site import applications as apps
+from slate_site import reviews as rv
+from slate_site import server as srv
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 from test_reviews import b64, make_ticket
@@ -158,7 +158,7 @@ class ReplyHttpTests(unittest.TestCase):
         call = self.account.calls[0]
         self.assertEqual((call["account_id"], call["name"], call["text"]),
                          (self.review_account, "Ana", REPLY))
-        self.assertTrue(call["link"].startswith("https://rayelinux.com/"))
+        self.assertTrue(call["link"].startswith("https://slateos.invalid/"))
         self.assertIn("reviews", call["link"])
         self.assertIn("review reply", self.log())
 

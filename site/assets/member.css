@@ -1,4 +1,4 @@
-/* the private page of a Raye Team member (/api/team/me) */
+/* the private page of a Slate Team member (/api/team/me) */
 .member-page { width: calc(100% - 2rem); max-width: 40rem; margin: 2.5rem auto 4rem; }
 .member-page h1 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.25rem; }
 .mp-lead { color: var(--text-secondary); margin-bottom: 1.25rem; }

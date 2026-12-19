@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""Entry point of the slateos.invalid backend (run by slate-site.service)."""
+import sys
+
+from slate_site.server import main
+
+sys.exit(main())

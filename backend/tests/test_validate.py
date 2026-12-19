@@ -1,13 +1,13 @@
 import unittest
 
-from raye_site.validate import normalise_email, parse_lang, truthy
+from slate_site.validate import normalise_email, parse_lang, truthy
 
 
 class EmailTests(unittest.TestCase):
     def test_accepts_and_normalises(self):
         self.assertEqual(normalise_email("  Marie.Tremblay@Exemple.QC.CA "),
                          "marie.tremblay@exemple.qc.ca")
-        self.assertEqual(normalise_email("a+raye@x.io"), "a+raye@x.io")
+        self.assertEqual(normalise_email("a+slate@x.io"), "a+slate@x.io")
         self.assertEqual(normalise_email("jean_luc-p.2@test.ca"), "jean_luc-p.2@test.ca")
 
     def test_idn_domain_becomes_ascii(self):

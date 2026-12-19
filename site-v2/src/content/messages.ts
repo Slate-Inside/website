@@ -112,11 +112,11 @@ export type Messages = {
 };
 
 const fr: Messages = {
-  title: "Raye Linux : un bureau Linux avec vos habitudes Windows",
+  title: "SlateOS : un bureau Linux avec vos habitudes Windows",
   description:
     "Un système Linux gratuit pour votre PC, avec un bureau familier, des mises à jour maîtrisées et une documentation complète.",
   skip: "Aller au contenu",
-  home: "Raye Linux, accueil",
+  home: "SlateOS, accueil",
   nav: {
     label: "Navigation principale",
     download: "Télécharger",
@@ -139,23 +139,23 @@ const fr: Messages = {
     menu: "Menu",
     language: "Choisir la langue",
   },
-  download: "Télécharger Raye",
+  download: "Télécharger Slate",
   hero: {
-    title: ["Raye Linux, pour retrouver", "vos habitudes sur Linux."],
+    title: ["SlateOS, pour retrouver", "vos habitudes sur Linux."],
     body: "Un système Linux gratuit avec un menu Démarrer, une barre des tâches et un Explorateur que vous connaissez déjà, sans publicité, sans suivi et sans repartir de zéro.",
     docsCta: "Documentation",
     whatsNewCta: "Nouveautés",
-    note: "Raye Linux 2.0, gratuit. Essayable depuis une clé USB sans toucher à Windows.",
-    shotAlt: "Capture réelle du bureau Raye Linux 1.0 avec le menu Démarrer ouvert et la barre des tâches centrée.",
-    shotCaption: "Capture réelle du bureau Raye Linux 1.0 : menu Démarrer, barre des tâches centrée et applications Raye.",
+    note: "SlateOS 2.0, gratuit. Essayable depuis une clé USB sans toucher à Windows.",
+    shotAlt: "Capture réelle du bureau SlateOS 1.0 avec le menu Démarrer ouvert et la barre des tâches centrée.",
+    shotCaption: "Capture réelle du bureau SlateOS 1.0 : menu Démarrer, barre des tâches centrée et applications Slate.",
   },
   why: {
-    eyebrow: "Pourquoi Raye Linux",
+    eyebrow: "Pourquoi SlateOS",
     title: "Fait pour un usage quotidien, sans détour.",
     items: [
       {
         title: "Un bureau familier",
-        body: "Menu Démarrer, barre des tâches, Explorateur de fichiers (Win + E) et Paramètres regroupés au même endroit, conçus comme des applications natives de Raye.",
+        body: "Menu Démarrer, barre des tâches, Explorateur de fichiers (Win + E) et Paramètres regroupés au même endroit, conçus comme des applications natives de Slate.",
         link: "Premiers pas",
         href: "/docs/premiers-pas/",
       },
@@ -167,13 +167,13 @@ const fr: Messages = {
       },
       {
         title: "Applis Windows et jeux",
-        body: "Installez vos applications depuis le Raye Store, lancez les programmes Windows compatibles et jouez sur Steam avec le Mode Jeu et les pilotes graphiques prêts.",
+        body: "Installez vos applications depuis le Slate Store, lancez les programmes Windows compatibles et jouez sur Steam avec le Mode Jeu et les pilotes graphiques prêts.",
         link: "Programmes Windows et jeux",
         href: "/docs/programmes-windows/",
       },
       {
         title: "Code ouvert, sans pistage",
-        body: "Tous les paquets Raye sont publiés en source ouverte. Aucun compte imposé à l'installation, aucune publicité dans le bureau et aucune télémétrie personnelle.",
+        body: "Tous les paquets Slate sont publiés en source ouverte. Aucun compte imposé à l'installation, aucune publicité dans le bureau et aucune télémétrie personnelle.",
         link: "Sécurité et confidentialité",
         href: "/docs/securite/",
       },
@@ -181,8 +181,8 @@ const fr: Messages = {
   },
   fit: {
     eyebrow: "En toute honnêteté",
-    title: "Raye Linux est-il fait pour vous ?",
-    intro: "Avant d'effacer un disque, vérifiez si Raye correspond vraiment à vos programmes et à vos jeux.",
+    title: "SlateOS est-il fait pour vous ?",
+    intro: "Avant d'effacer un disque, vérifiez si Slate correspond vraiment à vos programmes et à vos jeux.",
     goodTitle: "Un bon choix si…",
     good: [
       "Vous quittez Windows et voulez garder vos réflexes (menu Démarrer, barre des tâches, raccourcis) sans tout réapprendre.",
@@ -197,7 +197,7 @@ const fr: Messages = {
       "Vous gérez un parc d'entreprise qui dépend d'Active Directory ou d'un contrat de support commercial.",
       "Vous préférez assembler vous-même un système minimal ligne par ligne depuis un terminal.",
     ],
-    docsLink: "Voir tout ce que Raye ne fait pas (encore)",
+    docsLink: "Voir tout ce que Slate ne fait pas (encore)",
   },
   docsUi: {
     title: "Documentation",
@@ -210,27 +210,27 @@ const fr: Messages = {
     menuButton: "Sommaire",
     closeMenu: "Fermer le sommaire",
     needHelp: "Une question qui n'est pas ici ?",
-    communityLink: "Demander sur Raye Community",
+    communityLink: "Demander sur Slate Community",
   },
   community: {
     eyebrow: "Participer",
-    title: "Rejoignez le projet Raye Linux.",
-    body: "Posez vos questions sur Raye Community, signalez un problème, parcourez le code source ou aidez à traduire, tester et développer Raye.",
-    openCommunity: "Ouvrir Raye Community",
+    title: "Rejoignez le projet SlateOS.",
+    body: "Posez vos questions sur Slate Community, signalez un problème, parcourez le code source ou aidez à traduire, tester et développer Slate.",
+    openCommunity: "Ouvrir Slate Community",
     contribute: "Rejoindre l'équipe",
     team: "Voir l'équipe",
     source: "Code source sur GitHub",
   },
   partners: {
     title: "Partenaires",
-    body: "Schedule, une communauté autour de la technologie, du développement et de la cybersécurité. Et bientôt Raye Linux Security, l'édition cybersécurité de Raye.",
+    body: "Schedule, une communauté autour de la technologie, du développement et de la cybersécurité. Et bientôt SlateOS Security, l'édition cybersécurité de Slate.",
     link: "Voir nos partenaires",
-    logoAlt: "Logo de Raye Linux Security",
+    logoAlt: "Logo de SlateOS Security",
   },
   stats: {
     downloads: "téléchargements",
-    pcs: "PC sous Raye",
-    note: "Téléchargements : les copies complètes de l'ISO servies par dl.rayelinux.com depuis le 14 novembre 2026. PC : les adresses internet différentes qui ont cherché des mises à jour Raye depuis le 12 novembre 2026. Rien n'est collecté sur votre PC : on compte seulement les demandes que nos serveurs reçoivent déjà.",
+    pcs: "PC sous Slate",
+    note: "Téléchargements : les copies complètes de l'ISO servies par dl.slateos.invalid depuis le 14 novembre 2026. PC : les adresses internet différentes qui ont cherché des mises à jour Slate depuis le 12 novembre 2026. Rien n'est collecté sur votre PC : on compte seulement les demandes que nos serveurs reçoivent déjà.",
   },
   discord: {
     name: "Discord",
@@ -240,12 +240,12 @@ const fr: Messages = {
     members: "membres",
     online: "en ligne",
     newTab: "(s'ouvre dans un nouvel onglet)",
-    videos: "Raye en vidéo :",
+    videos: "Slate en vidéo :",
   },
   start: {
     eyebrow: "Passer à l'action",
-    title: "Essayer ou installer Raye Linux",
-    body: "Téléchargez l'image 64 bits, vérifiez son empreinte SHA-256 et suivez le guide pas à pas. Vous pouvez aussi installer Raye à côté de Windows.",
+    title: "Essayer ou installer SlateOS",
+    body: "Téléchargez l'image 64 bits, vérifiez son empreinte SHA-256 et suivez le guide pas à pas. Vous pouvez aussi installer Slate à côté de Windows.",
     guide: "Lire le guide d'installation",
   },
   footer: {
@@ -262,7 +262,7 @@ const fr: Messages = {
         ],
       },
       {
-        title: "Raye Linux",
+        title: "SlateOS",
         links: [
           { page: "download", label: "Télécharger" },
           { page: "desktop", label: "Le bureau" },
@@ -296,11 +296,11 @@ const fr: Messages = {
 };
 
 const en: Messages = {
-  title: "Raye Linux: a Linux desktop with familiar Windows controls",
+  title: "SlateOS: a Linux desktop with familiar Windows controls",
   description:
     "A free Linux operating system for your PC, with a familiar desktop, predictable updates, and complete documentation.",
   skip: "Skip to content",
-  home: "Raye Linux, home",
+  home: "SlateOS, home",
   nav: {
     label: "Main navigation",
     download: "Download",
@@ -323,23 +323,23 @@ const en: Messages = {
     menu: "Menu",
     language: "Choose your language",
   },
-  download: "Download Raye",
+  download: "Download Slate",
   hero: {
-    title: ["Raye Linux brings your", "Windows habits to Linux."],
+    title: ["SlateOS brings your", "Windows habits to Linux."],
     body: "A free Linux desktop with a Start menu, taskbar, and File Explorer laid out the way you already know, without ads, forced accounts, or starting from scratch.",
     docsCta: "Documentation",
     whatsNewCta: "What's new",
-    note: "Raye Linux 2.0, free. Try it from a USB stick first without touching Windows.",
-    shotAlt: "Real desktop screenshot of Raye Linux 1.0 showing the Start menu and centered taskbar.",
-    shotCaption: "Real capture of Raye Linux 1.0: Start menu, centered taskbar, and native Raye applications.",
+    note: "SlateOS 2.0, free. Try it from a USB stick first without touching Windows.",
+    shotAlt: "Real desktop screenshot of SlateOS 1.0 showing the Start menu and centered taskbar.",
+    shotCaption: "Real capture of SlateOS 1.0: Start menu, centered taskbar, and native Slate applications.",
   },
   why: {
-    eyebrow: "Why Raye Linux",
+    eyebrow: "Why SlateOS",
     title: "Built for daily PC work, without the noise.",
     items: [
       {
         title: "Familiar layout",
-        body: "Start menu, centered taskbar, File Explorer (Win + E), and Settings arranged where Windows users already expect them, built as native Raye apps.",
+        body: "Start menu, centered taskbar, File Explorer (Win + E), and Settings arranged where Windows users already expect them, built as native Slate apps.",
         link: "Read First Steps",
         href: "/en/docs/first-steps/",
       },
@@ -351,13 +351,13 @@ const en: Messages = {
       },
       {
         title: "Windows apps & gaming",
-        body: "Install apps from Raye Store, launch compatible Windows .exe programs, and play Steam games with Game Mode and graphics drivers ready out of the box.",
+        body: "Install apps from Slate Store, launch compatible Windows .exe programs, and play Steam games with Game Mode and graphics drivers ready out of the box.",
         link: "Windows apps & gaming docs",
         href: "/en/docs/windows-programs/",
       },
       {
         title: "Open source, no tracking",
-        body: "Every Raye package is public on GitHub. No required online account during setup, no ads in the Start menu, and no personal telemetry.",
+        body: "Every Slate package is public on GitHub. No required online account during setup, no ads in the Start menu, and no personal telemetry.",
         link: "Security & privacy",
         href: "/en/docs/security/",
       },
@@ -365,8 +365,8 @@ const en: Messages = {
   },
   fit: {
     eyebrow: "Honest fit check",
-    title: "Is Raye Linux for you?",
-    intro: "Before wiping a drive, check whether Raye actually fits the programs and games you rely on.",
+    title: "Is SlateOS for you?",
+    intro: "Before wiping a drive, check whether Slate actually fits the programs and games you rely on.",
     goodTitle: "A good fit if…",
     good: [
       "You want to leave Windows without relearning where every menu, folder, and keyboard shortcut lives.",
@@ -381,7 +381,7 @@ const en: Messages = {
       "You manage a corporate fleet that requires Active Directory policies or paid enterprise vendor SLAs.",
       "You prefer assembling a minimal system piece by piece from a bare terminal.",
     ],
-    docsLink: "See everything Raye does not do (yet)",
+    docsLink: "See everything Slate does not do (yet)",
   },
   docsUi: {
     title: "Documentation",
@@ -394,27 +394,27 @@ const en: Messages = {
     menuButton: "Docs menu",
     closeMenu: "Close docs menu",
     needHelp: "Still stuck on something?",
-    communityLink: "Ask in Raye Community",
+    communityLink: "Ask in Slate Community",
   },
   community: {
     eyebrow: "Get involved",
-    title: "Help build Raye Linux.",
-    body: "Ask for help in Raye Community, report bugs, inspect the source code, or apply to contribute to development, testing, translations, or design.",
-    openCommunity: "Open Raye Community",
+    title: "Help build SlateOS.",
+    body: "Ask for help in Slate Community, report bugs, inspect the source code, or apply to contribute to development, testing, translations, or design.",
+    openCommunity: "Open Slate Community",
     contribute: "Join the team",
     team: "Meet the team",
     source: "Source code on GitHub",
   },
   partners: {
     title: "Partners",
-    body: "Schedule, a community for technology, development and cybersecurity. And soon Raye Linux Security, the cybersecurity edition of Raye.",
+    body: "Schedule, a community for technology, development and cybersecurity. And soon SlateOS Security, the cybersecurity edition of Slate.",
     link: "See our partners",
-    logoAlt: "Raye Linux Security logo",
+    logoAlt: "SlateOS Security logo",
   },
   stats: {
     downloads: "downloads",
-    pcs: "PCs running Raye",
-    note: "Downloads: full copies of the ISO served by dl.rayelinux.com since November 14, 2026. PCs: different internet addresses that checked for Raye updates since November 12, 2026. Nothing is collected from your PC: we only count the requests our servers already receive.",
+    pcs: "PCs running Slate",
+    note: "Downloads: full copies of the ISO served by dl.slateos.invalid since November 14, 2026. PCs: different internet addresses that checked for Slate updates since November 12, 2026. Nothing is collected from your PC: we only count the requests our servers already receive.",
   },
   discord: {
     name: "Discord",
@@ -424,11 +424,11 @@ const en: Messages = {
     members: "members",
     online: "online",
     newTab: "(opens in a new tab)",
-    videos: "Raye on video:",
+    videos: "Slate on video:",
   },
   start: {
     eyebrow: "Ready to try it",
-    title: "Download Raye Linux",
+    title: "Download SlateOS",
     body: "Grab the 64-bit ISO, verify its SHA-256 checksum, and follow the step-by-step installation guide. Side-by-side dual-boot with Windows is supported.",
     guide: "Read the installation guide",
   },
@@ -446,7 +446,7 @@ const en: Messages = {
         ],
       },
       {
-        title: "Raye Linux",
+        title: "SlateOS",
         links: [
           { page: "download", label: "Download" },
           { page: "desktop", label: "The desktop" },
@@ -458,7 +458,7 @@ const en: Messages = {
       {
         title: "The project",
         links: [
-          { page: "about", label: "About Raye" },
+          { page: "about", label: "About Slate" },
           { page: "community", label: "Community" },
           { page: "partners", label: "Partners" },
           { page: "team", label: "Team" },

@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Publish the reviewed website main checkout from the Raye release host."""
+"""Publish the reviewed website main checkout from the Slate release host."""
 
 import base64
 import fcntl
@@ -10,16 +10,16 @@ import subprocess
 import sys
 import tempfile
 
-CHECKOUT = Path("/srv/raye-source-publisher/website")
-GIT_CREDENTIALS = Path("/root/raye-keys/mirror-tokens.env")
-R2_CREDENTIALS = Path("/var/lib/raye-release/r2.env")
+CHECKOUT = Path("/srv/slate-source-publisher/website")
+GIT_CREDENTIALS = Path("/root/slate-keys/mirror-tokens.env")
+R2_CREDENTIALS = Path("/var/lib/slate-release/r2.env")
 MAIN = "refs/heads/main"
 ROOT_ENV = {"PATH": "/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin",
             "GIT_TERMINAL_PROMPT": "0"}
 MIRRORS = {
-    "GITLAB": ("https://gitlab.com/raye-linux/website.git", "oauth2"),
-    "CODEBERG": ("https://codeberg.org/Raye-Linux/website.git", "raye"),
-    "FORGEJO": ("https://git.rayelinux.com/Raye-Linux/website.git", "raye-mirror"),
+    "GITLAB": ("https://gitlab.com/slate-inside/website.git", "oauth2"),
+    "CODEBERG": ("https://codeberg.org/Slate-Inside/website.git", "slate"),
+    "FORGEJO": ("https://github.com/Slate-Inside/website.git", "slate-mirror"),
 }
 
 
@@ -71,7 +71,7 @@ def publish_git_mirror(url, user, token, expected):
 
 
 def publish_r2(expected):
-    url = "https://dl.rayelinux.com/git/website.git"
+    url = "https://dl.slateos.invalid/git/website.git"
     current = git("ls-remote", url, MAIN).split()
     if current:
         git("merge-base", "--is-ancestor", current[0], expected)
@@ -131,7 +131,7 @@ def main(args):
     if args:
         raise SystemExit("The publisher takes no arguments")
     try:
-        with Path("/run/lock/raye-source-publish.lock").open("a") as lock:
+        with Path("/run/lock/slate-source-publish.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             return publish()
     except (OSError, RuntimeError, subprocess.TimeoutExpired):

@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 from test_site import (FORBIDDEN, ROOT, TOOLS, V1_LIVE, V1_DOWNLOAD, V1_TEXT,  # noqa: E402
                        builder, coming_soon_only, read)
 
-URL = "https://www.rayelinux.com"
+URL = "https://www.slateos.invalid"
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 XHTML = "{http://www.w3.org/1999/xhtml}"
 # every public page, both languages (not the chooser at / nor the 404)
@@ -102,14 +102,14 @@ class HeadTests(unittest.TestCase):
         from test_site_v1 import forbidden
         same = lambda text: (text or "").replace("\u00a0", " ")   # French typography
         for lang in PUBLIC:
-            # a page and its twin may share a title ("Questions · Raye Linux")
+            # a page and its twin may share a title ("Questions · SlateOS")
             seen_titles, seen_desc = {}, {}
             for path in PUBLIC[lang]:
                 rel = rel_of(path)
                 h = head(rel)
                 desc = h.meta.get("description", "")
                 with self.subTest(page=rel):
-                    self.assertIn("Raye Linux", h.title)
+                    self.assertIn("SlateOS", h.title)
                     self.assertGreaterEqual(len(desc), 50)
                     self.assertLessEqual(len(desc), 160)
                     self.assertIsNone(STALE.search(h.title + " " + desc), desc)
@@ -137,7 +137,7 @@ class HeadTests(unittest.TestCase):
                 h = head(rel)
                 desc = h.meta.get("description", "")
                 with self.subTest(page=rel):
-                    self.assertIn("Raye Linux", h.title)
+                    self.assertIn("SlateOS", h.title)
                     self.assertGreaterEqual(len(desc), 50)
                     self.assertLessEqual(len(desc), 180)
                     self.assertIsNone(STALE.search(desc), desc)
@@ -156,12 +156,12 @@ class HeadTests(unittest.TestCase):
     def test_the_bare_address_has_a_true_description_too(self):
         desc = head("index.html").meta["description"]
         self.assertIsNone(STALE.search(desc), desc)
-        self.assertIn("Raye Linux", head("index.html").title)
+        self.assertIn("SlateOS", head("index.html").title)
 
     @coming_soon_only
-    def test_home_titles_say_what_raye_linux_is(self):
-        self.assertTrue(head("en/index.html").title.startswith("Raye Linux — a free Linux desktop"))
-        self.assertTrue(head("fr/index.html").title.startswith("Raye Linux — un bureau Linux gratuit"))
+    def test_home_titles_say_what_slateos_is(self):
+        self.assertTrue(head("en/index.html").title.startswith("SlateOS — a free Linux desktop"))
+        self.assertTrue(head("fr/index.html").title.startswith("SlateOS — un bureau Linux gratuit"))
         for rel in ("en/index.html", "fr/index.html"):
             self.assertIn("1.0", head(rel).meta["description"])
             self.assertIn("Sundog", head(rel).meta["description"])
@@ -176,7 +176,7 @@ class StructuredDataTests(unittest.TestCase):
             with self.subTest(page=rel):
                 g = self.graph(rel)
                 app, org = g["SoftwareApplication"], g["Organization"]
-                self.assertEqual(app["name"], "Raye Linux")
+                self.assertEqual(app["name"], "SlateOS")
                 self.assertEqual(app["applicationCategory"], "OperatingSystem")
                 self.assertEqual(app["operatingSystem"], "Linux")
                 self.assertEqual(app["softwareVersion"], V1_TEXT.VERSION)
@@ -189,8 +189,8 @@ class StructuredDataTests(unittest.TestCase):
                 self.assertTrue(app["url"].startswith(URL + "/"))
                 self.assertEqual(org["url"], URL + "/")
                 self.assertEqual(set(org["sameAs"]), {
-                    "https://github.com/Raye-Linux", "https://codeberg.org/Raye-Linux",
-                    "https://gitlab.com/raye-linux", builder().DISCORD})
+                    "https://github.com/Slate-Inside", "https://codeberg.org/Slate-Inside",
+                    "https://gitlab.com/slate-inside", builder().DISCORD})
                 for url in (app.get("screenshot"), org["logo"]):
                     if url:
                         path = url[len(URL):].split("?")[0]
@@ -227,7 +227,7 @@ class StructuredDataTests(unittest.TestCase):
             with self.subTest(page=rel):
                 g = self.graph(rel)
                 app, org = g["SoftwareApplication"], g["Organization"]
-                self.assertEqual(app["name"], "Raye Linux")
+                self.assertEqual(app["name"], "SlateOS")
                 self.assertEqual(app["applicationCategory"], "OperatingSystem")
                 self.assertEqual(app["operatingSystem"], "Linux")
                 self.assertEqual(app["softwareVersion"], "1.0 Beta Sundog")
@@ -235,12 +235,12 @@ class StructuredDataTests(unittest.TestCase):
                 self.assertEqual(app["downloadUrl"], info["urls"]["r2"])
                 self.assertTrue(app["url"].startswith(URL + "/"))
                 self.assertTrue(app["screenshot"].startswith(URL + "/assets/shots/"))
-                self.assertEqual(org["name"], "Raye Linux")
+                self.assertEqual(org["name"], "SlateOS")
                 self.assertEqual(org["url"], URL + "/")
                 self.assertTrue(org["logo"].startswith(URL + "/assets/"))
                 self.assertEqual(set(org["sameAs"]), {
-                    "https://github.com/Raye-Linux", "https://codeberg.org/Raye-Linux",
-                    "https://gitlab.com/raye-linux", builder().DISCORD})
+                    "https://github.com/Slate-Inside", "https://codeberg.org/Slate-Inside",
+                    "https://gitlab.com/slate-inside", builder().DISCORD})
                 for url in (app["screenshot"], org["logo"]):
                     path = url[len(URL):].split("?")[0]
                     self.assertTrue(os.path.isfile(os.path.join(ROOT, path.lstrip("/"))), url)
@@ -265,7 +265,7 @@ class IndexNowTests(unittest.TestCase):
         import indexnow
         body = indexnow.payload(indexnow.sitemap_urls())
         key = builder().INDEXNOW_KEY
-        self.assertEqual(body["host"], "www.rayelinux.com")
+        self.assertEqual(body["host"], "www.slateos.invalid")
         self.assertEqual(body["key"], key)
         self.assertEqual(body["keyLocation"], f"{URL}/{key}.txt")
         self.assertEqual(len(body["urlList"]), sum(len(v) for v in PUBLIC.values()))

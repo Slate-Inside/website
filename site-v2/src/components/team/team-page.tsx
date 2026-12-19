@@ -37,7 +37,7 @@ export function teamMetadata(locale: Locale): Metadata {
       languages: { fr: pageHref("team", "fr"), en: pageHref("team", "en"), "x-default": pageHref("team", "en") },
     },
     openGraph: {
-      type: "website", siteName: "Raye Linux", title: text.title,
+      type: "website", siteName: "SlateOS", title: text.title,
       description: text.description, url: pageHref("team", locale), locale: locales[locale].og,
     },
   };

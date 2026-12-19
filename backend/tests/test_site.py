@@ -15,9 +15,9 @@ import re
 import sys
 import unittest
 
-from raye_site import emails, pages
+from slate_site import emails, pages
 
-# raye-tests promises to leave no bytecode under the repositories and runs
+# slate-tests promises to leave no bytecode under the repositories and runs
 # everything with -B. The two modules this file loads by path below are
 # loaded by us, not by the launcher, so the promise is ours to keep here.
 sys.dont_write_bytecode = True
@@ -25,14 +25,14 @@ sys.dont_write_bytecode = True
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "site")
 TOOLS = os.path.join(os.path.dirname(__file__), "..", "..", "tools")
 RELEASE_JSON = os.path.join(TOOLS, "release.json")
-# the iso repository, checked out next to this one in /srv/raye
+# the iso repository, checked out next to this one in /srv/slate
 PUBLISH = os.path.join(os.path.dirname(__file__), "..", "..", "..", "iso", "tools")
 PUBLISH_CONF = os.path.join(PUBLISH, "release.conf")
 PUBLISH_FILES = os.path.join(PUBLISH, "release-files")
 # the archive public key, as the page tells the reader to import it
 ARCHIVE_KEY = os.path.join(os.path.dirname(__file__), "..", "..", "..",
-                           "iso", "packages", "raye-base", "keyring",
-                           "raye-archive.asc")
+                           "iso", "packages", "slate-base", "keyring",
+                           "slate-archive.asc")
 
 # The whole geste, because a barrier whose message names half of it
 # costs an hour on the one day it goes off. Measured 2026-11-06: step 2
@@ -70,7 +70,7 @@ def load_by_path(name, path):
 
 
 def builder():
-    return load_by_path("raye_build_pages", os.path.join(TOOLS, "build_pages.py"))
+    return load_by_path("slate_build_pages", os.path.join(TOOLS, "build_pages.py"))
 
 
 def primary_fingerprint(path):
@@ -84,7 +84,7 @@ def primary_fingerprint(path):
 
     RFC 4880 §12.2: SHA-1 over 0x99, the two-byte packet length, and the
     public-key packet body. Checked against gpg --show-keys on
-    2026-11-06: both give EA7369D4...5DDE161E.
+    2026-11-06: both give 3A9B618D...9829BDB1.
     """
     raw = io.open(path, encoding="utf-8").read()
     armour = raw.split("-----")[2]
@@ -134,13 +134,13 @@ PAGES = ["index.html", "fr/index.html", "en/index.html", "fr/confidentialite/ind
          "fr/licences/index.html", "en/licenses/index.html"]
 # no roadmap page any more (test_roadmap checks it is gone)
 ROADMAP_PAGES = ()
-# the bare rayelinux.com: no language, only the way on to /fr/ or /en/
+# the bare slateos.invalid: no language, only the way on to /fr/ or /en/
 CHOOSER = "index.html"
 LICENSE_PAGES = {"fr/licences/index.html": "fr", "en/licenses/index.html": "en"}
 DOWNLOAD_PAGES = ("fr/telecharger/index.html", "en/download/index.html")
 DOWNLOAD_LANG = {"fr/telecharger/index.html": "fr", "en/download/index.html": "en"}
 # the download pages link to the files, which live on the mirrors
-MIRRORS = ("https://dl.rayelinux.com/", "https://github.com/Raye-Linux/")
+MIRRORS = ("https://dl.slateos.invalid/", "https://github.com/Slate-Inside/")
 # the only outside link allowed on every page: the community server invite
 DISCORD = builder().DISCORD
 FORBIDDEN = re.compile(
@@ -214,7 +214,7 @@ if V1_LIVE:
 
 def trademark():
     """The notice as the page prints it (French typography applied)."""
-    tm = load_by_path("raye_legal_text", os.path.join(TOOLS, "legal_text.py")).TRADEMARK
+    tm = load_by_path("slate_legal_text", os.path.join(TOOLS, "legal_text.py")).TRADEMARK
     return {"fr": builder().french(tm["fr"]), "en": tm["en"]}
 
 
@@ -354,9 +354,9 @@ class SiteTests(unittest.TestCase):
         for kind in pages.MESSAGES:
             texts["page:" + kind] = " ".join(parse(pages.render(kind, None)).text)
         for lang in ("fr", "en"):
-            msg = emails.build_confirmation("a@x.ca", lang, "https://www.rayelinux.com/c",
-                                            "https://www.rayelinux.com/u",
-                                            "Raye Linux <bonjour@rayelinux.com>")
+            msg = emails.build_confirmation("a@x.ca", lang, "https://www.slateos.invalid/c",
+                                            "https://www.slateos.invalid/u",
+                                            "SlateOS <bonjour@slateos.invalid>")
             texts["mail:" + lang] = (msg["Subject"] + msg.get_body(("plain",)).get_content())
         texts["app.js"] = " ".join(re.findall(r'"([^"]*)"', read("assets/app.js")))
         for name, text in texts.items():
@@ -468,9 +468,9 @@ class SiteTests(unittest.TestCase):
                 self.assertIn(info["urls"]["r2"], hrefs)
                 if builder().GITHUB_MIRROR:
                     self.assertIn(info["urls"]["github"], hrefs)
-                else:  # the mirror is hidden until Raye-Linux/releases is public
+                else:  # the mirror is hidden until Slate-Inside/releases is public
                     self.assertNotIn(info["urls"]["github"], hrefs)
-                for name in ("SHA256SUMS", "SHA256SUMS.asc", "raye-archive.asc"):
+                for name in ("SHA256SUMS", "SHA256SUMS.asc", "slate-archive.asc"):
                     self.assertIn(info["urls"]["r2_folder"] + name, hrefs)
                 for part in info["parts"] if builder().GITHUB_MIRROR else ():
                     self.assertIn(part, page)
@@ -518,7 +518,7 @@ class SiteTests(unittest.TestCase):
         refreshes from release-files. Nothing made anyone refresh it.
 
         ⚠️ The file name is deliberately NOT compared. The built image is
-        dated (raye-0.1-beta-20261106-amd64.iso) and publication drops
+        dated (slate-0.1-beta-20261106-amd64.iso) and publication drops
         the date; the bytes are what must agree.
 
         🚨 THE DATE IS COMPARED, and it was not. release-files takes it
@@ -536,12 +536,12 @@ class SiteTests(unittest.TestCase):
         All three are reported at once rather than one per run: on the
         day this goes off, what is wanted is the whole list.
         """
-        iso = os.environ.get("RAYE_ISO")
+        iso = os.environ.get("SLATE_ISO")
         if not iso or iso == "None":
-            self.skipTest("RAYE_ISO is not set: nothing to compare "
+            self.skipTest("SLATE_ISO is not set: nothing to compare "
                           "tools/release.json against")
         if not os.path.isfile(iso):
-            self.skipTest("RAYE_ISO points at %s, which is not a file" % iso)
+            self.skipTest("SLATE_ISO points at %s, which is not a file" % iso)
         info = release_json()
         wrong = []
         size = os.path.getsize(iso)
@@ -621,7 +621,7 @@ class SiteTests(unittest.TestCase):
                           "this one: %s" % PUBLISH_FILES)
         import contextlib
         import tempfile
-        rf = load_by_path("raye_release_files", PUBLISH_FILES)
+        rf = load_by_path("slate_release_files", PUBLISH_FILES)
         bp = builder()
         with tempfile.TemporaryDirectory() as tmp:
             iso = os.path.join(tmp, "stand-in.iso")
@@ -697,7 +697,7 @@ class SiteTests(unittest.TestCase):
 
         It is in the same family as the stale checksum, and it bites
         harder: the page tells the reader to run `gpg --show-keys
-        raye-archive.asc` and check it. A fingerprint left behind after
+        slate-archive.asc` and check it. A fingerprint left behind after
         the archive key is rotated tells someone the genuine key is the
         wrong one -- and the honest reader is the one who stops.
 
@@ -748,9 +748,9 @@ class SiteTests(unittest.TestCase):
             # of release.json's addresses, so there is nothing to disagree.
             self.skipTest("tools/release-v1.json is pending: the V1 download page "
                           "links to no address of tools/release.json yet")
-        rf = load_by_path("raye_release_files", PUBLISH_FILES)
+        rf = load_by_path("slate_release_files", PUBLISH_FILES)
         # read as release-files reads it: release.local.conf of the publishing
-        # machine and the environment override release.conf (raye_publish's
+        # machine and the environment override release.conf (slate_publish's
         # settings() only finds the local file by itself for its own CONF path)
         conf = rf.rp.settings(PUBLISH_CONF,
                               local=os.path.join(PUBLISH, "release.local.conf"))
@@ -832,11 +832,11 @@ class SiteTests(unittest.TestCase):
         final slash -- to the page of the same name, and the old files must
         be gone from site/ so nothing stale can be served. The old English
         addresses kept their place. Each address is followed through the
-        rules of deploy/nginx/raye-site.conf, as nginx would, to a file.
+        rules of deploy/nginx/slate-site.conf, as nginx would, to a file.
         """
         if not V1_LIVE:
             self.skipTest("the coming-soon site is what site/ holds")
-        conf = open(os.path.join(ROOT, "..", "deploy", "nginx", "raye-site.conf"),
+        conf = open(os.path.join(ROOT, "..", "deploy", "nginx", "slate-site.conf"),
                     encoding="utf-8").read()
         self.assertIn("absolute_redirect off;", conf)
         old = {lang: builder().PATHS[lang] for lang in ("fr", "en")}
@@ -872,7 +872,7 @@ class SiteTests(unittest.TestCase):
 
     @coming_soon_only
     def test_old_french_addresses_move_to_their_fr_page(self):
-        conf = open(os.path.join(ROOT, "..", "deploy", "nginx", "raye-site.conf"),
+        conf = open(os.path.join(ROOT, "..", "deploy", "nginx", "slate-site.conf"),
                     encoding="utf-8").read()
         rule = re.search(r"location ~ \^/\(([a-z|-]+)\)\S* \{\s*return 301 /fr/\$1/", conf)
         self.assertIsNotNone(rule)
@@ -898,7 +898,7 @@ class SiteTests(unittest.TestCase):
         self.assertTrue(all("alt" in a and "width" in a and "height" in a for a in imgs))
 
 
-# the installer repository, checked out next to this one in /srv/raye. Its
+# the installer repository, checked out next to this one in /srv/slate. Its
 # welcomeq.conf is the ONLY place the figure is enforced: Calamares refuses
 # to go on below it.
 WELCOMEQ = os.path.join(os.path.dirname(__file__), "..", "..", "..",
@@ -909,7 +909,7 @@ WELCOMEQ = os.path.join(os.path.dirname(__file__), "..", "..", "..",
 def follow_nginx(conf, uri, limit=4):
     """Where nginx sends a visitor who asks for uri, with this config.
 
-    Only what raye-site.conf uses: `location = X { return 301 Y; }`, then
+    Only what slate-site.conf uses: `location = X { return 301 Y; }`, then
     the `location ~ REGEX { return 301 Y; }` rules in file order, then the
     files under site/ (try_files $uri $uri/). Returns (page path, hops):
     the page as its directory address, or None for a 404."""
@@ -1083,7 +1083,7 @@ class HomePageTests(unittest.TestCase):
                         alts.append(attrs["alt"])
                     else:
                         # only the decorative eye may be silent
-                        self.assertIn("raye-mark.svg", attrs["src"])
+                        self.assertIn("slate-mark.svg", attrs["src"])
             self.assertEqual(len(alts), len(set(alts)), lang)
             self.assertEqual(len(alts), 5, lang)
 
@@ -1216,7 +1216,7 @@ class HomePageTests(unittest.TestCase):
 
     def test_faq_memory_matches_the_download_page(self):
         # the idle figure is a measurement (1.0 Beta 2, test VM 130:
-        # /root/raye-final/beta1/idle-ram-3.md, 852 MiB); the minimum is the
+        # /root/slate-final/beta1/idle-ram-3.md, 852 MiB); the minimum is the
         # download page's. support_facts.md says the same figure.
         idle = {"fr": "environ 850 Mo", "en": "about 850 MB"}
         minimum = {"fr": "4 Go de mémoire", "en": "4 GB of memory"}
@@ -1230,12 +1230,12 @@ class HomePageTests(unittest.TestCase):
                                 for item in pages_[lang]["needs_items"]), lang)
 
     def test_updates_are_said_to_install_while_you_work(self):
-        # Raye Update installs whatever needs no restart right away
+        # Slate Update installs whatever needs no restart right away
         update = os.path.join(os.path.dirname(__file__), "..", "..", "..",
-                              "update", "src", "raye_update.py")
+                              "update", "src", "slate_update.py")
         if os.path.exists(update):
             with open(update, encoding="utf-8") as f:
-                self.assertIn("raye-update-live@", f.read())
+                self.assertIn("slate-update-live@", f.read())
         said = {"fr": "pendant que vous travaillez", "en": "while you work"}
         stale = ("au redémarrage", "que vous redémarrez", "on restart",
                  "next time you restart")

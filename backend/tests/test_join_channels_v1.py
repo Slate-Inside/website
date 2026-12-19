@@ -1,5 +1,5 @@
 """The Join pages name the update channel each role gets: the channels are
-in Raye Update since the V1 (Raye Insider), so none is "planned"."""
+in Slate Update since the V1 (Slate Insider), so none is "planned"."""
 
 import os
 import re

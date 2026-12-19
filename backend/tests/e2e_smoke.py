@@ -1,12 +1,12 @@
 #!/usr/bin/python3
 """Smoke test of an installed backend, on a throw-away database.
 
-Starts the real server (raye-site-server) on another port with a temporary
+Starts the real server (slate-site-server) on another port with a temporary
 database and a fake SMTP server (STARTTLS, private CA, certificate for
 mail.example.org), signs up, reads the links from the mail that arrives,
 then confirms and unsubscribes. Leaves nothing behind.
 
-    python3 tests/e2e_smoke.py [/opt/raye-site/backend]
+    python3 tests/e2e_smoke.py [/opt/slate-site/backend]
 """
 
 import http.client
@@ -42,19 +42,19 @@ def check(label, ok):
 
 def main():
     backend = BACKEND
-    from raye_site.store import Store
+    from slate_site.store import Store
 
     with TempDir() as tmp:
         ca, cert, key = make_certs(tmp)
         port = free_port()
         with FakeSMTP(cert, key) as smtp:
             write_smtp_env(os.path.join(tmp, "smtp.env"), port=smtp.port)
-            env = {"PATH": "/usr/bin:/bin", "RAYE_SITE_DB": os.path.join(tmp, "site.db"),
-                   "RAYE_SITE_PORT": str(port),
-                   "RAYE_SITE_SMTP_ENV": os.path.join(tmp, "smtp.env"),
-                   "RAYE_SITE_SMTP_CAFILE": ca}
+            env = {"PATH": "/usr/bin:/bin", "SLATE_SITE_DB": os.path.join(tmp, "site.db"),
+                   "SLATE_SITE_PORT": str(port),
+                   "SLATE_SITE_SMTP_ENV": os.path.join(tmp, "smtp.env"),
+                   "SLATE_SITE_SMTP_CAFILE": ca}
             server = subprocess.Popen(
-                [sys.executable, "-E", "-s", "-B", os.path.join(backend, "raye-site-server")],
+                [sys.executable, "-E", "-s", "-B", os.path.join(backend, "slate-site-server")],
                 env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
             try:
                 for _ in range(50):
@@ -65,7 +65,7 @@ def main():
                         time.sleep(0.1)
                 status, body = request(
                     port, "POST", "/api/subscribe",
-                    json.dumps({"email": "essai@rayelinux.com", "lang": "fr", "consent": True}),
+                    json.dumps({"email": "essai@slateos.invalid", "lang": "fr", "consent": True}),
                     {"Content-Type": "application/json", "X-Real-IP": "203.0.113.7"})
                 check("signup answered 200", status == 200 and json.loads(body)["ok"])
                 for _ in range(100):
@@ -85,16 +85,16 @@ def main():
                 status, page = request(port, "GET", "/api/confirm?t=" + confirm)
                 check("GET confirm shows a button and confirms nothing",
                       status == 200 and 'method="post"' in page
-                      and Store(env["RAYE_SITE_DB"]).counts()["confirmed"] == 0)
+                      and Store(env["SLATE_SITE_DB"]).counts()["confirmed"] == 0)
                 status, page = request(port, "POST", "/api/confirm",
                                        urllib.parse.urlencode({"t": confirm}),
                                        {"Content-Type": "application/x-www-form-urlencoded"})
                 check("POST confirm confirms",
-                      status == 200 and Store(env["RAYE_SITE_DB"]).counts()["confirmed"] == 1)
+                      status == 200 and Store(env["SLATE_SITE_DB"]).counts()["confirmed"] == 1)
                 status, page = request(port, "POST", "/api/unsubscribe?t=" + unsub,
                                        "List-Unsubscribe=One-Click",
                                        {"Content-Type": "application/x-www-form-urlencoded"})
-                counts = Store(env["RAYE_SITE_DB"]).counts()
+                counts = Store(env["SLATE_SITE_DB"]).counts()
                 check("one-click unsubscribe", status == 200 and counts["confirmed"] == 0
                       and counts["unsubscribed"] == 1)
                 status, _ = request(port, "GET", "/api/confirm?t=" + confirm)

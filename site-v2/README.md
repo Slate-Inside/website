@@ -1,6 +1,6 @@
-# Raye Linux · site-v2
+# SlateOS · site-v2
 
-The first App Router iteration of the Raye Linux website: French and English homepages, the Raye Night design system, responsive navigation, screenshot gallery and footer. The original secondary pages remain available at their existing addresses.
+The first App Router iteration of the SlateOS website: French and English homepages, the Slate Night design system, responsive navigation, screenshot gallery and footer. The original secondary pages remain available at their existing addresses.
 
 ## Run and validate
 
@@ -38,7 +38,7 @@ Turbopack needs permission to bind a local worker port even during a production 
 
 ## Visual direction
 
-Graphite `#141318`, near-black `#100F13`, pale text `#F1F0F4`, violet `#7B3CFF` and accessible violet text `#B48CFF` come from the existing Raye Night palette. Large product screenshots, a direct product introduction, thin section rules and a pale editorial section establish the hierarchy. No stock illustrations, gradients, invented benchmarks or new tracking.
+Graphite `#131414`, near-black `#0F1010`, pale text `#F0F1F1`, violet `#666B77` and accessible violet text `#9DA1AB` come from the existing Slate Night palette. Large product screenshots, a direct product introduction, thin section rules and a pale editorial section establish the hierarchy. No stock illustrations, gradients, invented benchmarks or new tracking.
 
 Native links and a native mobile disclosure remain usable without JavaScript. The screenshot tabs support arrow keys, Home and End, roving focus and ARIA tab relationships. Focus styles, a skip link, descriptive image alternatives and reduced-motion behavior are included.
 

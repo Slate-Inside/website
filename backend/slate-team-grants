@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+"""Applies the queued Slate Team access on Discord (run by slate-team-grants.timer)."""
+import sys
+
+from slate_site.grants import main
+
+sys.exit(main())

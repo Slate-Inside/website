@@ -12,8 +12,8 @@
   var TEXT = {
     fr: {
       open: "Aide",
-      openLabel: "Poser une question sur Raye Linux",
-      title: "Aide Raye Linux",
+      openLabel: "Poser une question sur SlateOS",
+      title: "Aide SlateOS",
       local: "IA locale sur nos propres serveurs. Rien n'est envoyé à un tiers.",
       close: "Fermer",
       restart: "Nouvelle conversation",
@@ -22,7 +22,7 @@
         + "ou un problème. Je réponds à partir du manuel et du site.",
       notice: "Réponses écrites par une IA sur notre propre serveur. Elle peut se tromper. "
         + "Vos questions ne sont pas gardées.",
-      ideas: ["Comment j'installe Raye Linux ?", "Mes programmes .exe vont-ils marcher ?",
+      ideas: ["Comment j'installe SlateOS ?", "Mes programmes .exe vont-ils marcher ?",
         "Comment se font les mises à jour ?"],
       ideasLabel: "Questions fréquentes",
       placeholder: "Écrivez votre question…",
@@ -40,7 +40,7 @@
       network: "Impossible de joindre le serveur. Vérifiez votre connexion, puis réessayez.",
       you: "Vous",
       them: "Réponse",
-      server: "Raye Linux",
+      server: "SlateOS",
       serverLine: "Serveur officiel, l'équipe y répond",
       join: "Rejoindre le serveur",
       bug: "Signaler un bogue",
@@ -67,8 +67,8 @@
     },
     en: {
       open: "Help",
-      openLabel: "Ask a question about Raye Linux",
-      title: "Raye Linux help",
+      openLabel: "Ask a question about SlateOS",
+      title: "SlateOS help",
       local: "Local AI on our own servers. Nothing is sent to a third party.",
       close: "Close",
       restart: "New conversation",
@@ -77,7 +77,7 @@
         + "I answer from the handbook and the site.",
       notice: "Answers are written by an AI on our own server. It can be wrong. "
         + "Your questions are not kept.",
-      ideas: ["How do I install Raye Linux?", "Will my .exe programs work?",
+      ideas: ["How do I install SlateOS?", "Will my .exe programs work?",
         "How do updates work?"],
       ideasLabel: "Common questions",
       placeholder: "Type your question…",
@@ -95,7 +95,7 @@
       network: "Can't reach the server. Check your connection, then try again.",
       you: "You",
       them: "Answer",
-      server: "Raye Linux",
+      server: "SlateOS",
       serverLine: "Official server, where the team answers",
       join: "Join the server",
       bug: "Report a bug",
@@ -129,7 +129,7 @@
   var IMAGE_SIDE = 1600;
   var discordLink = document.querySelector('a[href*="discord.gg/"]');
   var DISCORD = discordLink ? discordLink.getAttribute("href") : null;
-  var LOGO = "/assets/raye-mark.svg";
+  var LOGO = "/assets/slate-mark.svg";
   var SVGNS = "http://www.w3.org/2000/svg";
 
   var history = [];
@@ -193,7 +193,7 @@
   // Light formatting from the answers: **bold**, *italic*, `code`, lists, and links
   // to this site only. Built node by node, never as HTML.
   function inline(parent, text) {
-    var re = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|(?:https:\/\/rayelinux\.com)?\/[A-Za-z0-9\-\/#]*\/(?=[\s.,;:)]|$))/g;
+    var re = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|(?:https:\/\/slateos\.invalid)?\/[A-Za-z0-9\-\/#]*\/(?=[\s.,;:)]|$))/g;
     var at = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > at) parent.appendChild(document.createTextNode(text.slice(at, m.index)));
@@ -201,7 +201,7 @@
       if (t.slice(0, 2) === "**") parent.appendChild(el("strong", null, t.slice(2, -2)));
       else if (t[0] === "*") parent.appendChild(el("em", null, t.slice(1, -1)));
       else if (t[0] === "`") parent.appendChild(el("code", null, t.slice(1, -1)));
-      else parent.appendChild(link(t.replace(/^https:\/\/rayelinux\.com/, ""), t));
+      else parent.appendChild(link(t.replace(/^https:\/\/slateos\.invalid/, ""), t));
       at = m.index + t.length;
     }
     if (at < text.length) parent.appendChild(document.createTextNode(text.slice(at)));

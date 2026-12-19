@@ -16,7 +16,7 @@ type Props = {
   onSaved: () => void;
 };
 
-/** Write, edit or delete the review of the signed-in Raye account. */
+/** Write, edit or delete the review of the signed-in Slate account. */
 export function ReviewForm({ locale, account, onAccount, onSaved }: Props) {
   const t = reviewMessages[locale];
   const nav = messages[locale].nav;

@@ -15,7 +15,7 @@ type Board = { count: number; average: number | null; reviews: Review[] };
 const FIRST_SHOWN = 6;
 const SKELETONS = 3;
 /** Set before leaving for the account site, so the form opens on the way back. */
-const INTENT_KEY = "raye-review-intent";
+const INTENT_KEY = "slate-review-intent";
 const FORM_ID = "review-form";
 
 function readIntent() {

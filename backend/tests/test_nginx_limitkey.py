@@ -10,7 +10,7 @@ import unittest
 from limitkey_cases import cases, expected
 
 MAP = os.path.join(os.path.dirname(__file__), "..", "..", "deploy", "nginx",
-                   "raye-site-limitkey.conf")
+                   "slate-site-limitkey.conf")
 
 
 def load_map():

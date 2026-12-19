@@ -4,9 +4,9 @@ and the team sees the scores on Discord, highest first."""
 import json
 import unittest
 
-from raye_site import applications as apps
-from raye_site import discord_activity as da
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import discord_activity as da
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 

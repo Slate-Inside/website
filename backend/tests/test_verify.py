@@ -4,8 +4,8 @@ ownership challenge, and the rule that nothing is ever declined on a guess."""
 import socket
 import unittest
 
-from raye_site import applications as apps
-from raye_site import verify as vf
+from slate_site import applications as apps
+from slate_site import verify as vf
 
 from helpers import Clock, TempDir, make_config
 
@@ -233,7 +233,7 @@ class ChallengeTests(Base):
     def test_a_code_is_made_once_and_expires_in_seven_days(self):
         ref = self.make()
         c = self.v.challenge(ref)
-        self.assertTrue(c["code"].startswith("raye-verify-"))
+        self.assertTrue(c["code"].startswith("slate-verify-"))
         self.assertEqual(self.v.challenge(ref)["code"], c["code"])
         self.assertEqual(c["expires_at"], self.clock() + 7 * DAY)
 
@@ -241,7 +241,7 @@ class ChallengeTests(Base):
         ref = self.make()
         code = self.v.challenge(ref)["code"]
         pages = {"https://ana.example.org/me": (200, "hello"),
-                 "https://ana.example.org/.well-known/raye-verify.txt": (200, code)}
+                 "https://ana.example.org/.well-known/slate-verify.txt": (200, code)}
         out = self.v.check_challenge(ref, fetch=lambda u: pages.get(u, (404, "")),
                                      api=lambda p: None)
         self.assertEqual(out["state"], "verified")
@@ -259,7 +259,7 @@ class ChallengeTests(Base):
     def test_a_meta_tag_on_a_page_the_applicant_names_counts(self):
         ref = self.make()
         code = self.v.challenge(ref)["code"]
-        page = '<html><head><meta name="raye-verify" content="%s"></head></html>' % code
+        page = '<html><head><meta name="slate-verify" content="%s"></head></html>' % code
         out = self.v.check_challenge(
             ref, fetch=lambda u: (200, page) if u == "https://ana.example.org/about" else (404, ""),
             api=lambda p: None, extra=["https://ana.example.org/about"])
@@ -278,7 +278,7 @@ class ChallengeTests(Base):
         ref = self.make()
         code = self.v.challenge(ref)["code"]
         self.assertEqual(self.v.follow_up(ref, code)["code"], code)
-        self.assertIsNone(self.v.follow_up(ref, "raye-verify-000000000000"))
+        self.assertIsNone(self.v.follow_up(ref, "slate-verify-000000000000"))
         self.assertIsNone(self.v.follow_up("0" * 16, code))
         self.assertIsNone(self.v.follow_up(ref, None))
 
@@ -294,13 +294,13 @@ class ChallengeTests(Base):
         code = self.v.challenge(ref)["code"]
         out = self.v.check_challenge(
             ref, fetch=lambda u: (404, ""), api=lambda p: None,
-            txt=lambda name: [code] if name == "_raye-verify.ana.example.org" else [])
+            txt=lambda name: [code] if name == "_slate-verify.ana.example.org" else [])
         self.assertEqual(out["state"], "verified")
 
     def test_a_wrong_code_does_not_verify(self):
         ref = self.make()
         self.v.challenge(ref)
-        out = self.v.check_challenge(ref, fetch=lambda u: (200, "raye-verify-000000000000"),
+        out = self.v.check_challenge(ref, fetch=lambda u: (200, "slate-verify-000000000000"),
                                      api=lambda p: None)
         self.assertEqual(out["state"], "pending")
 
@@ -328,10 +328,10 @@ class ChallengeTests(Base):
         ref = self.make(lang="fr")
         c = self.v.challenge(ref)
         msg = self.v.challenge_email(ref)
-        self.assertIn("no-reply@rayelinux.com", msg["From"])
+        self.assertIn("no-reply@slateos.invalid", msg["From"])
         body = msg.get_body(("plain",)).get_content()
         self.assertIn(c["code"], body)
-        self.assertIn("_raye-verify", body)
+        self.assertIn("_slate-verify", body)
         self.assertEqual(msg["Content-Language"], "fr")
 
     def test_the_mail_is_queued_once_for_the_sender(self):
@@ -381,14 +381,14 @@ if __name__ == "__main__":
 
 class FollowUpPageTests(unittest.TestCase):
     def test_the_page_shows_the_code_and_a_form_while_pending(self):
-        from raye_site import pages
-        view = {"state": "pending", "code": "raye-verify-abc123abc123", "lang": "fr"}
+        from slate_site import pages
+        view = {"state": "pending", "code": "slate-verify-abc123abc123", "lang": "fr"}
         html = pages.render_verify(view, "a" * 16)
-        for part in ("raye-verify-abc123abc123", 'action="/api/team/verify"', "Vérifier maintenant"):
+        for part in ("slate-verify-abc123abc123", 'action="/api/team/verify"', "Vérifier maintenant"):
             self.assertIn(part, html)
 
     def test_a_confirmed_or_bad_link_has_no_form(self):
-        from raye_site import pages
+        from slate_site import pages
         done = pages.render_verify({"state": "verified", "code": "c", "lang": "en"}, "a" * 16)
         self.assertIn("confirmed", done)
         self.assertNotIn("<form", done)

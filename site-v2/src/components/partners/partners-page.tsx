@@ -119,7 +119,7 @@ export function partnersMetadata(locale: Locale): Metadata {
       languages: { fr: pageHref("partners", "fr"), en: pageHref("partners", "en"), "x-default": pageHref("partners", "en") },
     },
     openGraph: {
-      type: "website", siteName: "Raye Linux", title: text.title,
+      type: "website", siteName: "SlateOS", title: text.title,
       description: text.description, url: pageHref("partners", locale), locale: locales[locale].og,
       images: [`/assets/shots/desktop-${locale}-1600.jpg`],
     },

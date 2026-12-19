@@ -15,8 +15,8 @@ import unittest.mock
 from unittest.mock import Mock
 
 from helpers import Clock, TempDir, make_config
-from raye_site import app_moderation, applications, server, staff
-from raye_site.store import Store
+from slate_site import app_moderation, applications, server, staff
+from slate_site.store import Store
 
 HATE_WHY = "To burn the Jews and enslave the N. I want power in your server to do that."
 GOOD_WHY = "I have moderated two Linux Discord servers for three years and I like helping people."
@@ -36,7 +36,7 @@ class FakeDiscordOpener:
         self.uid, self.username = uid, username
 
     def open(self, req, timeout=10):
-        from raye_site import join_oauth
+        from slate_site import join_oauth
         if req.full_url == join_oauth.DISCORD_TOKEN:
             return io.BytesIO(json.dumps({"access_token": "tok"}).encode())
         if req.full_url == join_oauth.DISCORD_ME:
@@ -203,7 +203,7 @@ class JoinFormTests(unittest.TestCase):
         env = Path(self.tmp) / "discord-oauth.env"
         env.write_text("DISCORD_CLIENT_ID=disc-id\nDISCORD_CLIENT_SECRET=disc-secret\n")
         cfg = make_config(self.tmp, discord_oauth_paths=(str(env),),
-                          oauth_base_url="https://rayelinux.com")
+                          oauth_base_url="https://slateos.invalid")
         self.clock = Clock()
         self.app = server.App(cfg, Store(cfg.db_path), None, self.clock)
         self.app.join.background = False
@@ -211,7 +211,7 @@ class JoinFormTests(unittest.TestCase):
         self.app.moderator.ai = lambda a: ("approve", "fine")
 
     def request(self, method, path, body=None, headers=None):
-        hdrs = {"Host": "rayelinux.com", "Connection": "close"}
+        hdrs = {"Host": "slateos.invalid", "Connection": "close"}
         hdrs.update(headers or {})
         raw = b""
         if body is not None:
@@ -312,7 +312,7 @@ class AdminScanTests(unittest.TestCase):
     def test_admin_moderate_is_a_dry_run_unless_apply(self):
         import contextlib
         import os
-        from raye_site import admin
+        from slate_site import admin
         tmp = self.enterContext(TempDir())
         db = os.path.join(tmp, "site.db")
         store = applications.Store(db)
@@ -320,7 +320,7 @@ class AdminScanTests(unittest.TestCase):
         bad, _ = store.add(good_app(why=HATE_WHY))
         with closing(store._connect()) as conn, conn:
             conn.execute("UPDATE applications SET moderation = NULL")
-        env = {k: v for k, v in os.environ.items() if not k.startswith("RAYE_SUPPORT")}
+        env = {k: v for k, v in os.environ.items() if not k.startswith("SLATE_SUPPORT")}
         with unittest.mock.patch.dict(os.environ, env, clear=True):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
@@ -338,7 +338,7 @@ class JoinPagesTests(unittest.TestCase):
         import glob
         import os
         import re
-        from raye_site import join_oauth
+        from slate_site import join_oauth
         site = os.path.join(os.path.dirname(__file__), "..", "..", "site")
         pages = [p for pat in ("rejoindre/*/index.html", "en/join/*/index.html")
                  for p in glob.glob(os.path.join(site, pat))]

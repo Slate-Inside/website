@@ -26,7 +26,7 @@ import site_v1_text as V  # noqa: E402
 B = builder()
 LIVE = B.V1_LIVE
 ROOT = os.path.join(REPO, "site") if LIVE else os.path.join(REPO, "site-v1")
-MIRRORS = ("https://dl.rayelinux.com/", "https://github.com/Raye-Linux/")
+MIRRORS = ("https://dl.slateos.invalid/", "https://github.com/Slate-Inside/")
 
 # Windows may be named: the site is for people who come from it. The other
 # names stay out of what a reader sees. AI / IA are matched in capitals only:
@@ -70,9 +70,9 @@ DOWNLOAD = {rel_of(V.PAGES["download"]["path"][l]) for l in ("fr", "en")}
 HELD = ("/telecharger/", "/en/download/")
 # the source page links to every copy of the code
 SOURCE = {rel_of(V.PAGES["source"]["path"][l]) for l in ("fr", "en")}
-SOURCE_HOSTS = ("https://github.com/Raye-Linux/", "https://codeberg.org/Raye-Linux/",
-                "https://gitlab.com/raye-linux/", "https://dl.rayelinux.com/git/",
-                "https://git.rayelinux.com/Raye-Linux/")
+SOURCE_HOSTS = ("https://github.com/Slate-Inside/", "https://codeberg.org/Slate-Inside/",
+                "https://gitlab.com/slate-inside/", "https://dl.slateos.invalid/git/",
+                "https://github.com/Slate-Inside/")
 COMMUNITY = {rel_of(V.PAGES["community"]["path"][l]) for l in ("fr", "en")}
 # the licenses must name the parts they license (and the trademark notice);
 # tests/test_site.py checks these pages with the live site's rule
@@ -133,7 +133,7 @@ class V1Tests(unittest.TestCase):
                     # the community server, where bugs are reported
                     if tag == "a" and value == B.DISCORD:
                         allowed += (B.DISCORD,)
-                    # Raye Community, our own chat, from the Community page
+                    # Slate Community, our own chat, from the Community page
                     if rel in COMMUNITY and tag == "a" and value == B.COMMUNITY_CHAT:
                         allowed += (B.COMMUNITY_CHAT,)
                     with self.subTest(page=rel, value=value):
@@ -264,7 +264,7 @@ class V1Tests(unittest.TestCase):
     def test_the_metadata_rules_can_fail(self):
         # the coming-soon description ("élégant", "Inscrivez-vous") once sat
         # on the V1 privacy and 404 pages, unseen: the checks read only the text
-        sample = ('<html><head><title>Raye</title><meta name="description" '
+        sample = ('<html><head><title>Slate</title><meta name="description" '
                   'content="un bureau élégant"></head><body><p>texte</p></body></html>')
         global read
         real = read
@@ -283,7 +283,7 @@ class V1Tests(unittest.TestCase):
                 self.assertLessEqual(len(descriptions[0]), 160, descriptions[0])
             title = re.search(r"<title>([^<]*)</title>", read(rel)).group(1)
             with self.subTest(page=rel, title=title):
-                self.assertLessEqual(title.count("Raye Linux"), 1, title)
+                self.assertLessEqual(title.count("SlateOS"), 1, title)
 
     def test_every_limits_box_has_its_own_name(self):
         # six identical "complementary" landmarks tell a screen reader nothing
@@ -388,11 +388,11 @@ class LaunchTests(unittest.TestCase):
         for rel in PAGES:
             text = read(rel)
             with self.subTest(page=rel):
-                self.assertNotRegex(text, r"https://rayelinux\.com")
+                self.assertNotRegex(text, r"https://slateos\.invalid")
                 if rel != "404.html":
-                    self.assertRegex(text, r'<link rel="canonical" href="https://www\.rayelinux\.com/')
-                    self.assertRegex(text, r'hreflang="x-default" href="https://www\.rayelinux\.com')
-        self.assertEqual(B.URL, "https://www.rayelinux.com")
+                    self.assertRegex(text, r'<link rel="canonical" href="https://www\.slateos\.invalid/')
+                    self.assertRegex(text, r'hreflang="x-default" href="https://www\.slateos\.invalid')
+        self.assertEqual(B.URL, "https://www.slateos.invalid")
 
     def test_the_sitemap_lists_every_page_with_its_pair(self):
         import xml.etree.ElementTree as ET
@@ -412,7 +412,7 @@ class LaunchTests(unittest.TestCase):
         import indexnow
         payload = indexnow.payload([B.URL + "/"])
         self.assertEqual(payload["keyLocation"], f"{B.URL}/{B.INDEXNOW_KEY}.txt")
-        self.assertEqual(payload["host"], "www.rayelinux.com")
+        self.assertEqual(payload["host"], "www.slateos.invalid")
 
     def test_the_structured_data_is_valid_and_on_www(self):
         import json
@@ -425,7 +425,7 @@ class LaunchTests(unittest.TestCase):
                 self.assertEqual(len(blocks), 1)
                 data = json.loads(blocks[0])
                 self.assertEqual(data["@context"], "https://schema.org")
-                self.assertNotIn("https://rayelinux.com", blocks[0])
+                self.assertNotIn("https://slateos.invalid", blocks[0])
         home = json.loads(re.search(r'ld\+json">\n(.*?)\n</script>',
                                     read("index.html"), re.S).group(1))
         app = [x for x in home["@graph"] if x["@type"] == "SoftwareApplication"][0]
@@ -446,7 +446,7 @@ class LaunchTests(unittest.TestCase):
                 self.assertNotIn('class="dl-go"', text)
                 self.assertNotIn(beta["urls"]["r2"], text)
                 self.assertIn("btn-held", text)
-                self.assertIn("raye-1.0-amd64.iso", text)
+                self.assertIn("slate-1.0-amd64.iso", text)
                 self.assertRegex(text, r"(à renseigner|to be filled in)")
 
     def test_taking_a_release_ends_the_pending_state(self):
@@ -494,7 +494,7 @@ class PeopleAndLegalTests(unittest.TestCase):
         sys.path.insert(0, os.path.join(REPO, "tools"))
         sys.path.insert(0, os.path.join(REPO, "backend"))
         import site_v1_join_text as J
-        from raye_site import applications
+        from slate_site import applications
         self.J, self.apps = J, applications
 
     def role_pages(self):
@@ -542,7 +542,7 @@ class PeopleAndLegalTests(unittest.TestCase):
             shown = {a.get("name") for t, a in tags if t in ("input", "textarea")}
             filled = dict(email="ana@example.org", discord="ana.tests", languages="fr, en",
                           skills="A ThinkPad T480 and two years on Discord servers.",
-                          why="I would like to help with this part of Raye.",
+                          why="I would like to help with this part of Slate.",
                           github="ana-tests", links="https://github.com/ana/tests",
                           consent="on", verify_consent="on", website="")
             # only what the page asks for: a field it does not show is not sent
@@ -626,7 +626,7 @@ class V1AccountPrivacyTests(unittest.TestCase):
             self.skipTest("the account repository is not next to this one")
         with open(self.ACCOUNT_DOC, encoding="utf-8") as f:
             n = re.search(r"^## The (\d+) settings that sync", f.read(), re.M).group(1)
-        self.assertIn("a closed list of %s Raye settings" % n, self.page("en"))
+        self.assertIn("a closed list of %s Slate settings" % n, self.page("en"))
         self.assertIn("une liste fermée de %s réglages" % n, self.page("fr"))
 
     def test_public_profiles_are_described_as_private_by_default(self):

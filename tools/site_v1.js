@@ -1,4 +1,4 @@
-// rayelinux.com, V1 pages: the "Join the team" form and the live numbers of
+// slateos.invalid, V1 pages: the "Join the team" form and the live numbers of
 // the Community page. Both talk to our own server only (/api/join,
 // /api/community); nothing is loaded from elsewhere. Without this script the
 // form still works (a plain POST answered by a page) and the Community page
@@ -21,7 +21,7 @@
   var DRAFT_TTL = 30 * 60 * 1000;
 
   function draftKey() {
-    return "raye-join-draft:" + location.pathname;
+    return "slate-join-draft:" + location.pathname;
   }
 
   function storageGet(key) {
@@ -125,8 +125,8 @@
       .catch(function () { /* the button still works */ });
   }
 
-  // the Raye account: auto-detects from email and links via account.rayelinux.com
-  function setupRayeAccount(form) {
+  // the Slate account: auto-detects from email and links via account.slateos.invalid
+  function setupSlateAccount(form) {
     var box = form.querySelector("[data-account-link]");
     if (!box) return null;
     var emailInput = document.getElementById("email");
@@ -535,7 +535,7 @@
     var form = document.getElementById("join-form");
     if (form) {
       setupForm(form);
-      var account = setupRayeAccount(form);
+      var account = setupSlateAccount(form);
       setupDiscord(form, account ? account.onDiscordConnected : null);
     }
     var live = document.querySelector("[data-community]");

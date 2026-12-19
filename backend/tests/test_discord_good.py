@@ -6,9 +6,9 @@ sanctioned."""
 
 import unittest
 
-from raye_site import applications as apps
-from raye_site import discord_good as dg
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import discord_good as dg
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
@@ -255,7 +255,7 @@ class GoodTests(unittest.TestCase):
         self.assertEqual(self.score("helper"), start + dg.POINTS["help"] // 2)
 
     def test_the_worker_runs_it(self):
-        from raye_site import grants
+        from slate_site import grants
         src = open(grants.__file__).read()
         self.assertIn("discord_good.scan", src)
         self.assertIn("discord_good.award", src)

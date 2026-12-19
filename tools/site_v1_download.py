@@ -16,16 +16,16 @@ PENDING_FILE = os.path.join(TOOLS, "release-v1.json")
 
 V1_TEXT = {
     "fr": {
-        "description": "Télécharger Raye Linux 2.0 : l'image ISO, comment la vérifier, l'écrire "
+        "description": "Télécharger SlateOS 2.0 : l'image ISO, comment la vérifier, l'écrire "
                        "sur une clé USB, et ce qu'il faut savoir avant.",
         "known": "Ce qu'il faut savoir",
         "status_pending": "En préparation",
         "status_live": "Version 2.0",
-        "lede_pending": "L'image de Raye Linux 2.0 sera ici à la sortie. La taille et la somme "
+        "lede_pending": "L'image de SlateOS 2.0 sera ici à la sortie. La taille et la somme "
                         "de contrôle seront inscrites le jour de la publication, pas avant : "
                         "celles d'une autre image ne vérifieraient rien. En attendant, lisez ce "
                         "qui suit.",
-        "lede_live": "L'image de Raye Linux, à écrire sur une clé USB pour l'installer. Si "
+        "lede_live": "L'image de SlateOS, à écrire sur une clé USB pour l'installer. Si "
                      "quelque chose ne marche pas, écrivez-moi.",
         "pending_size": "Taille : à renseigner à la publication",
         "pending_sha": "À renseigner à la publication",
@@ -36,7 +36,7 @@ V1_TEXT = {
             "Sauvegardez vos fichiers importants avant d'installer : l'installation peut effacer "
             "tout le disque choisi.",
             "Le logiciel est fourni « tel quel », sans garantie, comme le prévoient ses licences "
-            "libres. Dans toute la mesure permise par la loi, Raye Linux et ses contributeurs "
+            "libres. Dans toute la mesure permise par la loi, SlateOS et ses contributeurs "
             "ne sont pas responsables des dommages ou pertes de données liés à son "
             "téléchargement, son installation ou son utilisation.",
             "Vous êtes responsable de l'ordinateur sur lequel vous l'installez.",
@@ -54,7 +54,7 @@ V1_TEXT = {
             "Secure Boot et puce TPM pris en charge, sans être obligatoires",
         ],
         "known_items": [
-            "Au premier démarrage sous Secure Boot, passer au noyau de Raye demande d'inscrire "
+            "Au premier démarrage sous Secure Boot, passer au noyau de Slate demande d'inscrire "
             "une clé sur un écran bleu, une seule fois : page Installer.",
             "Les cartes AMD RX 400 et 500 et les cartes NVIDIA à 144 Hz ont des correctifs que je "
             "n'ai pas pu essayer sur une vraie carte. Si l'écran reste noir, choisissez « Safe "
@@ -66,15 +66,15 @@ V1_TEXT = {
         ],
     },
     "en": {
-        "description": "Download Raye Linux 2.0: the ISO image, how to check it, write it to a "
+        "description": "Download SlateOS 2.0: the ISO image, how to check it, write it to a "
                        "USB stick, and what to know first.",
         "known": "What to know",
         "status_pending": "In preparation",
         "status_live": "Version 2.0",
-        "lede_pending": "The Raye Linux 2.0 image will be here at release. Its size and checksum "
+        "lede_pending": "The SlateOS 2.0 image will be here at release. Its size and checksum "
                         "will be filled in on the day it is published, not before: another "
                         "image's checksum would verify nothing. Meanwhile, read what follows.",
-        "lede_live": "The Raye Linux image, to write to a USB stick to install it. If something "
+        "lede_live": "The SlateOS image, to write to a USB stick to install it. If something "
                      "doesn't work, write to me.",
         "pending_size": "Size: to be filled in at release",
         "pending_sha": "To be filled in at release",
@@ -85,7 +85,7 @@ V1_TEXT = {
             "Back up your important files before you install: installing can erase the whole "
             "disk you pick.",
             "The software is provided “as is”, without warranty, as its free licenses say. To "
-            "the fullest extent the law allows, Raye Linux and its contributors are not liable "
+            "the fullest extent the law allows, SlateOS and its contributors are not liable "
             "for any damage or data loss that comes from downloading, installing or using it.",
             "You are responsible for the computer you install it on.",
             "By downloading, you accept the <a href=\"/en/terms/\">terms of use</a>.",
@@ -101,7 +101,7 @@ V1_TEXT = {
             "Secure Boot and a TPM chip are supported, not required",
         ],
         "known_items": [
-            "On the first start under Secure Boot, moving to Raye's kernel asks you to enroll a "
+            "On the first start under Secure Boot, moving to Slate's kernel asks you to enroll a "
             "key on a blue screen, once: Install page.",
             "The AMD RX 400 and 500 cards and NVIDIA cards at 144 Hz have fixes I couldn't try "
             "on a real card. If the screen stays black, pick “Safe graphics” on the stick.",
@@ -137,13 +137,13 @@ def page(site, lang):
     urls, iso = info["urls"], info["iso"]
     folder = urls["r2_folder"]
     free = str(V.FREE_GB)
-    head = site.head(lang, "download", t["get_title"] + " Raye " + V.VERSION + " · Raye Linux",
+    head = site.head(lang, "download", t["get_title"] + " Slate " + V.VERSION + " · SlateOS",
                      t["description"])
     parts = " ".join(info.get("parts", []))
     commands = {
         "join": b.pre(f"cat {parts} &gt; {iso}") + f'<p class="small">{t["join_other"]}</p>'
                 + b.pre(f"copy /b {' + '.join(info.get('parts', []))} {iso}"),
-        "gpg": b.pre("gpg --import raye-archive.asc\ngpg --verify SHA256SUMS.asc SHA256SUMS"),
+        "gpg": b.pre("gpg --import slate-archive.asc\ngpg --verify SHA256SUMS.asc SHA256SUMS"),
         "sum": b.pre("sha256sum --check --ignore-missing SHA256SUMS"),
     }
     steps = "\n".join(f"<li><p>{text}</p>\n{commands[key]}</li>"
@@ -178,7 +178,7 @@ def page(site, lang):
         links = f"""<ul class="dl-links">
 <li><a href="{folder}SHA256SUMS">{t['sums']}</a></li>
 <li><a href="{folder}SHA256SUMS.asc">{t['sig']}</a></li>
-<li><a href="{folder}raye-archive.asc">{t['key']}</a></li>
+<li><a href="{folder}slate-archive.asc">{t['key']}</a></li>
 <li><a href="{folder}{notes}">{t['notes']}</a></li>
 </ul>"""
     skip = "Aller au contenu" if lang == "fr" else "Skip to content"
@@ -189,7 +189,7 @@ def page(site, lang):
 <main id="main" class="download wrap">
 <header class="dl-head">
 <p class="status"><span class="dot" aria-hidden="true"></span>{status}</p>
-<h1>{t['get_title']} Raye Linux {V.VERSION}</h1>
+<h1>{t['get_title']} SlateOS {V.VERSION}</h1>
 <p class="lede">{lede}</p>
 </header>
 
@@ -245,7 +245,7 @@ def page(site, lang):
 <h2 id="bug-title">{t['bug']}</h2>
 <p>{t['bug_text']}</p>
 <p><a href="{b.DISCORD}" rel="noopener">{t['bug_issue']}</a> · {t['bug_mail']}
-<a href="mailto:bonjour@rayelinux.com">bonjour@rayelinux.com</a></p>
+<a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a></p>
 </section>
 </div>
 </main>

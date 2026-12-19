@@ -1,20 +1,20 @@
-"""The Discord assistant knows Raye only through the live site knowledge,
+"""The Discord assistant knows Slate only through the live site knowledge,
 the same path as the help bubble. Nothing about versions is baked in."""
 import asyncio
 import json
 import re
 from unittest.mock import AsyncMock
 
-from raye_site import discord_ai as ai
-from raye_site import support
+from slate_site import discord_ai as ai
+from slate_site import support
 
 KB = {
-    "release": "Raye Linux 2.0",
-    "site": "https://rayelinux.com",
+    "release": "SlateOS 2.0",
+    "site": "https://slateos.invalid",
     "sources": {},
     "chunks": [
         {"id": "a", "lang": "en", "title": "Release notes", "url": "/en/whats-new/",
-         "text": "Raye Linux 2.0 brings a new installer and updates."},
+         "text": "SlateOS 2.0 brings a new installer and updates."},
     ],
 }
 

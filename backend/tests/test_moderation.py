@@ -6,7 +6,7 @@ import threading
 import time
 import unittest
 
-from raye_site import moderation as mod
+from slate_site import moderation as mod
 
 from helpers import Clock
 
@@ -19,8 +19,8 @@ def report(what, steps="", contact="", image=None):
 REAL = ("Files freezes when I open a USB stick",
         "Le bureau gèle quand j'ouvre Fichiers sur une clé USB",
         "The installer stops at 80% on the disk page",
-        "Wifi drops after sleep on my Dell laptop, see config.json in raye-update.py",
-        "Download link at https://www.rayelinux.com/en/download/ gives a 404 page")
+        "Wifi drops after sleep on my Dell laptop, see config.json in slate-update.py",
+        "Download link at https://www.slateos.invalid/en/download/ gives a 404 page")
 
 
 class HardFilters(unittest.TestCase):
@@ -128,7 +128,7 @@ class FakeOllama:
 class Classifier(unittest.TestCase):
     def setUp(self):
         self.ollama = FakeOllama()
-        self.ai = mod.Classifier(self.ollama.url, "TechorayeAI:latest", timeout=1)
+        self.ai = mod.Classifier(self.ollama.url, "SlateAI:latest", timeout=1)
 
     def tearDown(self):
         self.ollama.close()

@@ -51,7 +51,7 @@ def main(argv):
     req = urllib.request.Request(
         ENDPOINT, data=json.dumps(body).encode(), method="POST",
         headers={"Content-Type": "application/json; charset=utf-8",
-                 "User-Agent": "raye-site-indexnow/1"})
+                 "User-Agent": "slate-site-indexnow/1"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             status = r.status

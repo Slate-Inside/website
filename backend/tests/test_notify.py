@@ -4,8 +4,8 @@ notification per item, never twice, never for what the system decided alone."""
 import unittest
 from pathlib import Path
 
-from raye_site import applications as apps
-from raye_site import notify as nt
+from slate_site import applications as apps
+from slate_site import notify as nt
 
 from test_team_org import Base
 from test_applications import good

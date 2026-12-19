@@ -36,7 +36,7 @@
   document.addEventListener("click", function (event) {
     var link = event.target.closest && event.target.closest("[data-set-lang]");
     if (!link) return;
-    try { window.localStorage.setItem("raye-lang", link.getAttribute("data-set-lang")); }
+    try { window.localStorage.setItem("slate-lang", link.getAttribute("data-set-lang")); }
     catch (e) { /* storage off: the link still works */ }
   });
 

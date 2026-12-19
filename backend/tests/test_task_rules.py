@@ -4,8 +4,8 @@ posted in the team chat. A second AI can only make approvals stricter."""
 
 import unittest
 
-from raye_site import task_proof as tp
-from raye_site import task_rules as tr
+from slate_site import task_proof as tp
+from slate_site import task_rules as tr
 
 from test_team_org import Base
 

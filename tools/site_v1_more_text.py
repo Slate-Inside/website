@@ -3,7 +3,7 @@ the two desktops and older PCs. Same block format as site_v1_text.py, which
 imports this module at its end (so everything it needs is already defined).
 
 What is said here comes from the V1 section of the roadmap
-(/root/raye-final/roadmap/roadmap.json) and from the lots' reports; a thing
+(/root/slate-final/roadmap/roadmap.json) and from the lots' reports; a thing
 that was not seen working is said to be so in a "what is still missing" box."""
 
 import site_v1_text as V
@@ -11,25 +11,25 @@ from site_v1_text import H, L, P, limits
 
 # the screenshots these pages show (placeholders until taken on the 1.0 image)
 V.SHOTS.update({
-    "try-raye": L("La session d'essai de Raye, lancée depuis la clé USB : le bureau avec l'icône "
-                  "Installer Raye Linux posée dessus.",
-                  "Raye's trial session, started from the USB stick: the desktop with the Install "
-                  "Raye Linux icon on it."),
-    "enroll-key": L("L'écran bleu du démarrage où l'on inscrit la clé de Raye : la liste « Enroll "
+    "try-slate": L("La session d'essai de Slate, lancée depuis la clé USB : le bureau avec l'icône "
+                  "Installer SlateOS posée dessus.",
+                  "Slate's trial session, started from the USB stick: the desktop with the Install "
+                  "SlateOS icon on it."),
+    "enroll-key": L("L'écran bleu du démarrage où l'on inscrit la clé de Slate : la liste « Enroll "
                     "MOK » et le champ du code à six chiffres.",
-                    "The blue startup screen where Raye's key is enrolled: the “Enroll MOK” list "
+                    "The blue startup screen where Slate's key is enrolled: the “Enroll MOK” list "
                     "and the six-digit code field."),
     "desktop-choice": L("Paramètres, page Environnement de bureau : les deux cartes, le bureau de "
-                        "Raye et Hyprland, avec celle qui est utilisée.",
-                        "Settings, Desktop environment page: the two cards, Raye's desktop and "
+                        "Slate et Hyprland, avec celle qui est utilisée.",
+                        "Settings, Desktop environment page: the two cards, Slate's desktop and "
                         "Hyprland, with the one in use marked."),
-    "hypr-session": L("La session Hyprland de Raye : des fenêtres rangées côte à côte, et la barre "
-                      "de Raye en haut avec l'horloge.",
-                      "Raye's Hyprland session: windows tiled side by side, and Raye's bar at the "
+    "hypr-session": L("La session Hyprland de Slate : des fenêtres rangées côte à côte, et la barre "
+                      "de Slate en haut avec l'horloge.",
+                      "Slate's Hyprland session: windows tiled side by side, and Slate's bar at the "
                       "top with the clock."),
-    "steam-store": L("La page de Steam dans le Raye Store, avec la rangée du format du paquet "
+    "steam-store": L("La page de Steam dans le Slate Store, avec la rangée du format du paquet "
                      "et le bouton Installer.",
-                     "Steam's page in the Raye Store, with the package format row and the "
+                     "Steam's page in the Slate Store, with the package format row and the "
                      "Install button."),
 })
 
@@ -38,9 +38,9 @@ V.SHOTS.update({
 WHATSNEW = {
     "eyebrow": L("Le projet", "The project"),
     "h1": L("Ce que contient la version {v}", "What version {v} contains"),
-    "description": L("La liste de ce que la V1 de Raye Linux apporte : installation, jeux, "
+    "description": L("La liste de ce que la V1 de SlateOS apporte : installation, jeux, "
                      "mémoire, Hyprland, applis, et ce qui reste en cours.",
-                     "What V1 of Raye Linux brings: install, games, memory, Hyprland, apps, and "
+                     "What V1 of SlateOS brings: install, games, memory, Hyprland, apps, and "
                      "what is still in progress."),
     "lede": L("Cette page suit la feuille de route : chaque ligne vient de sa section V1, que je "
               "tiens à jour. Une ligne est écrite ici quand le changement est fait ; ce que je "
@@ -52,10 +52,10 @@ WHATSNEW = {
     "blocks": [
         H("install", "Installer et démarrer", "Installing and starting"),
         ("list", [
-            L("La clé USB démarre sur l'essai de Raye, avec une icône Installer sur le bureau. "
+            L("La clé USB démarre sur l'essai de Slate, avec une icône Installer sur le bureau. "
               "L'installateur s'ouvre en plein écran. Détails sur la page "
               "<a href=\"{p:install}\">Installer</a>.",
-              "The USB stick starts on the Raye trial, with an Install icon on the desktop. The "
+              "The USB stick starts on the Slate trial, with an Install icon on the desktop. The "
               "installer opens full screen. Details are on the <a href=\"{p:install}\">Install</a> "
               "page."),
             L("Le menu de démarrage est en anglais seulement, et plusieurs défauts de "
@@ -64,13 +64,13 @@ WHATSNEW = {
               "The startup menu is in English only, and several installer flaws are fixed: the "
               "misplaced Accessibility button, the Wi-Fi field, the copy window that stayed on "
               "“Finishing writing”."),
-            L("Un noyau Raye, qui remplace celui du système de base : des correctifs de la "
+            L("Un noyau Slate, qui remplace celui du système de base : des correctifs de la "
               "communauté pour la réactivité, la mémoire et la veille, plus les réglages de "
-              "Raye. Le passage de l'un à l'autre demande "
+              "Slate. Le passage de l'un à l'autre demande "
               "d'inscrire une clé une seule fois, sur un écran bleu au redémarrage (page "
               "<a href=\"{p:install}\">Installer</a>).",
-              "A Raye kernel, which replaces the base system's: community patches for "
-              "responsiveness, memory and sleep, plus Raye's own tuning. Switching from one to "
+              "A Slate kernel, which replaces the base system's: community patches for "
+              "responsiveness, memory and sleep, plus Slate's own tuning. Switching from one to "
               "the other asks you to enroll a key once, "
               "on a blue screen at restart (<a href=\"{p:install}\">Install</a> page)."),
         ]),
@@ -87,9 +87,9 @@ WHATSNEW = {
               "sur un écran à 144 Hz.",
               "A fix for older AMD cards (RX 400 and 500), which stayed in low resolution or on a "
               "black screen, and one for the black flicker of NVIDIA cards on a 144 Hz screen."),
-            L("Raye est prêt pour Easy Anti-Cheat v2 : la clé de son noyau a été demandée à Epic. "
+            L("Slate est prêt pour Easy Anti-Cheat v2 : la clé de son noyau a été demandée à Epic. "
               "Tout est sur la page <a href=\"{p:games}\">Jeux</a>.",
-              "Raye is ready for Easy Anti-Cheat v2: its kernel's key was sent to Epic. It's all "
+              "Slate is ready for Easy Anti-Cheat v2: its kernel's key was sent to Epic. It's all "
               "on the <a href=\"{p:games}\">Games</a> page."),
         ]),
         H("memory", "Mémoire et stabilité", "Memory and stability"),
@@ -100,10 +100,10 @@ WHATSNEW = {
               "Before, the kernel reserved more of it the more the machine had."),
             L("Plus de gel quand la mémoire manque : le PC ralentit un peu.",
               "No more freezes when memory runs out: the PC slows down a little instead."),
-            L("Des services inutiles retirés et des réglages de fond, pour un Raye plus léger et "
+            L("Des services inutiles retirés et des réglages de fond, pour un Slate plus léger et "
               "plus stable.",
               "Unneeded services removed and background tuning, for a lighter and more stable "
-              "Raye."),
+              "Slate."),
             L("Les applis Electron qui plantaient au lancement (Qoder, entre autres) démarrent.",
               "The Electron apps that crashed on start (Qoder, among others) start."),
         ]),
@@ -122,9 +122,9 @@ WHATSNEW = {
             L("Un VPN WireGuard en un clic : importez un fichier, allumez-le depuis les "
               "paramètres rapides.",
               "A WireGuard VPN in one click: import a file, turn it on from quick settings."),
-            L("Le Centre d'information ouvre le Gestionnaire des tâches de Raye et en prend "
+            L("Le Centre d'information ouvre le Gestionnaire des tâches de Slate et en prend "
               "l'allure.",
-              "Info Center opens Raye's Task Manager and takes its look."),
+              "Info Center opens Slate's Task Manager and takes its look."),
             L("La page Programmes Windows liste aussi ceux installés depuis le Store.",
               "The Windows programs page also lists the ones installed from the Store."),
             L("Le Store prend les paquets APT d'abord, Flatpak seulement quand il n'y a pas "
@@ -136,9 +136,9 @@ WHATSNEW = {
         ]),
         H("look", "Le bureau et son allure", "The desktop and its look"),
         ("list", [
-            L("Le nouveau logo de Raye, dans le système, l'installateur, le site et Discord, "
+            L("Le nouveau logo de Slate, dans le système, l'installateur, le site et Discord, "
               "avec une nouvelle animation de démarrage.",
-              "Raye's new logo, in the system, the installer, the website and Discord, with a new "
+              "Slate's new logo, in the system, the installer, the website and Discord, with a new "
               "startup animation."),
             L("Paramètres de la barre des tâches : à gauche ou au centre, taille des icônes, "
               "hauteur, masquage automatique.",
@@ -149,20 +149,20 @@ WHATSNEW = {
         ]),
         H("hypr", "Hyprland", "Hyprland"),
         ("list", [
-            L("Une session Hyprland plus souple, des Paramètres et des applis de Raye qui "
+            L("Une session Hyprland plus souple, des Paramètres et des applis de Slate qui "
               "marchent dessus, et un guide complet. Tout est sur la page "
               "<a href=\"{p:desktops}\">Deux bureaux</a>.",
-              "A smoother Hyprland session, Settings and Raye apps that work on it, and a "
+              "A smoother Hyprland session, Settings and Slate apps that work on it, and a "
               "complete guide. It's all on the <a href=\"{p:desktops}\">Two desktops</a> page."),
         ]),
         limits(L("Une partie de la V1 est encore en cours et n'est pas listée plus haut : le compte "
-                 "Raye et Raye Community en bêta, Raye Proton, plus de matériel qui marche "
+                 "Slate et Slate Community en bêta, Slate Proton, plus de matériel qui marche "
                  "d'emblée, la page Imprimantes et scanners, l'écran de déverrouillage du disque "
                  "chiffré, le pont complet avec Windows, la barre des tâches en haut ou sur le "
                  "côté. Chaque ligne passe ici quand elle est faite ; la feuille de route dit "
                  "où elles en sont.",
-                 "Part of V1 is still in progress and isn't listed above: the Raye account and "
-                 "the Raye Community beta, Raye Proton, more hardware that works out of the box, "
+                 "Part of V1 is still in progress and isn't listed above: the Slate account and "
+                 "the Slate Community beta, Slate Proton, more hardware that works out of the box, "
                  "the Printers & scanners page, the encrypted-disk unlock screen, the complete "
                  "Windows bridge, the taskbar on top or on the side. Each line moves here when "
                  "it is done; the roadmap says where they stand."),
@@ -177,10 +177,10 @@ WHATSNEW = {
                  "Older PCs (BIOS-mode start, processors such as the Core 2 Duo, 2 to 4 GB of "
                  "memory) are still being tried. See the <a href=\"{p:oldpcs}\">Older PCs</a> "
                  "page."),
-               L("Le noyau de Raye n'a pas encore été essayé sur un vrai PC avec Secure Boot, ni "
+               L("Le noyau de Slate n'a pas encore été essayé sur un vrai PC avec Secure Boot, ni "
                  "avec une vraie carte NVIDIA, et l'hibernation est bloquée quand Secure Boot "
                  "est actif.",
-                 "Raye's kernel hasn't yet been tried on a real PC with Secure Boot, or with a "
+                 "Slate's kernel hasn't yet been tried on a real PC with Secure Boot, or with a "
                  "real NVIDIA card, and hibernation is blocked while Secure Boot is on."),
                L("Je repasse encore chaque écran en français, installateur compris.",
                  "I'm still going through every screen in French, installer included."),
@@ -198,9 +198,9 @@ WHATSNEW = {
 SOON = {
     "eyebrow": L("Le projet", "The project"),
     "h1": L("Ce qui vient après la V1", "What comes after V1"),
-    "description": L("La version 1.1 de Raye Linux et la suite : ce qui est prévu, dans quel ordre, "
+    "description": L("La version 1.1 de SlateOS et la suite : ce qui est prévu, dans quel ordre, "
                      "et ce que je ne promets pas encore.",
-                     "Version 1.1 of Raye Linux and what follows: what is planned, in what order, and "
+                     "Version 1.1 of SlateOS and what follows: what is planned, in what order, and "
                      "what I'm not promising yet."),
     "lede": L("Une version tous les quinze jours environ. Les dates sont des cibles, pas des "
               "promesses : quand quelque chose prend plus de temps que prévu, ça passe à la "
@@ -213,28 +213,28 @@ SOON = {
     "blocks": [
         H("v11", "La 1.1, début décembre", "1.1, early December"),
         ("list", [
-            L("Raye Community complète : images et vidéos, messages privés, outils pour "
+            L("Slate Community complète : images et vidéos, messages privés, outils pour "
               "l'équipe, puis elle remplace le serveur Discord.",
-              "Raye Community complete: images and videos, private messages, tools for the team, "
+              "Slate Community complete: images and videos, private messages, tools for the team, "
               "then it replaces the Discord server."),
-            L("Raye dans toutes les langues.",
-              "Raye in every language."),
-            L("Raye Insider, dans les Paramètres : la bêta publique (inscription sur le site) et "
-              "les canaux Bêta et Dev, sur candidature, liés à votre compte Raye. Vous pouvez "
+            L("Slate dans toutes les langues.",
+              "Slate in every language."),
+            L("Slate Insider, dans les Paramètres : la bêta publique (inscription sur le site) et "
+              "les canaux Bêta et Dev, sur candidature, liés à votre compte Slate. Vous pouvez "
               "en sortir à tout moment.",
-              "Raye Insider, in Settings: the public beta (sign up on the website) and the Beta "
-              "and Dev channels, by application, tied to your Raye account. You can leave "
+              "Slate Insider, in Settings: the public beta (sign up on the website) and the Beta "
+              "and Dev channels, by application, tied to your Slate account. You can leave "
               "anytime."),
             L("Plus de 40 programmes Windows populaires dans le Store, essayés un par un, avec "
-              "un badge « Optimisé pour Raye ».",
+              "un badge « Optimisé pour Slate ».",
               "More than 40 popular Windows programs in the Store, each one tried, with an "
-              "“Optimized for Raye” badge."),
+              "“Optimized for Slate” badge."),
             L("Des options pour développeurs et une page web distante.",
               "Developer options and a remote web page."),
             L("Les comptes : badges, communauté et panneau d'administration.",
               "Accounts: badges, community and an admin panel."),
-            L("Une seconde édition de Raye, tenue au même niveau que celle-ci.",
-              "A second edition of Raye, kept in step with this one."),
+            L("Une seconde édition de Slate, tenue au même niveau que celle-ci.",
+              "A second edition of Slate, kept in step with this one."),
         ]),
         H("later", "Plus tard", "Later"),
         ("list", [
@@ -257,26 +257,26 @@ GAMES = {
     "eyebrow": L("Découvrir", "Look around"),
     "h1": L("Les jeux : Steam, Proton et les anti-triche",
             "Games: Steam, Proton and anti-cheat"),
-    "description": L("Jouer sur Raye Linux : Steam, la couche Windows pour les jeux, Easy "
+    "description": L("Jouer sur SlateOS : Steam, la couche Windows pour les jeux, Easy "
                      "Anti-Cheat v2 et les jeux qui ne marchent pas, dits franchement.",
-                     "Playing on Raye Linux: Steam, the Windows layer for games, Easy Anti-Cheat "
+                     "Playing on SlateOS: Steam, the Windows layer for games, Easy Anti-Cheat "
                      "v2 and the games that don't run, said plainly."),
-    "lede": L("Beaucoup de jeux Windows marchent sur Raye, certains non, et la raison est "
+    "lede": L("Beaucoup de jeux Windows marchent sur Slate, certains non, et la raison est "
               "souvent un programme anti-triche. Cette page dit ce que je sais, et ce que je "
               "n'ai pas encore pu essayer : je n'ai mesuré aucun jeu sur un vrai PC.",
-              "Many Windows games run on Raye, some don't, and the reason is often an "
+              "Many Windows games run on Slate, some don't, and the reason is often an "
               "anti-cheat program. This page says what I know, and what I haven't been able to "
               "try yet: I haven't measured a single game on a real PC."),
     "next": "install",
     "blocks": [
         H("steam", "Steam", "Steam"),
-        P("Steam est dans le Raye Store. Raye l'installe comme un paquet de Raye (APT) plutôt "
-          "qu'en Flatpak ; si vous l'aviez déjà en Flatpak, Raye le déplace une fois, avec vos "
+        P("Steam est dans le Slate Store. Slate l'installe comme un paquet de Slate (APT) plutôt "
+          "qu'en Flatpak ; si vous l'aviez déjà en Flatpak, Slate le déplace une fois, avec vos "
           "jeux et vos réglages, et vous prévient à la connexion. Steam voit vos autres disques : "
           "ce qui est monté sous <code>/media</code>, <code>/run/media</code> et "
           "<code>/mnt</code> est proposé quand vous ajoutez un dossier de bibliothèque.",
-          "Steam is in the Raye Store. Raye installs it as a Raye package (APT) rather than "
-          "Flatpak; if you already had it as Flatpak, Raye moves it once, with your games and "
+          "Steam is in the Slate Store. Slate installs it as a Slate package (APT) rather than "
+          "Flatpak; if you already had it as Flatpak, Slate moves it once, with your games and "
           "settings, and tells you at sign-in. Steam sees your other drives: whatever is "
           "mounted under <code>/media</code>, <code>/run/media</code> and <code>/mnt</code> is "
           "offered when you add a library folder."),
@@ -293,23 +293,23 @@ GAMES = {
                  "it happens to you, tell me.")),
         H("proton", "Proton, la couche Windows des jeux", "Proton, the Windows layer for games"),
         P("Steam lance les jeux Windows avec Proton, sa couche de compatibilité : c'est elle "
-          "qui fait tourner la plupart d'entre eux. Raye prévoit sa propre couche, Raye Proton, "
+          "qui fait tourner la plupart d'entre eux. Slate prévoit sa propre couche, Slate Proton, "
           "que vous choisirez pour un jeu dans Steam. Elle est prévue pour la 1.1, pas pour la "
           "V1.",
           "Steam launches Windows games with Proton, its compatibility layer: that's what runs "
-          "most of them. Raye is planning its own layer, Raye Proton, which you'll pick for a "
+          "most of them. Slate is planning its own layer, Slate Proton, which you'll pick for a "
           "game in Steam. It's planned for 1.1, not for V1."),
         H("anticheat", "Les anti-triche", "Anti-cheat"),
         P("Un anti-triche est un programme qui surveille le jeu et, parfois, le système. Ce qu'il "
-          "faut savoir sur Raye tient en trois lignes :",
+          "faut savoir sur Slate tient en trois lignes :",
           "An anti-cheat is a program that watches the game and, sometimes, the system. What "
-          "you need to know about Raye fits in three lines:"),
+          "you need to know about Slate fits in three lines:"),
         ("list", [
             L("<strong>Ceux qui vivent dans le noyau de Windows</strong>, comme Vanguard de "
-              "Valorant : ils ne marchent pas sur Raye, et je ne vois pas comment cela "
+              "Valorant : ils ne marchent pas sur Slate, et je ne vois pas comment cela "
               "changerait.",
               "<strong>The ones that live in the Windows kernel</strong>, such as Valorant's "
-              "Vanguard: they don't run on Raye, and I don't see how that would change."),
+              "Vanguard: they don't run on Slate, and I don't see how that would change."),
             L("<strong>Easy Anti-Cheat v2</strong> : il existe pour Linux, mais il vérifie le "
               "noyau et l'état de Secure Boot, et son éditeur, Epic, tient une liste des clés "
               "qu'il accepte. Voir plus bas.",
@@ -321,22 +321,22 @@ GAMES = {
               "<strong>All the others</strong>: it depends on the game and its studio. "
               "ProtonDB says, game by game, what players have found."),
         ]),
-        H("eac", "Easy Anti-Cheat v2 et le noyau de Raye", "Easy Anti-Cheat v2 and Raye's kernel"),
-        P("Le noyau de Raye est signé avec une clé de Raye, que vous inscrivez une fois dans "
-          "votre PC. Avec Secure Boot actif, Raye met en route ce qu'Easy Anti-Cheat v2 "
+        H("eac", "Easy Anti-Cheat v2 et le noyau de Slate", "Easy Anti-Cheat v2 and Slate's kernel"),
+        P("Le noyau de Slate est signé avec une clé de Slate, que vous inscrivez une fois dans "
+          "votre PC. Avec Secure Boot actif, Slate met en route ce qu'Easy Anti-Cheat v2 "
           "contrôle : le verrouillage du noyau, <code>kexec</code> coupé et l'IOMMU sans "
           "passthrough. Je les ai vérifiés dans la machine de test, avec Secure Boot et une puce "
           "TPM virtuelle, pas encore sur un vrai portable.",
-          "Raye's kernel is signed with a Raye key, which you enroll once in your PC. With "
-          "Secure Boot on, Raye turns on what Easy Anti-Cheat v2 checks: kernel lockdown, "
+          "Slate's kernel is signed with a Slate key, which you enroll once in your PC. With "
+          "Secure Boot on, Slate turns on what Easy Anti-Cheat v2 checks: kernel lockdown, "
           "<code>kexec</code> off and the IOMMU without passthrough. I checked those settings "
           "in the test machine, with Secure Boot and a virtual TPM chip, not yet on a real "
           "laptop."),
-        P("Reste la liste d'Epic. J'ai demandé qu'on y ajoute les clés de Raye ; la réponse "
+        P("Reste la liste d'Epic. J'ai demandé qu'on y ajoute les clés de Slate ; la réponse "
           "n'est pas arrivée. Tant qu'Epic ne les connaît pas, Easy Anti-Cheat v2 refuse le "
-          "noyau de Raye. Le jour où elles y sont, ce sera écrit ici, pas avant.",
-          "What's left is Epic's list. I asked for Raye's keys to be added; the answer hasn't "
-          "come. As long as Epic doesn't know them, Easy Anti-Cheat v2 refuses Raye's kernel. "
+          "noyau de Slate. Le jour où elles y sont, ce sera écrit ici, pas avant.",
+          "What's left is Epic's list. I asked for Slate's keys to be added; the answer hasn't "
+          "come. As long as Epic doesn't know them, Easy Anti-Cheat v2 refuses Slate's kernel. "
           "The day they're on it, it will be written here, not before."),
         limits(L("Même avec la clé acceptée, un jeu n'est jouable que si son studio a activé "
                  "Easy Anti-Cheat pour Linux. Fortnite est le but que je me suis donné ; je ne "
@@ -344,18 +344,18 @@ GAMES = {
                  "Even with the key accepted, a game is only playable if its studio turned on "
                  "Easy Anti-Cheat for Linux. Fortnite is the goal I set myself; I can't promise "
                  "it to you."),
-               L("Les PC qui ont déjà inscrit l'ancienne clé de Raye doivent la retirer : "
+               L("Les PC qui ont déjà inscrit l'ancienne clé de Slate doivent la retirer : "
                  "Easy Anti-Cheat veut que toutes les clés inscrites soient connues.",
-                 "PCs that already enrolled Raye's old key have to remove it: Easy Anti-Cheat "
+                 "PCs that already enrolled Slate's old key have to remove it: Easy Anti-Cheat "
                  "wants every enrolled key to be known.")),
         H("graphics", "Les cartes graphiques", "Graphics cards"),
-        P("Raye sait revenir à un affichage plus simple quand le bureau ne démarre pas deux fois "
+        P("Slate sait revenir à un affichage plus simple quand le bureau ne démarre pas deux fois "
           "de suite, et choisir « Safe graphics » sur la clé aide quand l'écran reste noir. Deux "
           "problèmes signalés par des joueurs sont corrigés dans la V1 : les anciennes cartes "
           "AMD (RX 400 et 500) qui restaient en basse résolution, et le clignotement noir de "
           "cartes NVIDIA sur un écran à 144 Hz. Je n'ai ni l'une ni l'autre de ces cartes : "
           "dites-moi si ça marche chez vous.",
-          "Raye can fall back to a simpler display when the desktop doesn't start twice in a row, "
+          "Slate can fall back to a simpler display when the desktop doesn't start twice in a row, "
           "and picking “Safe graphics” on the stick helps when the screen stays black. Two "
           "problems reported by players are fixed in V1: older AMD cards (RX 400 and 500) that "
           "stayed in low resolution, and the black flicker of NVIDIA cards on a 144 Hz screen. I "
@@ -371,34 +371,34 @@ GAMES = {
 
 DESKTOPS = {
     "eyebrow": L("Découvrir", "Look around"),
-    "h1": L("Deux bureaux : celui de Raye et Hyprland",
-            "Two desktops: Raye's and Hyprland"),
-    "description": L("Raye Linux a deux bureaux : le sien, qui ressemble à Windows 11, et "
+    "h1": L("Deux bureaux : celui de Slate et Hyprland",
+            "Two desktops: Slate's and Hyprland"),
+    "description": L("SlateOS a deux bureaux : le sien, qui ressemble à Windows 11, et "
                      "Hyprland, où les fenêtres se rangent seules. Comment choisir, et le guide.",
-                     "Raye Linux has two desktops: its own, which looks like Windows 11, and "
+                     "SlateOS has two desktops: its own, which looks like Windows 11, and "
                      "Hyprland, where windows tile themselves. How to choose, and the guide."),
-    "lede": L("Le bureau dont parle tout ce site est celui de Raye. Hyprland est un second "
+    "lede": L("Le bureau dont parle tout ce site est celui de Slate. Hyprland est un second "
               "bureau, pour ceux qui veulent des fenêtres rangées d'office et le clavier "
               "d'abord. Les deux sont dans la même installation, et vous passez de l'un à "
               "l'autre sans réinstaller.",
-              "The desktop all of this site talks about is Raye's. Hyprland is a second "
+              "The desktop all of this site talks about is Slate's. Hyprland is a second "
               "desktop, for people who want windows tiled by default and the keyboard first. "
               "Both are in the same install, and you move from one to the other without "
               "reinstalling."),
     "next": "install",
     "blocks": [
         H("choose", "Choisir", "Choosing"),
-        P("Le bureau de Raye reprend la disposition de Windows 11 : barre centrée, Démarrer, "
+        P("Le bureau de Slate reprend la disposition de Windows 11 : barre centrée, Démarrer, "
           "fenêtres qu'on glisse et qu'on accroche. C'est celui qu'on a après l'installation.",
-          "Raye's desktop keeps the Windows 11 layout: centered taskbar, Start, windows you "
+          "Slate's desktop keeps the Windows 11 layout: centered taskbar, Start, windows you "
           "drag and snap. It's the one you get after installing."),
         P("Hyprland est un bureau où les fenêtres se rangent côte à côte sans qu'on les "
           "place, et où l'on fait presque tout au clavier. Il est pour qui le connaît déjà, ou "
-          "veut l'apprendre. Raye lui met sa barre, son thème et ses applis, et l'installation "
+          "veut l'apprendre. Slate lui met sa barre, son thème et ses applis, et l'installation "
           "propose Hyprland si vous le voulez.",
           "Hyprland is a desktop where windows line up side by side without you placing them, "
           "and where you do almost everything with the keyboard. It's for people who already "
-          "know it, or want to learn it. Raye gives it its bar, its theme and its apps, and the "
+          "know it, or want to learn it. Slate gives it its bar, its theme and its apps, and the "
           "installer offers Hyprland if you want it."),
         ("shot", "desktop-choice"),
         P("Le choix se fait dans Paramètres > Personnalisation > Environnement de bureau, ou "
@@ -409,62 +409,62 @@ DESKTOPS = {
           "and Settings on the new desktop."),
         ("shot", "hypr-session"),
         H("yours", "Le régler à votre façon", "Setting it up your way"),
-        P("Raye garde sa configuration d'Hyprland pour elle et vous laisse un fichier à vous : "
-          "<code>user.conf</code>. Raye ne l'écrase jamais, même à une mise à jour. Sur la page "
+        P("Slate garde sa configuration d'Hyprland pour elle et vous laisse un fichier à vous : "
+          "<code>user.conf</code>. Slate ne l'écrase jamais, même à une mise à jour. Sur la page "
           "Environnement de bureau, « Ouvrir mes réglages Hyprland » l'ouvre dans l'éditeur, et "
-          "<code>raye-hyprland-config</code> recharge, ouvre ou revient aux réglages de Raye "
+          "<code>slate-hyprland-config</code> recharge, ouvre ou revient aux réglages de Slate "
           "depuis le terminal. Pour y revenir d'un coup, il suffit de retirer vos lignes.",
-          "Raye keeps its Hyprland configuration for itself and leaves you a file of your own: "
-          "<code>user.conf</code>. Raye never overwrites it, even on an update. On the Desktop "
+          "Slate keeps its Hyprland configuration for itself and leaves you a file of your own: "
+          "<code>user.conf</code>. Slate never overwrites it, even on an update. On the Desktop "
           "environment page, “Open my Hyprland settings” opens it in the editor, and "
-          "<code>raye-hyprland-config</code> reloads, opens or goes back to Raye's settings from "
+          "<code>slate-hyprland-config</code> reloads, opens or goes back to Slate's settings from "
           "the terminal. To go back in one go, just remove your lines."),
         H("guide", "Le guide", "The guide"),
-        P("Le manuel de Raye a un chapitre sur Hyprland, « Hyprland sur Raye », ouvert par le "
+        P("Le manuel de Slate a un chapitre sur Hyprland, « Hyprland sur Slate », ouvert par le "
           "bouton « Guide Hyprland » de la même page. Il dit où sont les fichiers, ce qu'on "
           "peut changer et comment : écarts, bordures, coins, flou, animations, raccourcis, "
           "règles de fenêtres, écrans et échelle, clavier, démarrage, fond d'écran, barre, "
           "verrouillage et veille. Chaque exemple est à copier, et tous passent la vérification "
-          "de configuration d'Hyprland. Il dit aussi comment régler les applis de Raye "
+          "de configuration d'Hyprland. Il dit aussi comment régler les applis de Slate "
           "(thème, icônes, curseur, polices) et que faire quand l'une s'affiche mal.",
-          "Raye's handbook has a chapter on Hyprland, “Hyprland on Raye”, opened by the "
+          "Slate's handbook has a chapter on Hyprland, “Hyprland on Slate”, opened by the "
           "“Hyprland guide” button on that same page. It says where the files are, what you can "
           "change and how: gaps, borders, corners, blur, animations, shortcuts, window rules, "
           "screens and scale, keyboard, startup, wallpaper, bar, lock and sleep. Every example "
           "is ready to copy, and all of them pass Hyprland's configuration check. It also says "
-          "how to set Raye's apps (theme, icons, cursor, fonts) and what to do when one "
+          "how to set Slate's apps (theme, icons, cursor, fonts) and what to do when one "
           "displays badly."),
         H("others", "Les réglages des autres", "Other people's setups"),
-        P("Beaucoup de gens publient leur configuration d'Hyprland. Raye peut en installer une "
-          "d'une commande, <code>raye-hyprland-config dots install</code> suivie de l'adresse du "
+        P("Beaucoup de gens publient leur configuration d'Hyprland. Slate peut en installer une "
+          "d'une commande, <code>slate-hyprland-config dots install</code> suivie de l'adresse du "
           "dépôt. Avant de lancer quoi que ce soit, la commande sauvegarde vos réglages, vous "
           "montre le script et ce qu'il touche (<code>sudo</code>, installation de paquets, "
           "suppressions) et vous demande de taper <code>yes</code>. Sans réponse, rien n'est "
-          "modifié. <code>dots restore</code> remet l'état d'avant, et le bureau de Raye "
+          "modifié. <code>dots restore</code> remet l'état d'avant, et le bureau de Slate "
           "revient tout seul à la connexion suivante si la configuration installée plante "
           "au démarrage.",
-          "Many people publish their Hyprland setup. Raye can install one with a single "
-          "command, <code>raye-hyprland-config dots install</code> followed by the repository "
+          "Many people publish their Hyprland setup. Slate can install one with a single "
+          "command, <code>slate-hyprland-config dots install</code> followed by the repository "
           "address. Before running anything, the command saves your settings, shows you the "
           "script and what it touches (<code>sudo</code>, package installs, deletions) and "
           "asks you to type <code>yes</code>. With no answer, nothing is changed. "
-          "<code>dots restore</code> puts the previous state back, and Raye's desktop comes "
+          "<code>dots restore</code> puts the previous state back, and Slate's desktop comes "
           "back by itself at the next sign-in if the installed setup crashes at start."),
         limits(L("Beaucoup de ces configurations sont écrites pour d'autres systèmes : leur "
-                 "script peut ne pas marcher sur Raye. Dans ce cas la sauvegarde vous protège, "
+                 "script peut ne pas marcher sur Slate. Dans ce cas la sauvegarde vous protège, "
                  "mais l'installation n'aboutit pas. Je n'ai pas encore essayé un dépôt public "
                  "de bout en bout.",
                  "Many of these setups are written for other systems: their script may not run "
-                 "on Raye. In that case the backup protects you, but the install doesn't go "
+                 "on Slate. In that case the backup protects you, but the install doesn't go "
                  "through. I haven't yet tried a public repository from end to end."),
                L("Sous Hyprland, les Paramètres chargent leurs 90 pages sans erreur, mais je ne "
                  "les ai pas toutes regardées à l'écran. Éclairage nocturne et Multitâche sont "
-                 "marqués « Disponible sous le bureau de Raye », car ils ne commandent que ce "
+                 "marqués « Disponible sous le bureau de Slate », car ils ne commandent que ce "
                  "bureau. La souris, l'écran de verrouillage et les effets de transparence se "
                  "règlent dans le fichier d'Hyprland plutôt que dans les Paramètres.",
                  "Under Hyprland, Settings loads its 90 pages without error, but I haven't "
                  "looked at all of them on screen. Night light and Multitasking say “Available "
-                 "on Raye's desktop”, because they only control that desktop. The mouse, the "
+                 "on Slate's desktop”, because they only control that desktop. The mouse, the "
                  "lock screen and the transparency effects are set in Hyprland's file rather "
                  "than in Settings.")),
     ],
@@ -476,24 +476,24 @@ OLDPCS = {
     "eyebrow": L("Avant d'installer", "Before you install"),
     "h1": L("Un vieux PC : ce qui a été essayé et ce qui ne l'a pas été",
             "An older PC: what was tried and what wasn't"),
-    "description": L("Raye Linux sur un PC ancien : démarrage en mode BIOS, vieux processeur, 2 à "
+    "description": L("SlateOS sur un PC ancien : démarrage en mode BIOS, vieux processeur, 2 à "
                      "4 Go de mémoire, carte graphique sans 3D. Ce qui est vu, et ce qui ne "
                      "l'est pas.",
-                     "Raye Linux on an older PC: BIOS-mode start, old processor, 2 to 4 GB of "
+                     "SlateOS on an older PC: BIOS-mode start, old processor, 2 to 4 GB of "
                      "memory, graphics card without 3D. What was seen, and what wasn't."),
-    "lede": L("Raye Linux a été essayé dans une machine virtuelle imitant un PC d'avant 2012 et par "
+    "lede": L("SlateOS a été essayé dans une machine virtuelle imitant un PC d'avant 2012 et par "
               "des utilisateurs sur de vrais PC modestes, comme des Intel Celeron avec 4 Go de "
               "mémoire. Voici ce qui a été observé et ce qui manque encore de mesures formelles.",
-              "Raye Linux has been tried in a virtual machine imitating a pre-2012 PC and by "
+              "SlateOS has been tried in a virtual machine imitating a pre-2012 PC and by "
               "community users on real low-end hardware such as Intel Celeron PCs with 4 GB of "
               "memory. Here is what has been seen and what still lacks formal measurements."),
     "next": "hardware",
     "blocks": [
         H("seen", "Ce que j'ai vu", "What I saw"),
         ("list", [
-            L("Des utilisateurs ont fait tourner Raye Linux sur de vrais PC Intel Celeron 64 bits "
+            L("Des utilisateurs ont fait tourner SlateOS sur de vrais PC Intel Celeron 64 bits "
               "avec 4 Go de mémoire.",
-              "Community users have run Raye Linux on real 64-bit Intel Celeron PCs with 4 GB of "
+              "Community users have run SlateOS on real 64-bit Intel Celeron PCs with 4 GB of "
               "memory."),
             L("Dans une machine virtuelle en mode BIOS d'autrefois, avec 2 Go de mémoire, un "
               "processeur générique et une carte graphique simple, la clé démarre, et "
@@ -523,44 +523,44 @@ OLDPCS = {
                  "actuelle : seul le démarrage jusqu'à l'installateur a été vu.",
                  "A full install in BIOS mode wasn't redone with the current version: only the "
                  "start up to the installer was seen."),
-               L("Si des utilisateurs ont fait tourner Raye sur de vrais PC Intel Celeron de 4 Go, "
+               L("Si des utilisateurs ont fait tourner Slate sur de vrais PC Intel Celeron de 4 Go, "
                  "il n'y a pas encore de mesure formelle sur un vrai PC de 2 Go. Sous 4 Go, le "
                  "bureau peut être à l'étroit : 8 Go restent conseillés.",
-                 "While users have run Raye on real 4 GB Intel Celeron PCs, there are still no "
+                 "While users have run Slate on real 4 GB Intel Celeron PCs, there are still no "
                  "formal measurements on a real 2 GB PC. Under 4 GB, the desktop may feel tight: "
                  "8 GB is still recommended."),
-               L("Raye est 64 bits : un PC 32 bits, ou un processeur de 64 bits trop ancien pour "
+               L("Slate est 64 bits : un PC 32 bits, ou un processeur de 64 bits trop ancien pour "
                  "le système de base, ne peut pas le démarrer.",
-                 "Raye is 64-bit: a 32-bit PC, or a 64-bit processor too old for the base "
+                 "Slate is 64-bit: a 32-bit PC, or a 64-bit processor too old for the base "
                  "system, can't start it.")),
         H("yours", "Si vous essayez", "If you try it"),
         P("Si vous avez un PC ancien, essayez la session d'essai depuis la clé : elle ne touche "
           "pas au disque. Puis dites-moi, sur Discord ou à "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>, le modèle du PC, "
-          "ce qui s'est passé, et le fichier <code>raye-gpu.txt</code> si l'écran est resté "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, le modèle du PC, "
+          "ce qui s'est passé, et le fichier <code>slate-gpu.txt</code> si l'écran est resté "
           "noir ou en basse résolution. C'est comme ça que cette page s'allongera.",
           "If you have an older PC, try the trial session from the stick: it doesn't touch the "
           "disk. Then tell me, on Discord or at "
-          "<a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a>, the PC's model, "
-          "what happened, and the <code>raye-gpu.txt</code> file if the screen stayed black or "
+          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, the PC's model, "
+          "what happened, and the <code>slate-gpu.txt</code> file if the screen stayed black or "
           "in low resolution. That's how this page will grow."),
     ],
 }
 
 
-# ---------------------------------------------------------------- Raye Insider
+# ---------------------------------------------------------------- Slate Insider
 
 INSIDER = {
     "eyebrow": L("Mises à jour en avance", "Early updates"),
-    "h1": L("Raye Insider", "Raye Insider"),
-    "description": L("Raye Insider : les nouveautés de Raye en avance. Bêta publique est "
-                     "ouverte à tous ; Bêta et Dev se demandent avec votre compte Raye.",
-                     "Raye Insider: Raye's new features early. Public Beta is open to everyone; "
-                     "Beta and Dev are asked for with your Raye account."),
-    "lede": L("Raye Insider vous donne les nouveautés avant tout le monde, en échange de vos "
+    "h1": L("Slate Insider", "Slate Insider"),
+    "description": L("Slate Insider : les nouveautés de Slate en avance. Bêta publique est "
+                     "ouverte à tous ; Bêta et Dev se demandent avec votre compte Slate.",
+                     "Slate Insider: Slate's new features early. Public Beta is open to everyone; "
+                     "Beta and Dev are asked for with your Slate account."),
+    "lede": L("Slate Insider vous donne les nouveautés avant tout le monde, en échange de vos "
               "retours. Le choix se fait dans Paramètres, et vous pouvez revenir à Stable quand "
               "vous voulez.",
-              "Raye Insider gives you new features before everyone else, in exchange for your "
+              "Slate Insider gives you new features before everyone else, in exchange for your "
               "feedback. You pick it in Settings, and you can go back to Stable whenever you "
               "want."),
     "next": "join",
@@ -577,48 +577,48 @@ INSIDER = {
                "account needed.")),
             (L("Bêta", "Beta"),
              L("Les nouveautés pendant qu'on les termine : attendez-vous à de petits problèmes. "
-               "Réservé aux comptes Raye acceptés comme testeurs.",
-               "Features while we finish them: expect small problems. For Raye accounts "
+               "Réservé aux comptes Slate acceptés comme testeurs.",
+               "Features while we finish them: expect small problems. For Slate accounts "
                "accepted as testers.")),
             (L("Dev", "Dev"),
-             L("Chaque changement dès qu'il est fait, pour ceux qui construisent Raye. Des "
-               "choses peuvent casser. Réservé aux comptes Raye acceptés pour Dev.",
-               "Every change as soon as it's made, for people who build Raye. Things can "
-               "break. For Raye accounts accepted for Dev.")),
+             L("Chaque changement dès qu'il est fait, pour ceux qui construisent Slate. Des "
+               "choses peuvent casser. Réservé aux comptes Slate acceptés pour Dev.",
+               "Every change as soon as it's made, for people who build Slate. Things can "
+               "break. For Slate accounts accepted for Dev.")),
         ]),
         H("join", "Comment entrer", "How to join"),
         ("steps", [
             (L("Bêta publique", "Public Beta"),
              L("Inscrivez-vous sur la page <a href=\"{p:jpublic}\">Testeur de la bêta "
-               "publique</a> si vous voulez le salon Discord, puis ouvrez Paramètres › Raye "
-               "Update › Raye Insider et choisissez Bêta publique. Le choix seul suffit pour "
+               "publique</a> si vous voulez le salon Discord, puis ouvrez Paramètres › Slate "
+               "Update › Slate Insider et choisissez Bêta publique. Le choix seul suffit pour "
                "recevoir les mises à jour.",
                "Sign up on the <a href=\"{p:jpublic}\">Public beta tester</a> page if you want "
-               "the Discord channel, then open Settings › Raye Update › Raye Insider and pick "
+               "the Discord channel, then open Settings › Slate Update › Slate Insider and pick "
                "Public Beta. Picking it is enough to get the updates.")),
             (L("Bêta ou Dev", "Beta or Dev"),
              L("Posez votre candidature sur la page <a "
                "href=\"{p:jbeta}\">Testeur de la bêta privée</a> ou <a href=\"{p:jdev}\">Testeur "
                "Dev</a>. Une personne de l'équipe la lit. Une fois acceptée, connectez ce PC à "
-               "votre compte dans Paramètres › Comptes : le canal se débloque dans Raye "
+               "votre compte dans Paramètres › Comptes : le canal se débloque dans Slate "
                "Insider.",
                "Apply on the <a href=\"{p:jbeta}\">Beta tester</a> or <a "
                "href=\"{p:jdev}\">Beta tester Dev</a> page. A person of the team reads it. "
                "Once you're accepted, sign this PC in to your account in Settings › Accounts: "
-               "the channel unlocks in Raye Insider.")),
+               "the channel unlocks in Slate Insider.")),
         ]),
         H("leave", "Quitter", "Leaving"),
-        P("Choisissez Stable dans Raye Insider. Rien n'est retiré de votre PC : les versions "
+        P("Choisissez Stable dans Slate Insider. Rien n'est retiré de votre PC : les versions "
           "plus récentes que vous avez reçues restent jusqu'à ce que Stable les rattrape, puis "
           "elles se mettent à jour depuis Stable comme d'habitude. Revenir en arrière de force "
-          "pourrait casser le système, alors Raye ne le fait pas.",
-          "Pick Stable in Raye Insider. Nothing is taken off your PC: the newer versions you "
+          "pourrait casser le système, alors Slate ne le fait pas.",
+          "Pick Stable in Slate Insider. Nothing is taken off your PC: the newer versions you "
           "got stay until Stable catches up, then they update from Stable as usual. Going "
-          "back by force could break the system, so Raye doesn't do it."),
-        limits(L("Les canaux Bêta et Dev se débloquent d'après les badges de votre compte Raye : "
+          "back by force could break the system, so Slate doesn't do it."),
+        limits(L("Les canaux Bêta et Dev se débloquent d'après les badges de votre compte Slate : "
                  "sans compte connecté sur ce PC, ou sans le badge, ils restent fermés dans "
                  "Paramètres.",
-                 "The Beta and Dev channels unlock from your Raye account's badges: without an "
+                 "The Beta and Dev channels unlock from your Slate account's badges: without an "
                  "account signed in on this PC, or without the badge, they stay closed in "
                  "Settings."),
                L("Les mises à jour des canaux sont publiées au même endroit que celles de "

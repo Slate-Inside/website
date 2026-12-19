@@ -1,4 +1,4 @@
-"""The Raye Insider page of the V1 site: both languages, the four channels
+"""The Slate Insider page of the V1 site: both languages, the four channels
 with their Settings names, the way in for each one, and leaving without a
 downgrade -- and every link on it leads to a page the site builds."""
 
@@ -28,11 +28,11 @@ class InsiderPageTests(unittest.TestCase):
             text = page(lang)
             for name in names:
                 self.assertIn(f"<dt>{name}</dt>", text, (lang, name))
-            self.assertIn("Raye Insider", text)
+            self.assertIn("Slate Insider", text)
 
     def test_it_says_where_to_pick_and_that_leaving_never_downgrades(self):
-        self.assertIn("Settings › Raye Update › Raye Insider", page("en"))
-        self.assertIn("Paramètres › Raye Update › Raye Insider", page("fr"))
+        self.assertIn("Settings › Slate Update › Slate Insider", page("en"))
+        self.assertIn("Paramètres › Slate Update › Slate Insider", page("fr"))
         self.assertIn("stay until Stable catches up", page("en"))
         self.assertIn("restent jusqu'à ce que Stable les rattrape", page("fr"))
 

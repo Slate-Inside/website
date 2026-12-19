@@ -1,6 +1,8 @@
-# rayelinux.com
+# slateos.invalid
 
-The website of Raye Linux, French first, English too: static pages, a
+> **SlateOS is a fork of [Raye Linux](https://github.com/Raye-Linux) 2.0.** This repository comes from [Raye-Linux/website](https://github.com/Raye-Linux/website), renamed and restyled for SlateOS (grey accent, SlateOS logo). Raye Linux's copyright notices and licences are kept as they were; SlateOS's own changes are under the same licences.
+
+The website of SlateOS, French first, English too: static pages, a
 small Python backend for the mailing list (double opt-in), bug reports and
 the help bubble, and the files to deploy it.
 
@@ -19,15 +21,15 @@ page and the V1 legal pages (marked as a draft). Two backend endpoints serve it:
 - `POST /api/join`: an application (JSON or a plain form). Kept in the
   backend's SQLite file (`applications` table, no IP address), then posted
   to a private staff channel through a Discord webhook. The webhook address
-  is read from `/etc/raye-site/join-webhook` (one line, a
+  is read from `/etc/slate-site/join-webhook` (one line, a
   `https://discord.com/api/webhooks/<id>/<token>` address, root only, 0600);
   systemd hands it over as the credential `smtp_join-webhook`. Without it,
   applications are still kept and sent once it exists
-  (`raye-site-admin applications notify`).
+  (`slate-site-admin applications notify`).
 - `GET /api/community`: the Discord server name, member and online counts,
   asked from Discord's public invite address by the server, kept 10 minutes.
 
-`raye-site-admin applications count|list|show|notify|delete|forget` reads
+`slate-site-admin applications count|list|show|notify|delete|forget` reads
 and manages the applications until the staff panel exists.
 
 ## Build the pages
@@ -49,14 +51,14 @@ GPL-3.0-or-later (`LICENSE`).
 
 ## Links
 
-- Website: https://www.rayelinux.com
-- Discord: https://discord.gg/rayelinux (questions, bug reports, news)
+- Website: https://www.slateos.invalid
+- Discord: https://www.slateos.invalid/discord (questions, bug reports, news)
 
 
-## Raye Linux Discord bot
+## SlateOS Discord bot
 
-The support gateway lives in `backend/raye_site/discord_gateway.py`. The
-Discord role and avatar worker lives in `backend/raye_site/grants.py`, and the
+The support gateway lives in `backend/slate_site/discord_gateway.py`. The
+Discord role and avatar worker lives in `backend/slate_site/grants.py`, and the
 site serves its public roster at `/api/team/public`.
 
 The gateway uses Python with `discord.py` and `aiohttp`. Configure it with
@@ -68,13 +70,13 @@ Ollama endpoint. The sample Ollama address is loopback.
 ## Source publishing
 
 `tools/publish_source.py` publishes the reviewed website `main` from a fixed,
-root-owned checkout on the Raye release host. It verifies GitHub, GitLab,
+root-owned checkout on the Slate release host. It verifies GitHub, GitLab,
 Codeberg, Forgejo, and the Cloudflare Git mirror individually. The command
 takes no arguments. It uses host-managed credentials and publishes by
 fast-forward only.
 
 On the release host, authorized operators run
-`sudo /usr/local/sbin/raye-publish-source`. A host administrator can delegate
-that exact command to approved maintainers through the `raye-publishers`
+`sudo /usr/local/sbin/slate-publish-source`. A host administrator can delegate
+that exact command to approved maintainers through the `slate-publishers`
 system group. Publishing access is assigned explicitly. A Trust Score, lab
 access, or Discord role alone grants no publishing access.

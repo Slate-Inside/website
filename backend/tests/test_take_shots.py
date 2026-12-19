@@ -72,7 +72,7 @@ class ShotsTests(unittest.TestCase):
     def test_the_example_user_is_neutral_and_never_a_test_account(self):
         self.assertEqual(T.FULL_NAME, "Sam Rivers")
         self.assertNotRegex(T.FULL_NAME + T.USER, T.TESTISH)
-        self.assertNotIn("Test Raye", json.dumps(T.STAGES))
+        self.assertNotIn("Test Slate", json.dumps(T.STAGES))
 
     def test_the_script_refuses_a_vm_that_is_not_the_clean_final_install(self):
         class Fake(T.VM):
@@ -83,11 +83,11 @@ class ShotsTests(unittest.TestCase):
             def guest(self, command):
                 return self.answers.pop(0)
 
-        Fake(["Sam Rivers", 'PRETTY_NAME="Raye Linux 1.0"\n']).check_clean("1.0")
-        for answers in (["Test Raye", 'PRETTY_NAME="Raye Linux 1.0"'],
-                        ["Sam Rivers", 'PRETTY_NAME="Raye Linux 1.0 Beta Sundog"'],
-                        ["Sam Rivers", 'PRETTY_NAME="Raye Linux 1.0 (development build)"'],
-                        ["Sam Rivers", 'PRETTY_NAME="Raye Linux 0.5"']):
+        Fake(["Sam Rivers", 'PRETTY_NAME="SlateOS 1.0"\n']).check_clean("1.0")
+        for answers in (["Test Slate", 'PRETTY_NAME="SlateOS 1.0"'],
+                        ["Sam Rivers", 'PRETTY_NAME="SlateOS 1.0 Beta Sundog"'],
+                        ["Sam Rivers", 'PRETTY_NAME="SlateOS 1.0 (development build)"'],
+                        ["Sam Rivers", 'PRETTY_NAME="SlateOS 0.5"']):
             with self.subTest(answers=answers):
                 with self.assertRaises(SystemExit):
                     Fake(answers).check_clean("1.0")
@@ -105,13 +105,13 @@ class DriverTests(unittest.TestCase):
     def test_programs_start_in_the_users_graphical_session(self):
         # an SSH shell has no screen and no session bus: a window started from
         # it never shows, so programs go through the user's systemd manager
-        argv = T.VM().launch_argv("raye-settings --page system")
+        argv = T.VM().launch_argv("slate-settings --page system")
         self.assertEqual(argv[:4], ["systemd-run", "--user", "--machine", "sam@"])
-        self.assertEqual(argv[-1], "raye-settings --page system")
+        self.assertEqual(argv[-1], "slate-settings --page system")
         vm = T.VM()
         seen = []
         vm.root = lambda a, timeout=60: seen.append(a) or ""
-        vm.run(("run", "dolphin --new-window raye:thispc"))
+        vm.run(("run", "dolphin --new-window slate:thispc"))
         self.assertEqual(seen[0][:2], ["systemd-run", "--user"])
 
     def test_commands_go_through_the_guest_agent_not_ssh_into_the_vm(self):
@@ -143,10 +143,10 @@ class DriverTests(unittest.TestCase):
             def guest(self, command):
                 return self.answers.pop(0)
 
-        for pretty in ('PRETTY_NAME="Raye Linux 1.0 RC 1"', 'VERSION="1.0~rc1"',
-                       'PRETTY_NAME="Raye Linux 1.0 Sundog"',
-                       'PRETTY_NAME="Raye Linux 1.0 Release Candidate"',
-                       'PRETTY_NAME="Raye Linux 1.0.1"'):
+        for pretty in ('PRETTY_NAME="SlateOS 1.0 RC 1"', 'VERSION="1.0~rc1"',
+                       'PRETTY_NAME="SlateOS 1.0 Sundog"',
+                       'PRETTY_NAME="SlateOS 1.0 Release Candidate"',
+                       'PRETTY_NAME="SlateOS 1.0.1"'):
             with self.subTest(pretty=pretty):
                 with self.assertRaises(SystemExit):
                     Fake(["Sam Rivers", pretty]).check_clean("1.0")

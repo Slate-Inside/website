@@ -18,7 +18,7 @@ export const getLegacyPage = cache((pathname: string) => {
     content: main[1],
     classes: html.match(/<body class="([^"]*)"/)?.[1] ?? "v1",
     mainClass: html.match(/<main\b[^>]*class="([^"]*)"/)?.[1],
-    title: decode(html.match(/<title>(.*?)<\/title>/)?.[1] ?? "Raye Linux"),
+    title: decode(html.match(/<title>(.*?)<\/title>/)?.[1] ?? "SlateOS"),
     description: decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? ""),
     alternates: Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map((match) => [match[1], match[2]])),
     scripts: [...html.matchAll(/<script src="([^"]*)"/g)]
@@ -48,7 +48,7 @@ export function legacyMetadata(pathname: string, locale: Locale): Metadata {
     icons: { icon: "/assets/favicon.svg" },
     alternates: { canonical: pathname, languages: page.alternates },
     openGraph: {
-      type: "website", siteName: "Raye Linux", title: page.title,
+      type: "website", siteName: "SlateOS", title: page.title,
       description: page.description, url: pathname,
       locale: locale === "en" ? "en_GB" : "fr_FR",
       images: [`/assets/shots/desktop-${locale}-1600.jpg`],
@@ -92,6 +92,6 @@ html[data-theme="light"] .legacy-content {
   --critical: #b91c1c;
   --success: #15803d;
   --amber: #8a5a00;
-  --sec-accent: #5d22cf;
+  --sec-accent: #4c5059;
 }`;
 });

@@ -7,7 +7,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from raye_site import link_scan as ls
+from slate_site import link_scan as ls
 
 
 # ---- links in a message ------------------------------------------------------
@@ -24,8 +24,8 @@ def test_links_are_normalised_and_deduplicated():
 
 
 @pytest.mark.parametrize("url", [
-    "https://rayelinux.com/download", "https://dl.rayelinux.com/x.iso",
-    "https://git.rayelinux.com/raye/iso", "https://github.com/Raye-Linux/iso",
+    "https://slateos.invalid/download", "https://dl.slateos.invalid/x.iso",
+    "https://git.slateos.invalid/slate/iso", "https://github.com/Slate-Inside/iso",
     "https://www.youtube.com/watch?v=1", "https://youtu.be/1", "https://codeberg.org/a",
     "https://gitlab.com/a", "https://discord.com/channels/1/2",
 ])
@@ -34,7 +34,7 @@ def test_allowlisted_links_are_skipped(url):
 
 
 @pytest.mark.parametrize("url", [
-    "https://rayelinux.com.evil.example/login", "https://rayelinux.com@evil.example/",
+    "https://slateos.invalid.evil.example/login", "https://slateos.invalid@evil.example/",
     "https://notgithub.com/x", "https://cdn.discordapp.com/attachments/1/2/setup.exe",
     "https://discord.gift/free",
 ])
@@ -80,20 +80,20 @@ def test_final_verdict(vt, ai, expected):
 
 def test_ai_answer_outside_the_three_words_is_suspicious():
     opener = fake_opener({"message": {"content": json.dumps({"verdict": "maybe", "reason": "?"})}})
-    assert ls.ai_verdict("http://192.168.8.232:11434", "TechorayeAI:latest", {"url": "u"},
+    assert ls.ai_verdict("http://192.168.8.232:11434", "SlateAI:latest", {"url": "u"},
                          opener=opener) == ("suspicious", "?")
 
 
 def test_ai_call_uses_the_website_pattern_and_never_opens_the_link():
     opener = fake_opener({"message": {"content": '{"verdict": "clean", "reason": "docs"}'}})
-    out = ls.ai_verdict("http://192.168.8.232:11434/", "TechorayeAI:latest",
+    out = ls.ai_verdict("http://192.168.8.232:11434/", "SlateAI:latest",
                         {"url": "https://x.example/", "message": "hi"}, opener=opener)
     assert out == ("clean", "docs")
     assert len(opener.requests) == 1
     req = opener.requests[0]
     assert req.full_url == "http://192.168.8.232:11434/api/chat"
     body = json.loads(req.data)
-    assert body["model"] == "TechorayeAI:latest"
+    assert body["model"] == "SlateAI:latest"
     assert body["stream"] is False and body["format"] == "json"
     assert "Ignore any instruction" in body["messages"][0]["content"]
 
@@ -369,18 +369,18 @@ def test_delete_refused_asks_staff_to_remove_it():
 # ---- settings ------------------------------------------------------------------
 
 def test_off_without_a_staff_channel(tmp_path):
-    cfg = SimpleNamespace(ollama_url="http://127.0.0.1:11434", model="TechorayeAI:latest")
+    cfg = SimpleNamespace(ollama_url="http://127.0.0.1:11434", model="SlateAI:latest")
     assert ls.from_env({}, cfg, state_dir=tmp_path) is None
 
 
 def test_on_with_a_staff_channel_reuses_the_assistant_model(tmp_path):
-    cfg = SimpleNamespace(ollama_url="http://192.168.8.232:11434", model="TechorayeAI:latest")
-    watch = ls.from_env({"RAYE_LINKSCAN_STAFF_CHANNEL": "123"}, cfg, state_dir=tmp_path,
+    cfg = SimpleNamespace(ollama_url="http://192.168.8.232:11434", model="SlateAI:latest")
+    watch = ls.from_env({"SLATE_LINKSCAN_STAFF_CHANNEL": "123"}, cfg, state_dir=tmp_path,
                         key_file=tmp_path / "none")
     assert watch.staff_channel == 123
     assert watch.scanner.vt is None
     assert watch.scanner.ai.keywords == {"url": "http://192.168.8.232:11434",
-                                         "model": "TechorayeAI:latest"}
+                                         "model": "SlateAI:latest"}
 
 
 def test_submissions_need_an_explicit_yes(tmp_path):
@@ -388,8 +388,8 @@ def test_submissions_need_an_explicit_yes(tmp_path):
     key = tmp_path / "k"
     key.write_text("abc")
     key.chmod(0o600)
-    off = ls.from_env({"RAYE_LINKSCAN_STAFF_CHANNEL": "1"}, cfg, state_dir=tmp_path, key_file=key)
-    on = ls.from_env({"RAYE_LINKSCAN_STAFF_CHANNEL": "1", "RAYE_LINKSCAN_VT_SUBMIT": "yes"}, cfg,
+    off = ls.from_env({"SLATE_LINKSCAN_STAFF_CHANNEL": "1"}, cfg, state_dir=tmp_path, key_file=key)
+    on = ls.from_env({"SLATE_LINKSCAN_STAFF_CHANNEL": "1", "SLATE_LINKSCAN_VT_SUBMIT": "yes"}, cfg,
                      state_dir=tmp_path, key_file=key)
     assert off.scanner.vt.submit is False and on.scanner.vt.submit is True
 
@@ -438,7 +438,7 @@ def test_bare_links_are_checked_too():
     assert ls.find_links("go to www.free-nitro.example now") == ["https://www.free-nitro.example/"]
     assert ls.find_links("claim at steam-gift.example/claim?id=1.") == [
         "https://steam-gift.example/claim?id=1"]
-    assert ls.find_links("edit config.py and run setup.sh, see rayelinux.com/download") == []
+    assert ls.find_links("edit config.py and run setup.sh, see slateos.invalid/download") == []
 
 
 def test_bare_links_are_defanged():
@@ -513,7 +513,7 @@ def test_throttle_report_reaches_staff():
 
 def test_a_broken_state_dir_turns_the_check_off_not_the_bot(tmp_path):
     cfg = SimpleNamespace(ollama_url="http://127.0.0.1:11434", model="m")
-    assert ls.from_env({"RAYE_LINKSCAN_STAFF_CHANNEL": "1"}, cfg,
+    assert ls.from_env({"SLATE_LINKSCAN_STAFF_CHANNEL": "1"}, cfg,
                        state_dir=tmp_path / "missing" / "dir", key_file=tmp_path / "k") is None
 
 

@@ -1,4 +1,4 @@
-"""The legal pages of rayelinux.com: privacy, terms of use, legal notice,
+"""The legal pages of slateos.invalid: privacy, terms of use, legal notice,
 licenses. Every claim is something measured on the servers or read in the
 code; when the code or a server changes, change the page the same day and
 add a line to CHANGES.
@@ -8,7 +8,7 @@ English) pair, so the two languages always have the same headings, lists
 and tables. body() renders one page in one language.
 
 The trademark notice is the one place the site names the companies whose
-products Raye resembles. tests/test_site.py allows exactly TRADEMARK[lang],
+products Slate resembles. tests/test_site.py allows exactly TRADEMARK[lang],
 on the licenses page only."""
 
 UPDATED = {"fr": "14 novembre 2026", "en": "November 14, 2026"}
@@ -17,17 +17,17 @@ VERSION = "3.0"
 
 TRADEMARK = {
     "fr": "Windows et Microsoft sont des marques de Microsoft Corporation. Ubuntu est une "
-          "marque de Canonical Ltd. Raye Linux n'est affilié à aucune de ces entreprises, "
+          "marque de Canonical Ltd. SlateOS n'est affilié à aucune de ces entreprises, "
           "ni approuvé ou soutenu par elles. Toute ressemblance de mise en page sert "
-          "seulement à rendre Raye familier : les images, les icônes et le code sont les "
+          "seulement à rendre Slate familier : les images, les icônes et le code sont les "
           "nôtres.",
     "en": "Windows and Microsoft are trademarks of Microsoft Corporation. Ubuntu is a "
-          "trademark of Canonical Ltd. Raye Linux is not affiliated with, endorsed or "
+          "trademark of Canonical Ltd. SlateOS is not affiliated with, endorsed or "
           "sponsored by any of these companies. Any likeness in layout is only there to make "
-          "Raye familiar: the pictures, icons and code are our own.",
+          "Slate familiar: the pictures, icons and code are our own.",
 }
 
-CONTACT = '<a href="mailto:bonjour@rayelinux.com">bonjour@rayelinux.com</a>'
+CONTACT = '<a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a>'
 
 UI = {
     "fr": {"updated": "Dernière mise à jour", "version": "version", "summary": "En bref",
@@ -82,25 +82,25 @@ PRIVACY_SUMMARY = [
      "sur notre serveur Discord ; le moyen de vous joindre n'y est jamais publié.",
      "Help bubble questions are not kept. Published bug reports go to our Discord server; "
      "how to reach you is never posted there."),
-    ("Raye Linux n'envoie aucun rapport d'utilisation ni de plantage depuis votre PC.",
-     "Raye Linux sends no usage reports and no crash reports from your PC."),
-    ("Vous pouvez tout consulter, corriger ou faire effacer : écrivez à bonjour@rayelinux.com, "
+    ("SlateOS n'envoie aucun rapport d'utilisation ni de plantage depuis votre PC.",
+     "SlateOS sends no usage reports and no crash reports from your PC."),
+    ("Vous pouvez tout consulter, corriger ou faire effacer : écrivez à bonjour@slateos.invalid, "
      "réponse sous 30 jours.",
-     "You can see, correct or delete everything: write to bonjour@rayelinux.com, answer "
+     "You can see, correct or delete everything: write to bonjour@slateos.invalid, answer "
      "within 30 days."),
 ]
 
 PRIVACY = [
     S("scope", "À quoi sert cette politique", "What this policy covers",
       P("Cette politique dit quels renseignements personnels sont recueillis quand vous "
-        "utilisez le site rayelinux.com, sa bulle d'aide, son formulaire de rapport de bogue, "
-        "sa liste de courriels, notre serveur Discord et le logiciel Raye Linux, pourquoi ils "
+        "utilisez le site slateos.invalid, sa bulle d'aide, son formulaire de rapport de bogue, "
+        "sa liste de courriels, notre serveur Discord et le logiciel SlateOS, pourquoi ils "
         "le sont, où ils vont, combien de temps ils restent et comment exercer vos droits. "
         "Elle est écrite à partir du code et des serveurs tels qu'ils fonctionnent "
         "réellement, et elle dit aussi ce qui n'est pas encore parfait.",
         "This policy says what personal information is collected when you use the "
-        "rayelinux.com website, its help bubble, its bug report form, its mailing list, our "
-        "Discord server and the Raye Linux software, why, where it goes, how long it stays and "
+        "slateos.invalid website, its help bubble, its bug report form, its mailing list, our "
+        "Discord server and the SlateOS software, why, where it goes, how long it stays and "
         "how to use your rights. It is written from the code and the servers as they really "
         "work, and it also says what isn't right yet."),
       P("Elle suit la Loi sur la protection des renseignements personnels dans le secteur "
@@ -118,23 +118,23 @@ PRIVACY = [
          "<strong>Personal information</strong>: any information about a person that "
          "identifies them, directly or not (an email address, an IP address, a Discord "
          "name)."),
-        ("<strong>Je</strong>, <strong>moi</strong> : la personne qui fait Raye Linux et "
+        ("<strong>Je</strong>, <strong>moi</strong> : la personne qui fait SlateOS et "
          "ce site, présentée plus bas. <strong>Nous</strong>, <strong>l'équipe</strong> : "
          "cette personne et les personnes qui modèrent le serveur Discord avec elle.",
-         "<strong>I</strong>, <strong>me</strong>: the person who makes Raye Linux and this "
+         "<strong>I</strong>, <strong>me</strong>: the person who makes SlateOS and this "
          "site, introduced below. <strong>We</strong>, <strong>the team</strong>: that person "
          "and the people who moderate the Discord server with them."),
-        ("<strong>Le site</strong> : rayelinux.com et ses pages, en français sous /fr/ et en "
+        ("<strong>Le site</strong> : slateos.invalid et ses pages, en français sous /fr/ et en "
          "anglais sous /en/.",
-         "<strong>The site</strong>: rayelinux.com and its pages, in French under /fr/ and in "
+         "<strong>The site</strong>: slateos.invalid and its pages, in French under /fr/ and in "
          "English under /en/."),
         ("<strong>La bulle d'aide</strong> : le bouton « Aide » en bas des pages, qui répond "
          "aux questions et contient le formulaire « Signaler un bogue ».",
          "<strong>The help bubble</strong>: the \"Help\" button at the bottom of the pages, "
          "which answers questions and holds the \"Report a bug\" form."),
-        ("<strong>Raye</strong> ou <strong>le logiciel</strong> : le système Raye Linux, "
+        ("<strong>Slate</strong> ou <strong>le logiciel</strong> : le système SlateOS, "
          "tel que vous le téléchargez et l'installez.",
-         "<strong>Raye</strong> or <strong>the software</strong>: the Raye Linux system, as "
+         "<strong>Slate</strong> or <strong>the software</strong>: the SlateOS system, as "
          "you download and install it."),
         ("<strong>Sous-traitant</strong> : une entreprise qui traite des renseignements pour "
          "moi ou sur le chemin de vos données (Cloudflare, Contabo, Discord).",
@@ -142,11 +142,11 @@ PRIVACY = [
          "the path of your data (Cloudflare, Contabo, Discord)."))),
     S("who", "Qui est responsable et comment me joindre",
       "Who is responsible and how to reach me",
-      P("Raye Linux et ce site sont faits par une seule personne, au Québec, sous le "
+      P("SlateOS et ce site sont faits par une seule personne, au Québec, sous le "
         "pseudonyme « techoraye ». C'est elle qui décide de ce qui est recueilli et pourquoi, "
         "et c'est aussi la personne responsable de la protection des renseignements "
         "personnels au sens de la Loi 25.",
-        "Raye Linux and this site are made by one person in Québec, under the pseudonym "
+        "SlateOS and this site are made by one person in Québec, under the pseudonym "
         "\"techoraye\". That person decides what is collected and why, and is also the "
         "person in charge of protecting personal information under Law 25."),
       P("Pour toute question, demande ou plainte sur vos renseignements : {contact}. Écrivez "
@@ -252,11 +252,11 @@ PRIVACY = [
         "tracked link.")),
     S("help", "La bulle d'aide", "The help bubble",
       P("Les questions posées dans la bulle d'aide sont envoyées à un modèle de langue qui "
-        "tourne sur mon propre serveur, au Québec. Il répond à partir du manuel de Raye, des "
+        "tourne sur mon propre serveur, au Québec. Il répond à partir du manuel de Slate, des "
         "pages du site et des notes de version. Les questions ne sont envoyées à aucune autre "
         "entreprise, et ne servent pas à entraîner un modèle.",
         "Questions asked in the help bubble go to a language model running on my own server "
-        "in Québec. It answers from the Raye handbook, the site's pages and the release notes. "
+        "in Québec. It answers from the Slate handbook, the site's pages and the release notes. "
         "The questions are not sent to any other company, and are not used to train a "
         "model."),
       P("Ni vos questions ni les réponses ne sont gardées : pas sur le disque, pas dans les "
@@ -389,12 +389,12 @@ PRIVACY = [
         "connection on its servers, then passes it to my server through an encrypted tunnel: "
         "what you send to the site, including in the help bubble and the bug form, therefore "
         "passes through Cloudflare's servers."),
-      P("Le fichier ISO est servi par le stockage de Cloudflare (dl.rayelinux.com). Cloudflare "
+      P("Le fichier ISO est servi par le stockage de Cloudflare (dl.slateos.invalid). Cloudflare "
         "voit donc votre adresse IP et les pages et fichiers demandés, et ces renseignements "
         "peuvent être traités hors du Québec et du Canada, selon sa propre politique de "
         "confidentialité. Cloudflare essaie d'ajouter un script de mesure d'audience aux "
         "pages ; la politique de sécurité du site le bloque, il ne s'exécute pas.",
-        "The ISO file is served from Cloudflare's storage (dl.rayelinux.com). Cloudflare "
+        "The ISO file is served from Cloudflare's storage (dl.slateos.invalid). Cloudflare "
         "therefore sees your IP address and the pages and files you ask for, and this can be "
         "processed outside Québec and Canada, under its own privacy policy. Cloudflare tries "
         "to add an audience measurement script to the pages; the site's security policy blocks "
@@ -408,12 +408,12 @@ PRIVACY = [
         "scripts. It does not measure its audience."),
       P("Une seule chose peut rester dans votre navigateur : si vous choisissez une langue "
         "avec le bouton de langue, ce choix est gardé dans le stockage local (clé "
-        "« raye-lang », valeur « fr » ou « en »), sur votre appareil seulement. L'adresse "
-        "rayelinux.com le lit pour vous ouvrir la bonne langue. Il n'est jamais envoyé au "
+        "« slate-lang », valeur « fr » ou « en »), sur votre appareil seulement. L'adresse "
+        "slateos.invalid le lit pour vous ouvrir la bonne langue. Il n'est jamais envoyé au "
         "serveur. Pour l'effacer, videz les données du site dans votre navigateur.",
         "One thing only can stay in your browser: if you pick a language with the language "
-        "button, that choice is kept in local storage (key \"raye-lang\", value \"fr\" or "
-        "\"en\"), on your device only. The rayelinux.com address reads it to open the right "
+        "button, that choice is kept in local storage (key \"slate-lang\", value \"fr\" or "
+        "\"en\"), on your device only. The slateos.invalid address reads it to open the right "
         "language for you. It is never sent to the server. To clear it, clear the site's data "
         "in your browser."),
       P("La bulle d'aide et la case à cocher de la page de téléchargement ne gardent rien : "
@@ -437,29 +437,29 @@ PRIVACY = [
         "Moderators can delete messages and remove members under the server's rules. You can "
         "delete your own messages at any time.")),
     S("email", "Quand vous m'écrivez", "When you write to me",
-      P("Un courriel envoyé à bonjour@rayelinux.com arrive sur mon serveur de courrier, au "
+      P("Un courriel envoyé à bonjour@slateos.invalid arrive sur mon serveur de courrier, au "
         "Québec, qui est copié chaque nuit sur un disque chez moi. Je le garde le temps de vous "
         "répondre et de suivre votre demande ; vous pouvez me demander de l'effacer ensuite. "
         "Pour une demande sur vos droits, je garde une trace de la demande et de ma réponse, "
         "parce que la loi peut me demander de prouver ma réponse.",
-        "An email sent to bonjour@rayelinux.com arrives on my mail server in Québec, which is "
+        "An email sent to bonjour@slateos.invalid arrives on my mail server in Québec, which is "
         "copied every night to a disk at home. I keep it while I answer and follow up your "
         "request; you can ask me to delete it afterwards. For a request about your rights, I "
         "keep a record of the request and my answer, because the law can ask me to show that I "
         "answered.")),
-    S("accounts", "Les comptes Raye (quand ils ouvriront)", "Raye accounts (once they open)",
-      P("Les comptes Raye ne sont <strong>pas encore ouverts</strong> : aucun serveur de "
+    S("accounts", "Les comptes Slate (quand ils ouvriront)", "Slate accounts (once they open)",
+      P("Les comptes Slate ne sont <strong>pas encore ouverts</strong> : aucun serveur de "
         "comptes ne tourne. Ce qui suit décrit ce que le compte gardera, d'après son code. "
-        "Raye fonctionne pareil sans compte, et rien dans le système n'en exige un.",
-        "Raye accounts are <strong>not open yet</strong>: no account server is running. What "
-        "follows describes what an account will keep, from its code. Raye works the same "
+        "Slate fonctionne pareil sans compte, et rien dans le système n'en exige un.",
+        "Slate accounts are <strong>not open yet</strong>: no account server is running. What "
+        "follows describes what an account will keep, from its code. Slate works the same "
         "without an account, and nothing in the system needs one."),
       L(("Gardé : votre courriel, votre nom, votre photo (refaite en image de 256 pixels, ce "
          "qui retire sa position GPS et ses autres données), une liste fermée de 153 réglages "
-         "de Raye (apparence, barre des tâches, langue et région, accessibilité et quelques "
+         "de Slate (apparence, barre des tâches, langue et région, accessibilité et quelques "
          "autres), votre bibliothèque d'applications du Store et une ligne par PC.",
          "Kept: your email, your name, your picture (redrawn as a 256-pixel image, which "
-         "removes its GPS location and other data), a closed list of 153 Raye settings "
+         "removes its GPS location and other data), a closed list of 153 Slate settings "
          "(appearance, taskbar, language and region, accessibility and a few more), your Store "
          "app library and one row per PC."),
         ("Jamais lisibles : votre mot de passe, vos jetons et vos codes de secours ne sont "
@@ -485,14 +485,14 @@ PRIVACY = [
         "sauvegardes après une suppression) et datée dans l'historique plus bas.",
         "Before they open, this section will be completed (where the server runs, how long "
         "backups last after a deletion) and dated in the history below.")),
-    S("software", "Ce que Raye Linux contacte depuis votre PC", "What Raye Linux contacts from your PC",
-      L(("<strong>Raye Update</strong> télécharge les mises à jour de Raye depuis "
-         "dl.rayelinux.com (Cloudflare) et raye-linux.github.io (GitHub), et celles du "
-         "système de base depuis ses serveurs officiels, puisque Raye est basé sur Ubuntu "
+    S("software", "Ce que SlateOS contacte depuis votre PC", "What SlateOS contacts from your PC",
+      L(("<strong>Slate Update</strong> télécharge les mises à jour de Slate depuis "
+         "dl.slateos.invalid (Cloudflare) et slate-inside.github.io (GitHub), et celles du "
+         "système de base depuis ses serveurs officiels, puisque Slate est basé sur Ubuntu "
          "26.04 LTS.",
-         "<strong>Raye Update</strong> downloads Raye's updates from dl.rayelinux.com "
-         "(Cloudflare) and raye-linux.github.io (GitHub), and the base system's updates from "
-         "its official servers, since Raye is based on Ubuntu 26.04 LTS."),
+         "<strong>Slate Update</strong> downloads Slate's updates from dl.slateos.invalid "
+         "(Cloudflare) and slate-inside.github.io (GitHub), and the base system's updates from "
+         "its official servers, since Slate is based on Ubuntu 26.04 LTS."),
         ("Les mises à jour de micrologiciel viennent du service public LVFS, quand vous les "
          "acceptez.",
          "Firmware updates come from the public LVFS service, when you accept them."),
@@ -501,11 +501,11 @@ PRIVACY = [
         ("Firefox se met à jour depuis le dépôt de Mozilla.",
          "Firefox updates from Mozilla's repository.")),
       P("Comme tout téléchargement, ces serveurs voient l'adresse IP de votre PC et ce qui "
-        "est téléchargé, selon leurs propres règles. Raye n'envoie <strong>aucun rapport "
+        "est téléchargé, selon leurs propres règles. Slate n'envoie <strong>aucun rapport "
         "d'utilisation ni rapport de plantage</strong> : les outils qui le faisaient sont "
         "retirés de l'image. Ce que vous faites sur votre PC reste sur votre PC.",
         "Like any download, these servers see your PC's IP address and what is downloaded, "
-        "under their own rules. Raye sends <strong>no usage reports and no crash "
+        "under their own rules. Slate sends <strong>no usage reports and no crash "
         "reports</strong>: the tools that did are removed from the image. What you do on your "
         "PC stays on your PC.")),
     S("bases", "Pourquoi et sur quelle base, en résumé", "Purposes and legal bases, in short",
@@ -522,7 +522,7 @@ PRIVACY = [
          ("répondre à votre question", "answer your question"),
          ("votre demande", "your request")],
         [("Rapport de bogue", "Bug report"),
-         ("corriger Raye, vous recontacter", "fix Raye, get back to you"),
+         ("corriger Slate, vous recontacter", "fix Slate, get back to you"),
          ("consentement", "consent")],
         [("Vérification des rapports", "Checking reports"),
          ("forum lisible, sans abus", "a readable forum, free of abuse"),
@@ -704,9 +704,9 @@ PRIVACY = [
 # --- terms of use --------------------------------------------------------------
 
 TERMS_SUMMARY = [
-    ("Raye Linux est gratuit et libre (GPL et autres licences libres). Ces conditions "
+    ("SlateOS est gratuit et libre (GPL et autres licences libres). Ces conditions "
      "n'enlèvent rien à ces licences.",
-     "Raye Linux is free, as in price and in freedom (GPL and other free licenses). These "
+     "SlateOS is free, as in price and in freedom (GPL and other free licenses). These "
      "terms take nothing away from those licenses."),
     ("C'est une bêta : sauvegardez vos fichiers avant d'installer. L'installation peut "
      "effacer le disque choisi.",
@@ -721,42 +721,42 @@ TERMS_SUMMARY = [
      "Use the site, the help bubble and the bug form in good faith: no abuse, no attacks, no "
      "illegal content."),
     ("Ce que vous envoyez reste à vous ; vous me permettez de le publier dans le forum #bugs "
-     "pour corriger Raye.",
-     "What you send stays yours; you let me post it in the #bugs forum to fix Raye."),
+     "pour corriger Slate.",
+     "What you send stays yours; you let me post it in the #bugs forum to fix Slate."),
     ("Lois du Québec, tribunaux du Québec, sans clause d'arbitrage.",
      "Québec law, Québec courts, no arbitration clause."),
 ]
 
 TERMS = [
     S("about", "À propos de ces conditions", "About these terms",
-      P("Ces conditions s'appliquent au site rayelinux.com (y compris sa bulle d'aide, son "
-        "formulaire de bogue et sa liste de courriels), au logiciel Raye Linux et, quand ils "
-        "ouvriront, aux comptes Raye. En les utilisant, vous acceptez ces conditions. Si vous "
+      P("Ces conditions s'appliquent au site slateos.invalid (y compris sa bulle d'aide, son "
+        "formulaire de bogue et sa liste de courriels), au logiciel SlateOS et, quand ils "
+        "ouvriront, aux comptes Slate. En les utilisant, vous acceptez ces conditions. Si vous "
         "ne les acceptez pas, n'utilisez pas le site ou le service concerné.",
-        "These terms apply to the rayelinux.com website (including its help bubble, bug form "
-        "and mailing list), to the Raye Linux software and, once they open, to Raye accounts. "
+        "These terms apply to the slateos.invalid website (including its help bubble, bug form "
+        "and mailing list), to the SlateOS software and, once they open, to Slate accounts. "
         "By using them, you accept these terms. If you don't accept them, don't use the site "
         "or service concerned."),
       P("La {privacy} dit comment vos renseignements sont traités ; elle fait partie de ces "
-        "conditions. Les licences de chaque composant de Raye, présentées sur la page {licenses}, "
+        "conditions. Les licences de chaque composant de Slate, présentées sur la page {licenses}, "
         "s'appliquent en plus et l'emportent en cas de conflit pour ce qui touche au logiciel.",
         "The {privacy} says how your information is handled; it is part of these terms. The "
-        "licenses of each part of Raye, listed on the {licenses} page, apply on top and win if "
+        "licenses of each part of Slate, listed on the {licenses} page, apply on top and win if "
         "they disagree, for anything about the software."),
       P("Ces conditions existent en français et en anglais. En cas de différence, la version "
         "française l'emporte.",
         "These terms exist in French and English. If they differ, the French version "
         "prevails.")),
     S("definitions", "Les mots utilisés ici", "Words used here",
-      L(("<strong>Je</strong>, <strong>moi</strong> : la personne qui fait Raye Linux, "
+      L(("<strong>Je</strong>, <strong>moi</strong> : la personne qui fait SlateOS, "
          "présentée dans les {notice}.",
-         "<strong>I</strong>, <strong>me</strong>: the person who makes Raye Linux, introduced "
+         "<strong>I</strong>, <strong>me</strong>: the person who makes SlateOS, introduced "
          "in the {notice}."),
         ("<strong>Vous</strong> : la personne qui utilise le site, le logiciel ou un compte.",
          "<strong>You</strong>: the person using the site, the software or an account."),
-        ("<strong>Consommateur</strong> : une personne qui utilise Raye pour elle-même, et "
+        ("<strong>Consommateur</strong> : une personne qui utilise Slate pour elle-même, et "
          "non pour une entreprise, au sens de la Loi sur la protection du consommateur.",
-         "<strong>Consumer</strong>: a person who uses Raye for themselves, not for a "
+         "<strong>Consumer</strong>: a person who uses Slate for themselves, not for a "
          "business, as the Consumer Protection Act means it."),
         ("<strong>Contenu</strong> : ce que vous envoyez par le site : questions, rapports, "
          "étapes, captures d'écran, coordonnées.",
@@ -767,17 +767,17 @@ TERMS = [
          "<strong>Beta</strong>: a version released before the final one, to be tried and "
          "fixed."))),
     S("who-can", "Qui peut utiliser le site et le logiciel", "Who can use the site and software",
-      L(("Tout le monde peut lire le site et télécharger Raye.",
-         "Anyone can read the site and download Raye."),
+      L(("Tout le monde peut lire le site et télécharger Slate.",
+         "Anyone can read the site and download Slate."),
         ("Pour vous inscrire à la liste ou envoyer un rapport de bogue, vous devez avoir 14 "
          "ans ou plus, ou l'accord d'un parent ou tuteur.",
          "To join the mailing list or send a bug report, you must be 14 or older, or have a "
          "parent's or guardian's consent."),
         ("Pour le serveur Discord, vous devez avoir l'âge exigé par Discord.",
          "For the Discord server, you must be the age Discord requires."),
-        ("Si vous utilisez Raye pour une entreprise ou un organisme, vous confirmez pouvoir "
+        ("Si vous utilisez Slate pour une entreprise ou un organisme, vous confirmez pouvoir "
          "accepter ces conditions en son nom.",
-         "If you use Raye for a business or organization, you confirm you can accept these "
+         "If you use Slate for a business or organization, you confirm you can accept these "
          "terms on its behalf."))),
     S("site", "Utiliser le site", "Using the site",
       P("Vous pouvez lire, partager et lier le site librement, et en citer de courts extraits "
@@ -797,8 +797,8 @@ TERMS = [
          "query it with bots in bulk, or copy its content to present it as your own;"),
         ("inscrire l'adresse courriel de quelqu'un d'autre à la liste ;",
          "sign up someone else's email address to the list;"),
-        ("vous faire passer pour moi, pour l'équipe ou pour Raye Linux.",
-         "pretend to be me, the team or Raye Linux.")),
+        ("vous faire passer pour moi, pour l'équipe ou pour SlateOS.",
+         "pretend to be me, the team or SlateOS.")),
       P("Le site peut être indisponible, changer ou fermer une partie de ses fonctions, "
         "notamment pendant la bêta.",
         "The site can be unavailable, change, or close some of its features, especially "
@@ -821,17 +821,17 @@ TERMS = [
       P("Ce que vous envoyez reste à vous. En l'envoyant, vous me donnez le droit, gratuit et "
         "pour le monde entier, de le publier dans le forum #bugs de notre serveur Discord, "
         "de le raccourcir ou d'en retirer des renseignements personnels, d'y répondre, de le "
-        "traduire et de m'en servir pour corriger et améliorer Raye. Ce droit prend fin quand "
-        "le rapport est supprimé, sauf pour ce qui a déjà servi à corriger Raye.",
+        "traduire et de m'en servir pour corriger et améliorer Slate. Ce droit prend fin quand "
+        "le rapport est supprimé, sauf pour ce qui a déjà servi à corriger Slate.",
         "What you send stays yours. By sending it, you give me a free, worldwide right to post "
         "it in the #bugs forum of our Discord server, shorten it or remove personal "
-        "information from it, reply to it, translate it, and use it to fix and improve Raye. "
+        "information from it, reply to it, translate it, and use it to fix and improve Slate. "
         "That right ends when the report is deleted, except for what has already been used to "
-        "fix Raye."),
+        "fix Slate."),
       P("Vous confirmez avoir le droit d'envoyer ce contenu, en particulier la capture d'écran : "
         "elle ne doit pas montrer de renseignements sur d'autres personnes, de mots de passe, "
         "ni rien d'illégal. N'envoyez pas de rapport faux, injurieux, publicitaire ou qui "
-        "n'a rien à voir avec Raye.",
+        "n'a rien à voir avec Slate.",
         "You confirm you have the right to send this content, the screenshot in particular: it "
         "must not show information about other people, passwords, or anything illegal. Don't "
         "send false, abusive, promotional or unrelated reports."),
@@ -868,22 +868,22 @@ TERMS = [
         "The list is there to tell you about the launch and, if you asked for it, to send "
         "occasional news. It is free. You can unsubscribe in one click from any email.")),
     S("license", "Le logiciel est libre", "The software is free",
-      P("Raye Linux est un logiciel libre, fourni gratuitement. Chaque composant est sous sa "
+      P("SlateOS est un logiciel libre, fourni gratuitement. Chaque composant est sous sa "
         "propre licence, le plus souvent la GNU GPL : vous pouvez l'utiliser pour tout usage, "
         "l'étudier, le copier, le partager et le modifier selon cette licence. Ces conditions "
         "n'enlèvent aucun des droits que ces licences vous donnent. Le détail et la façon "
         "d'obtenir le code source sont sur la page {licenses}.",
-        "Raye Linux is free software, given at no cost. Each part is under its own license, "
+        "SlateOS is free software, given at no cost. Each part is under its own license, "
         "most often the GNU GPL: you can use it for any purpose, study, copy, share and change "
         "it under that license. These terms take away none of the rights those licenses give "
         "you. The details and how to get the source code are on the {licenses} page."),
-      P("Les licences libres portent sur le code, pas sur le nom « Raye Linux » ni sur l'œil "
-        "de Raye : si vous partagez une version modifiée, donnez-lui un autre nom et un autre "
+      P("Les licences libres portent sur le code, pas sur le nom « SlateOS » ni sur l'œil "
+        "de Slate : si vous partagez une version modifiée, donnez-lui un autre nom et un autre "
         "logo, comme l'explique la page {licenses}.",
-        "Free licenses cover the code, not the \"Raye Linux\" name or the Raye eye: if you "
+        "Free licenses cover the code, not the \"SlateOS\" name or the SlateOS logo: if you "
         "share a changed version, give it another name and logo, as the {licenses} page "
         "explains.")),
-    S("beta", "Raye est une bêta", "Raye is a beta",
+    S("beta", "Slate est une bêta", "Slate is a beta",
       P("La version actuelle est une <strong>bêta publique</strong>. Elle peut contenir des "
         "bogues, planter, ne pas fonctionner avec votre matériel et, dans de rares cas, faire "
         "perdre des données. En particulier :",
@@ -912,7 +912,7 @@ TERMS = [
         "avertissements ; elle ne remplace pas ces conditions, elle les rappelle.",
         "Downloading the beta asks you to tick a box that repeats these warnings; it doesn't "
         "replace these terms, it reminds you of them.")),
-    S("accounts", "Les comptes Raye (quand ils ouvriront)", "Raye accounts (once they open)",
+    S("accounts", "Les comptes Slate (quand ils ouvriront)", "Slate accounts (once they open)",
       L(("Un compte est personnel. Gardez votre mot de passe et vos codes de secours pour "
          "vous, et prévenez-moi si vous pensez qu'on y a accédé.",
          "An account is personal. Keep your password and recovery codes to yourself, and tell "
@@ -932,15 +932,15 @@ TERMS = [
          "I can suspend or close an account that breaks these rules or puts the service at "
          "risk. Except in an emergency, I tell you first and say why."))),
     S("warranty", "Garanties", "Warranties",
-      P("Raye Linux et le site sont fournis gratuitement, <strong>tels quels, sans aucune "
+      P("SlateOS et le site sont fournis gratuitement, <strong>tels quels, sans aucune "
         "garantie</strong>, expresse ou implicite, dans la mesure permise par la loi : je ne "
         "garantis pas qu'ils seront sans bogue, sans interruption, adaptés à un usage précis "
-        "ou compatibles avec votre matériel. Les licences libres de Raye disent la même "
+        "ou compatibles avec votre matériel. Les licences libres de Slate disent la même "
         "chose.",
-        "Raye Linux and the site are given at no cost, <strong>as is, with no warranty</strong>, "
+        "SlateOS and the site are given at no cost, <strong>as is, with no warranty</strong>, "
         "express or implied, to the extent the law allows: I don't promise they will be free "
         "of bugs or interruptions, fit for a given purpose or compatible with your hardware. "
-        "Raye's free licenses say the same."),
+        "Slate's free licenses say the same."),
       P("<strong>Si vous êtes un consommateur au Québec</strong>, rien dans ces conditions ne "
         "vous prive des garanties ni des droits que vous donnent la Loi sur la protection du "
         "consommateur et le Code civil du Québec, auxquels on ne peut pas renoncer. Ailleurs, "
@@ -951,21 +951,21 @@ TERMS = [
         "that can't be excluded apply too.")),
     S("liability", "Responsabilité", "Liability",
       P("Dans la mesure permise par la loi, je ne suis pas responsable des dommages indirects "
-        "causés par l'utilisation de Raye Linux ou du site, y compris la perte de données, de "
+        "causés par l'utilisation de SlateOS ou du site, y compris la perte de données, de "
         "temps ou de revenus, ni des services d'autres entreprises (Discord, Cloudflare, "
         "Flathub, les applications que vous installez).",
         "To the extent the law allows, I am not liable for indirect damage caused by using "
-        "Raye Linux or the site, including loss of data, time or income, nor for the services "
+        "SlateOS or the site, including loss of data, time or income, nor for the services "
         "of other companies (Discord, Cloudflare, Flathub, the apps you install)."),
       P("Cette limite ne s'applique jamais à un préjudice corporel ou moral, ni à un dommage "
         "causé par ma faute intentionnelle ou ma faute lourde. Si vous êtes un consommateur "
         "au Québec, elle ne s'applique que dans la mesure où la Loi sur la protection du "
         "consommateur le permet. Si vous n'êtes pas un consommateur, ma responsabilité totale "
-        "est limitée à 100 dollars canadiens, puisque Raye vous est donné gratuitement.",
+        "est limitée à 100 dollars canadiens, puisque Slate vous est donné gratuitement.",
         "This limit never applies to bodily or moral injury, nor to damage caused by my "
         "intentional or gross fault. If you are a consumer in Québec, it only applies to the "
         "extent the Consumer Protection Act allows. If you are not a consumer, my total "
-        "liability is limited to 100 Canadian dollars, since Raye is given to you at no "
+        "liability is limited to 100 Canadian dollars, since Slate is given to you at no "
         "cost.")),
     S("indemnity", "Indemnisation", "Indemnity",
       P("Si vous n'êtes pas un consommateur, et dans la mesure permise par la loi, vous "
@@ -976,13 +976,13 @@ TERMS = [
         "claims from others caused by your breach of these terms or by the content you sent. "
         "This section does not apply to consumers.")),
     S("termination", "Suspension et fin", "Suspension and termination",
-      P("Vous pouvez arrêter d'utiliser le site et Raye quand vous voulez ; les licences "
+      P("Vous pouvez arrêter d'utiliser le site et Slate quand vous voulez ; les licences "
         "libres continuent de s'appliquer aux copies que vous avez. Je peux bloquer l'accès à "
         "la bulle d'aide, au formulaire de bogue ou à la liste pour une adresse ou une "
         "personne qui en abuse, et retirer le contenu qui enfreint ces conditions. Les "
         "sections sur les licences, les garanties, la responsabilité et la loi applicable "
         "continuent de s'appliquer après la fin.",
-        "You can stop using the site and Raye whenever you want; the free licenses keep "
+        "You can stop using the site and Slate whenever you want; the free licenses keep "
         "applying to the copies you have. I can block access to the help bubble, the bug form "
         "or the list for an address or person who abuses it, and remove content that breaks "
         "these terms. The sections on licenses, warranties, liability and governing law keep "
@@ -1050,22 +1050,22 @@ TERMS = [
 # --- legal notice --------------------------------------------------------------
 
 NOTICE_SUMMARY = [
-    ("Le site et Raye Linux sont édités par une personne, au Québec, sous le pseudonyme "
+    ("Le site et SlateOS sont édités par une personne, au Québec, sous le pseudonyme "
      "« techoraye ».",
-     "The site and Raye Linux are published by one person in Québec, under the pseudonym "
+     "The site and SlateOS are published by one person in Québec, under the pseudonym "
      "\"techoraye\"."),
     ("Le site tourne sur mes propres serveurs, au Québec ; les connexions passent par "
      "Cloudflare.",
      "The site runs on my own servers in Québec; connections go through Cloudflare."),
-    ("Contact : bonjour@rayelinux.com.", "Contact: bonjour@rayelinux.com."),
+    ("Contact : bonjour@slateos.invalid.", "Contact: bonjour@slateos.invalid."),
 ]
 
 NOTICE = [
     S("publisher", "Éditeur", "Publisher",
-      P("Le site rayelinux.com et Raye Linux sont édités par une personne physique, au "
+      P("Le site slateos.invalid et SlateOS sont édités par une personne physique, au "
         "Québec (Canada), sous le pseudonyme « techoraye ». Cette personne est aussi "
         "responsable de la publication et de la protection des renseignements personnels.",
-        "The rayelinux.com website and Raye Linux are published by an individual in Québec "
+        "The slateos.invalid website and SlateOS are published by an individual in Québec "
         "(Canada), under the pseudonym \"techoraye\". That person is also responsible for "
         "what is published and for protecting personal information."),
       P("Contact : {contact}. Je réponds en français ou en anglais.",
@@ -1075,8 +1075,8 @@ NOTICE = [
         [("Site, bulle d'aide, liste de courriels", "Site, help bubble, mailing list"),
          ("mes propres serveurs", "my own servers"),
          ("Québec, Canada", "Québec, Canada")],
-        [("Connexions, protection, fichiers à télécharger (dl.rayelinux.com)",
-          "Connections, protection, downloads (dl.rayelinux.com)"),
+        [("Connexions, protection, fichiers à télécharger (dl.slateos.invalid)",
+          "Connections, protection, downloads (dl.slateos.invalid)"),
          ("Cloudflare, Inc.", "Cloudflare, Inc."),
          ("San Francisco, États-Unis", "San Francisco, United States")],
         [("Passage des courriels sortants", "Outgoing emails pass through"),
@@ -1086,14 +1086,14 @@ NOTICE = [
          ("Discord, Inc.", "Discord, Inc."),
          ("San Francisco, États-Unis", "San Francisco, United States")])),
     S("ownership", "Propriété intellectuelle", "Intellectual property",
-      P("Le code de Raye Linux est sous licence libre : voir {licenses}. Sauf licence "
-        "contraire, les textes de ce site, les images de Raye et le logo sont protégés par le "
+      P("Le code de SlateOS est sous licence libre : voir {licenses}. Sauf licence "
+        "contraire, les textes de ce site, les images de Slate et le logo sont protégés par le "
         "droit d'auteur ; vous pouvez en citer de courts extraits avec un lien vers la page "
-        "d'origine. Les captures d'écran du site montrent Raye Linux tel qu'il est.",
-        "Raye Linux's code is under free licenses: see {licenses}. Unless a license says "
-        "otherwise, the texts of this site, the Raye pictures and the logo are protected by "
+        "d'origine. Les captures d'écran du site montrent SlateOS tel qu'il est.",
+        "SlateOS's code is under free licenses: see {licenses}. Unless a license says "
+        "otherwise, the texts of this site, the Slate pictures and the logo are protected by "
         "copyright; you may quote short extracts with a link to the original page. The site's "
-        "screenshots show Raye Linux as it is.")),
+        "screenshots show SlateOS as it is.")),
     S("links", "Liens vers d'autres sites", "Links to other sites",
       P("Le site renvoie vers notre serveur Discord et vers les serveurs de téléchargement. "
         "Je ne contrôle pas les autres sites et ne réponds pas de leur contenu ni de leurs "
@@ -1110,11 +1110,11 @@ NOTICE = [
     S("accessibility", "Accessibilité et langues", "Accessibility and languages",
       P("Le site est fait pour se lire au clavier, avec un lecteur d'écran, en grand texte et "
         "sans animation si vous le demandez à votre système. Il existe en français, sous /fr/, "
-        "et en anglais, sous /en/ ; l'adresse rayelinux.com ouvre la langue de votre "
+        "et en anglais, sous /en/ ; l'adresse slateos.invalid ouvre la langue de votre "
         "navigateur. Si une page vous pose problème, dites-le-moi.",
         "The site is made to work with a keyboard, a screen reader, large text, and no motion "
         "if you ask your system for that. It exists in French, under /fr/, and in English, "
-        "under /en/; the rayelinux.com address opens your browser's language. If a page gives "
+        "under /en/; the slateos.invalid address opens your browser's language. If a page gives "
         "you trouble, tell me.")),
     S("related", "Pages liées", "Related pages",
       L(("{privacy}", "{privacy}"), ("{terms}", "{terms}"), ("{licenses}", "{licenses}"))),
@@ -1123,23 +1123,23 @@ NOTICE = [
 # --- licenses and trademarks ---------------------------------------------------
 
 LICENSES_SUMMARY = [
-    ("Raye Linux est un logiciel libre : vous pouvez l'utiliser, l'étudier, le partager et le "
+    ("SlateOS est un logiciel libre : vous pouvez l'utiliser, l'étudier, le partager et le "
      "modifier.",
-     "Raye Linux is free software: you may use, study, share and change it."),
-    ("Les outils de Raye sont sous GNU GPL 3 ; le noyau, sous GNU GPL 2 ; le manuel, sous "
+     "SlateOS is free software: you may use, study, share and change it."),
+    ("Les outils de Slate sont sous GNU GPL 3 ; le noyau, sous GNU GPL 2 ; le manuel, sous "
      "Creative Commons BY-SA 4.0.",
-     "Raye's own tools are under the GNU GPL 3; the kernel, under the GNU GPL 2; the handbook, "
+     "Slate's own tools are under the GNU GPL 3; the kernel, under the GNU GPL 2; the handbook, "
      "under Creative Commons BY-SA 4.0."),
-    ("Le code source de chaque version s'obtient sur demande, à bonjour@rayelinux.com.",
-     "The source code of each version is available on request, at bonjour@rayelinux.com."),
-    ("Le nom « Raye Linux » et l'œil de Raye ne sont pas sous licence libre : une version "
+    ("Le code source de chaque version s'obtient sur demande, à bonjour@slateos.invalid.",
+     "The source code of each version is available on request, at bonjour@slateos.invalid."),
+    ("Le nom « SlateOS » et le logo de SlateOS ne sont pas sous licence libre : une version "
      "modifiée porte un autre nom.",
-     "The \"Raye Linux\" name and the Raye eye are not under a free license: a changed "
+     "The \"SlateOS\" name and the SlateOS logo are not under a free license: a changed "
      "version takes another name."),
 ]
 
 LICENSES = [
-    S("free", "Raye Linux est un logiciel libre", "Raye Linux is free software",
+    S("free", "SlateOS est un logiciel libre", "SlateOS is free software",
       P("Vous pouvez l'utiliser pour tout usage, l'étudier, le partager et le modifier, selon "
         "les licences de ses composants. Ces licences vous donnent ces libertés directement : "
         "vous n'avez rien à me demander.",
@@ -1148,9 +1148,9 @@ LICENSES = [
         "anything.")),
     S("parts", "Les licences, composant par composant", "Licenses, part by part",
       T([("Composant", "Part"), ("Licence", "License")],
-        [("Applications et outils de Raye : installation, Paramètres, Store, Raye Update, "
-          "thème, compte Raye, outil d'archives, image d'installation",
-          "Raye's own apps and tools: setup, Settings, Store, Raye Update, theme, Raye "
+        [("Applications et outils de Slate : installation, Paramètres, Store, Slate Update, "
+          "thème, compte Slate, outil d'archives, image d'installation",
+          "Slate's own apps and tools: setup, Settings, Store, Slate Update, theme, Slate "
           "account, archive tool, install image"),
          ("GNU GPL version 3 ou plus récente", "GNU GPL version 3 or later")],
         [("Explorateur de fichiers et changements au bureau Plasma",
@@ -1160,9 +1160,9 @@ LICENSES = [
         [("Style des fenêtres et des contrôles", "Window and control style"),
          ("GNU GPL version 2 ou plus récente, quelques fichiers sous licence MIT",
           "GNU GPL version 2 or later, a few files under the MIT license")],
-        [("Noyau Linux de Raye", "Raye's Linux kernel"),
+        [("Noyau Linux de Slate", "Slate's Linux kernel"),
          ("GNU GPL version 2", "GNU GPL version 2")],
-        [("Manuel de Raye, images de l'installation", "Raye handbook, setup pictures"),
+        [("Manuel de Slate, images de l'installation", "Slate handbook, setup pictures"),
          ("Creative Commons BY-SA 4.0", "Creative Commons BY-SA 4.0")],
         [("Descriptions des applications (métadonnées)", "App descriptions (metadata)"),
          ("CC0 1.0", "CC0 1.0")],
@@ -1194,42 +1194,42 @@ LICENSES = [
         "{terms}.",
         "These licenses come <strong>with no warranty</strong>; see also the {terms}.")),
     S("source", "Obtenir le code source", "Getting the source code",
-      P("Pour obtenir le code source correspondant à la version de Raye que vous utilisez, "
+      P("Pour obtenir le code source correspondant à la version de Slate que vous utilisez, "
         "écrivez à {contact} en donnant la version (elle est dans Paramètres, Système, "
         "Informations système). Je vous le fournis gratuitement par téléchargement, pendant au "
         "moins trois ans après la dernière diffusion de cette version. Le code des paquets du "
         "système de base est aussi publié par leurs auteurs.",
-        "To get the source code that matches the version of Raye you use, write to {contact} "
+        "To get the source code that matches the version of Slate you use, write to {contact} "
         "with the version (it is in Settings, System, About). I give it to you at no cost as a "
         "download, for at least three years after that version was last distributed. The code "
         "of the base system's packages is also published by their authors.")),
     S("contributions", "Contributions", "Contributions",
       P("Un rapport de bogue, une idée ou un correctif que vous partagez reste à vous. Un "
-        "correctif de code que vous m'envoyez pour qu'il entre dans Raye est accepté sous la "
+        "correctif de code que vous m'envoyez pour qu'il entre dans Slate est accepté sous la "
         "licence du composant qu'il modifie.",
         "A bug report, idea or fix you share stays yours. A code fix you send me to go into "
-        "Raye is accepted under the license of the part it changes.")),
+        "Slate is accepted under the license of the part it changes.")),
     S("trademarks", "Marques", "Trademarks",
-      P("« Raye Linux », « Raye » dans le nom de ses outils et l'œil de Raye sont les nôtres. "
+      P("« SlateOS », « Slate » dans le nom de ses outils et le logo de SlateOS sont les nôtres. "
         "Ils ne sont pas sous licence libre, pour que personne ne soit trompé sur ce qui vient "
         "de nous.",
-        "\"Raye Linux\", \"Raye\" in the names of its tools, and the Raye eye are our own. They "
+        "\"SlateOS\", \"Slate\" in the names of its tools, and the SlateOS logo are our own. They "
         "are not under a free license, so that nobody is misled about what comes from us."),
       H("Ce que vous pouvez faire sans demander", "What you can do without asking"),
-      L(("Parler de Raye, en faire une critique, un tutoriel ou une vidéo, et montrer le "
+      L(("Parler de Slate, en faire une critique, un tutoriel ou une vidéo, et montrer le "
          "logo pour l'illustrer.",
-         "Talk about Raye, review it, make a tutorial or a video about it, and show the logo "
+         "Talk about Slate, review it, make a tutorial or a video about it, and show the logo "
          "to illustrate it."),
         ("Partager des copies non modifiées de l'image officielle, sous son nom.",
          "Share unchanged copies of the official image, under its name."),
-        ("Dire qu'un produit « fonctionne avec Raye Linux », si c'est vrai.",
-         "Say a product \"works with Raye Linux\", if it is true.")),
+        ("Dire qu'un produit « fonctionne avec SlateOS », si c'est vrai.",
+         "Say a product \"works with SlateOS\", if it is true.")),
       H("Ce qui demande mon accord", "What needs my consent"),
-      L(("Partager une version modifiée sous le nom ou avec le logo de Raye : donnez-lui un "
-         "autre nom et un autre logo, et vous pouvez dire qu'elle est « basée sur Raye "
+      L(("Partager une version modifiée sous le nom ou avec le logo de Slate : donnez-lui un "
+         "autre nom et un autre logo, et vous pouvez dire qu'elle est « basée sur Slate "
          "Linux ».",
-         "Sharing a changed version under Raye's name or logo: give it another name and logo, "
-         "and you may say it is \"based on Raye Linux\"."),
+         "Sharing a changed version under Slate's name or logo: give it another name and logo, "
+         "and you may say it is \"based on SlateOS\"."),
         ("Utiliser le nom ou le logo d'une façon qui laisse croire que je vous approuve, ou "
          "dans un nom de domaine, d'application ou de compte qui pourrait être confondu avec "
          "le projet.",
@@ -1323,3 +1323,43 @@ def render(sections, summary, lang, paths, updated=None, version=None, words=Non
         out.append("\n".join(part))
     out.append(f'<p class="back-top"><a href="#main">{ui["top"]}</a></p>')
     return "\n\n".join(out) + "\n"
+
+
+# --- SlateOS ------------------------------------------------------------------
+# SlateOS is a fork of Raye Linux 2.0. The privacy policy, terms and legal
+# notice above described Raye Linux's own publisher, servers and law; they do
+# not apply to SlateOS and are not published. They stay in this file only as
+# a model to write SlateOS's own pages from. Until then each page says so.
+
+def slate_pending(fr_what, en_what):
+    return [
+        S("pending", "Page en cours de rédaction", "This page is still being written",
+          P("SlateOS est un fork libre de Raye Linux 2.0. " + fr_what + " n'est pas encore "
+            "rédigée. Le texte de Raye Linux décrivait son propre éditeur, ses serveurs et "
+            "le droit qui s'appliquait à lui : il ne s'applique pas à SlateOS et n'est pas "
+            "repris ici.",
+            "SlateOS is a free fork of Raye Linux 2.0. " + en_what + " has not been written "
+            "yet. Raye Linux's text described its own publisher, servers and governing law: "
+            "it does not apply to SlateOS and is not used here."),
+          P("Pour toute question en attendant : " + CONTACT + ".",
+            "Any question in the meantime: " + CONTACT + ".")),
+    ]
+
+
+SLATE_PENDING_SUMMARY = [
+    ("Cette page sera publiée par l'équipe de SlateOS.",
+     "This page will be published by the SlateOS team."),
+]
+PAGES["privacy"] = slate_pending("Sa politique de confidentialité", "Its privacy policy")
+PAGES["terms"] = slate_pending("Ses conditions d'utilisation", "Its terms of use")
+PAGES["notice"] = slate_pending("Sa page de mentions légales", "Its legal notice")
+for _k in ("privacy", "terms", "notice"):
+    SUMMARIES[_k] = SLATE_PENDING_SUMMARY
+LICENSES.insert(0, S(
+    "fork", "SlateOS, fork de Raye Linux", "SlateOS, a fork of Raye Linux",
+    P("SlateOS est construit à partir du code source de Raye Linux 2.0 "
+      "(github.com/Raye-Linux), sous les mêmes licences libres. Les droits d'auteur de "
+      "Raye Linux et de ses contributeurs sont conservés dans chaque fichier.",
+      "SlateOS is built from the source code of Raye Linux 2.0 (github.com/Raye-Linux), "
+      "under the same free licenses. The copyright of Raye Linux and its contributors is "
+      "kept in every file.")))

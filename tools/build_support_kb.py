@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Builds what the help bubble on rayelinux.com may answer from.
+"""Builds what the help bubble on slateos.invalid may answer from.
 
 Only real sources go in: the handbook, the questions and the download page
 of the site as a visitor reads them, the release notes of the published
 release, and the help texts of the Discord server. The result is
-backend/raye_site/support_kb.json, committed and deployed with the backend.
+backend/slate_site/support_kb.json, committed and deployed with the backend.
 
     tools/build_support_kb.py           # rewrite the file
     tools/build_support_kb.py --check   # exit 1 if the file is stale
@@ -24,7 +24,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 WEBSITE = os.path.normpath(os.path.join(HERE, ".."))
 SITE = os.path.join(WEBSITE, "site")
-OUT = os.path.join(WEBSITE, "backend", "raye_site", "support_kb.json")
+OUT = os.path.join(WEBSITE, "backend", "slate_site", "support_kb.json")
 RELEASE = os.path.join(HERE, "release.json")
 
 # the values for one machine live in deploy/site.env (not in git), like for deploy.sh
@@ -32,11 +32,11 @@ _LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "deploy"
 if os.path.isfile(_LOCAL):
     for _line in open(_LOCAL, encoding="utf-8"):
         _key, _sep, _value = _line.strip().partition("=")
-        if _sep and _key.startswith("RAYE_") and not _line.lstrip().startswith("#"):
+        if _sep and _key.startswith("SLATE_") and not _line.lstrip().startswith("#"):
             os.environ.setdefault(_key, _value.strip().strip('"').strip("'"))
-HANDBOOK = os.environ.get("RAYE_HANDBOOK", os.path.join(WEBSITE, "..", "handbook"))
-PUBLISH = os.environ.get("RAYE_PUBLISH", "/srv/publish/release")
-DISCORD_TEXTS = os.environ.get("RAYE_DISCORD_TEXTS", "discord-texts.py")
+HANDBOOK = os.environ.get("SLATE_HANDBOOK", os.path.join(WEBSITE, "..", "handbook"))
+PUBLISH = os.environ.get("SLATE_PUBLISH", "/srv/publish/release")
+DISCORD_TEXTS = os.environ.get("SLATE_DISCORD_TEXTS", "discord-texts.py")
 
 # one piece of text the model sees at once; longer sections are cut at a
 # paragraph break
@@ -316,7 +316,7 @@ def build():
                 hashlib.sha256(f.read()).hexdigest()[:16]
     with open(RELEASE, encoding="utf-8") as f:
         title = json.load(f)["title"]
-    return {"release": title, "site": "https://rayelinux.com", "sources": sources,
+    return {"release": title, "site": "https://slateos.invalid", "sources": sources,
             "chunks": chunks}
 
 

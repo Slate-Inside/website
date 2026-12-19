@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 export type MyReview = { stars: number; text: string; state: string; updated: number };
 export type Account = { signedIn: boolean; name: string | null; review: MyReview | null };
 
-/** The Raye account signed in on this site (cookie set by the backend), or not. */
+/** The Slate account signed in on this site (cookie set by the backend), or not. */
 export function useAccount(): [Account | null, (a: Account) => void] {
   const [account, setAccount] = useState<Account | null>(null);
   useEffect(() => {

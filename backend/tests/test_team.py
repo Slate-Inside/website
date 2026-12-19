@@ -4,10 +4,10 @@ staff keys, the mails to applicants and the import of earlier members."""
 import os
 import unittest
 
-from raye_site import applications as apps
-from raye_site import staff as st
-from raye_site import team as tm
-from raye_site.team_mail import Sender
+from slate_site import applications as apps
+from slate_site import staff as st
+from slate_site import team as tm
+from slate_site.team_mail import Sender
 
 from helpers import Clock, FakeSMTP, TempDir, make_certs, make_config, write_smtp_env
 
@@ -104,9 +104,9 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(self.staff.act(ref, "accepted", "owner"), "accepted")
         m = self.team.member("dev.one")
         self.assertEqual(m["score"], self.store.get(ref)["start_score"])
-        self.assertIn("discord:raye_developer", m["roles"])
+        self.assertIn("discord:slate_developer", m["roles"])
         self.assertEqual(m["level"], 1)
-        self.assertEqual(self.grants(), [("discord", "raye_developer", "add"),
+        self.assertEqual(self.grants(), [("discord", "slate_developer", "add"),
                                          ("badge", "developer", "add")])
         self.assertEqual([j["kind"] for j in self.team.mail_due()], ["received", "accepted"])
 
@@ -138,7 +138,7 @@ class TeamTests(unittest.TestCase):
     def test_revoke_removes_everything_at_once(self):
         self.staff.act(self.submit(), "accepted", "owner")
         self.assertTrue(self.team.revoke("dev.one", "owner"))
-        self.assertEqual(self.grants()[-2:], [("discord", "raye_developer", "remove"),
+        self.assertEqual(self.grants()[-2:], [("discord", "slate_developer", "remove"),
                                               ("badge", "developer", "remove")])
         self.assertEqual(self.team.member("dev.one")["level"], -1)
 
@@ -149,7 +149,7 @@ class TeamTests(unittest.TestCase):
         self.clock.advance(3 * 86400)
 
     def senior_turn(self, discord=None, roles=None):
-        from raye_site import grants
+        from slate_site import grants
         if discord is None:
             discord = FakeDiscord({"dev.one": "900"})
         if roles is None:
@@ -166,7 +166,7 @@ class TeamTests(unittest.TestCase):
                          [("discord", "senior_developer", "add")])
 
     def test_every_track_reaches_its_senior_role_at_70(self):
-        from raye_site import team as tm
+        from slate_site import team as tm
         expected = {"developer": "senior_developer", "translator": "senior_translator",
                     "beta": "senior_tester", "public-beta": "senior_tester",
                     "beta-dev": "senior_tester", "other": "senior_contributor",
@@ -198,7 +198,7 @@ class TeamTests(unittest.TestCase):
         m = self.team.member("dev.one")
         self.assertTrue({"site:developer", "site:translator"} <= set(m["roles"]))
         keys = [g[1] for g in self.grants() if g[2] == "add"]
-        self.assertIn("raye_developer", keys)
+        self.assertIn("slate_developer", keys)
         self.assertIn("translator", keys)
 
     def test_senior_developer_is_removed_below_70(self):
@@ -239,7 +239,7 @@ class TeamTests(unittest.TestCase):
         self.senior_member("dev.two")
         self.senior_member("translator.one", role="translator")
         d = FakeDiscord({"dev.one": "900", "dev.two": "901", "translator.one": "902"})
-        with self.assertLogs("raye-team-grants", level="WARNING") as logs:
+        with self.assertLogs("slate-team-grants", level="WARNING") as logs:
             out = self.senior_turn(d, {"senior_translator": "32"})
         self.assertEqual(len(logs.output), 1)
         self.assertIn("senior_developer", logs.output[0])
@@ -258,28 +258,28 @@ class TeamTests(unittest.TestCase):
         self.staff.act(self.submit(lang="fr"), "accepted", "owner")
         out, msgs = self.send_all()
         self.assertEqual(out["sent"], 2)
-        self.assertEqual(msgs[1]["Subject"], "Bienvenue dans la Raye Team")
-        self.assertIn("contact@rayelinux.com", msgs[1]["From"])
+        self.assertEqual(msgs[1]["Subject"], "Bienvenue dans la Slate Team")
+        self.assertIn("contact@slateos.invalid", msgs[1]["From"])
         self.assertIn("pull request", msgs[1].get_body(("plain",)).get_content())
         self.assertEqual(self.team.mail_due(), [])
 
     def test_existing_members_are_told_once(self):
-        from raye_site import grants
+        from slate_site import grants
         self.staff.act(self.submit(), "accepted", "owner")
         self.assertEqual(self.team.announce(), [("dev.one", True, True)])
         self.team.announce(send=True)
         self.assertEqual(self.team.announce(send=True), [])
         self.assertIn("system", [j["kind"] for j in self.team.mail_due()])
         d = FakeDiscord({"dev.one": "900"})
-        grants.run_once(self.config.db_path, {"roles": {"raye_developer": "11"}}, d, self.clock)
+        grants.run_once(self.config.db_path, {"roles": {"slate_developer": "11"}}, d, self.clock)
         self.assertEqual(d.dms, ["900"])
         out, msgs = self.send_all()
         self.assertIn("Trust Score", msgs[-1].get_body(("plain",)).get_content())
 
     def test_a_renamed_member_is_followed_by_id_and_a_stranger_gets_nothing(self):
-        from raye_site import grants
+        from slate_site import grants
         self.staff.act(self.submit(), "accepted", "owner")
-        conf = {"roles": {"raye_developer": "11"}}
+        conf = {"roles": {"slate_developer": "11"}}
         grants.run_once(self.config.db_path, conf, FakeDiscord({"dev.one": "900"}), self.clock)
         # dev.one becomes new.name; a stranger takes "dev.one"
         d = FakeDiscord({"dev.one": "666", "new.name": "900"}, names={"900": "new.name"})
@@ -367,7 +367,7 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(self.team.member(name)["score"], start + 2)
 
     def test_members_without_github_are_asked_once_and_their_reply_is_kept(self):
-        from raye_site import grants
+        from slate_site import grants
         self.team.add_member("new.one", "new@example.org", "developer", "owner")
         self.assertEqual(self.team.ask_github(), ["new.one"])
         self.assertEqual(self.team.ask_github(send=True), ["new.one"])
@@ -396,7 +396,7 @@ class TeamTests(unittest.TestCase):
         self.assertEqual(grants.reply_login("it is octocat"), None)
 
     def test_a_developer_without_github_after_48_hours_is_unranked(self):
-        from raye_site import grants
+        from slate_site import grants
         self.team.add_member("dev.one", "dev@example.org", "developer", "owner")
         self.team.add_member("tester.one", "t@example.org", "beta", "owner")
         self.team.add_member("boss", "b@example.org", "developer", "owner")
@@ -432,7 +432,7 @@ class TeamTests(unittest.TestCase):
             {"discord": "_meexy.", "role": "moderator+beta", "start_score": None,
              "granted": ["discord:Moderator", "discord:Beta Tester", "badge beta-tester"]},
             {"discord": "svznify", "discord_id": "1", "role": "developer", "start_score": 78,
-             "granted": ["discord:Raye Developer"]}]}
+             "granted": ["discord:Slate Developer"]}]}
         self.assertEqual(self.team.import_existing(seed), ["_meexy.", "svznify"])
         m = self.team.member("_meexy.")
         for r in ("discord:moderator", "discord:beta_tester", "badge:beta-tester"):
@@ -443,10 +443,10 @@ class TeamTests(unittest.TestCase):
 
 
     def test_roles_are_applied_and_people_off_the_server_wait(self):
-        from raye_site import grants
+        from slate_site import grants
         self.staff.act(self.submit(), "accepted", "owner")
         self.staff.act(self.submit(role="beta", discord="ghost.one"), "accepted", "owner")
-        conf = {"roles": {"raye_developer": "11", "beta_tester": "22"}, "dm": True}
+        conf = {"roles": {"slate_developer": "11", "beta_tester": "22"}, "dm": True}
         d = FakeDiscord({"dev.one": "900"})
         out = grants.run_once(self.config.db_path, conf, d, self.clock)
         self.assertEqual((out["done"], out["waiting"]), (1, 1))

@@ -1,6 +1,6 @@
-"""Tests for mandatory Raye account on applications, email auto-detection,
+"""Tests for mandatory Slate account on applications, email auto-detection,
 anti-ban-evasion (keyed IP hash + account_id + verified email), zero-tracker
-Raye Linux Trust Score, automatic same-email linking, self-service linking
+SlateOS Trust Score, automatic same-email linking, self-service linking
 with different email support, and the mandatory account migration campaign."""
 
 import base64
@@ -22,11 +22,11 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 from helpers import Clock, TempDir, make_config
-from raye_site import admin, applications, grants, reviews, server, team, team_mail
-from raye_site.store import Store
+from slate_site import admin, applications, grants, reviews, server, team, team_mail
+from slate_site.store import Store
 
-GOOD_WHY = "I use Raye Linux daily and want to test updates, report bugs clearly and help others."
-GOOD_SKILLS = "ThinkPad T14 with Raye Linux, comfortable reading journalctl and testing betas."
+GOOD_WHY = "I use SlateOS daily and want to test updates, report bugs clearly and help others."
+GOOD_SKILLS = "ThinkPad T14 with SlateOS, comfortable reading journalctl and testing betas."
 HATE_WHY = "To burn the Jews and enslave the N. I want power in your server to do that."
 
 
@@ -35,7 +35,7 @@ def b64u(raw: bytes) -> str:
 
 
 def make_site_ticket(key: Ed25519PrivateKey, state: str, *, sub="acc-0001-1111-2222-333333333333",
-                     name="Alice", email="alice@example.org", raye_os=None, now=1_770_000_000):
+                     name="Alice", email="alice@example.org", slate_os=None, now=1_770_000_000):
     import secrets
     payload = {
         "aud": reviews.AUDIENCE,
@@ -47,8 +47,8 @@ def make_site_ticket(key: Ed25519PrivateKey, state: str, *, sub="acc-0001-1111-2
         "exp": int(now) + 120,
         "nonce": secrets.token_hex(12),
     }
-    if raye_os is not None:
-        payload["raye_os"] = raye_os
+    if slate_os is not None:
+        payload["slate_os"] = slate_os
     body = b64u(json.dumps(payload, separators=(",", ":")).encode("utf-8"))
     sig = key.sign((reviews.PREFIX + body).encode("ascii"))
     return "rc1.%s.%s" % (body, b64u(sig))
@@ -59,7 +59,7 @@ class FakeDiscordOpener:
         self.uid, self.username = uid, username
 
     def open(self, req, timeout=10):
-        from raye_site import join_oauth
+        from slate_site import join_oauth
         if req.full_url == join_oauth.DISCORD_TOKEN:
             return io.BytesIO(json.dumps({"access_token": "tok"}).encode())
         if req.full_url == join_oauth.DISCORD_ME:
@@ -105,9 +105,9 @@ class BaseHTTPTest(unittest.TestCase):
             discord_oauth_paths=(str(disc_env),),
             team_internal_token_paths=(str(tok_path),),
             ip_hmac_key_paths=(str(hmac_path),),
-            oauth_base_url="https://www.rayelinux.com",
-            site_url="https://www.rayelinux.com",
-            latest_raye_version="1.0.26",
+            oauth_base_url="https://www.slateos.invalid",
+            site_url="https://www.slateos.invalid",
+            latest_slate_version="1.0.26",
             trusted_proxies=("127.0.0.1",),
             team_internal_ips=("127.0.0.1", "192.168.8.219"),
         )
@@ -120,7 +120,7 @@ class BaseHTTPTest(unittest.TestCase):
         self.app.account_internal = self.internal_accounts
 
     def request(self, method, path, body=None, headers=None, form=None, ip="203.0.113.10"):
-        hdrs = {"Host": "www.rayelinux.com", "Connection": "close", "X-Real-IP": ip}
+        hdrs = {"Host": "www.slateos.invalid", "Connection": "close", "X-Real-IP": ip}
         hdrs.update(headers or {})
         raw = b""
         if body is not None:
@@ -153,8 +153,8 @@ class BaseHTTPTest(unittest.TestCase):
         self.assertIn("oauth=discord", cb.get("Location"))
         return cookie
 
-    def sign_in_raye(self, *, sub="acc-0001-1111-2222-333333333333", name="Alice",
-                     email="alice@example.org", raye_os=None, ret="/en/join/beta/",
+    def sign_in_slate(self, *, sub="acc-0001-1111-2222-333333333333", name="Alice",
+                     email="alice@example.org", slate_os=None, ret="/en/join/beta/",
                      screen=None, prefill=None):
         q = {"return": ret}
         if screen:
@@ -166,7 +166,7 @@ class BaseHTTPTest(unittest.TestCase):
         state = urllib.parse.parse_qs(urllib.parse.urlsplit(loc).query)["state"][0]
         cookies = "; ".join(c.split(";", 1)[0] for c in h.get_all("Set-Cookie"))
         ticket = make_site_ticket(self.key, state, sub=sub, name=name, email=email,
-                                  raye_os=raye_os, now=self.clock())
+                                  slate_os=slate_os, now=self.clock())
         st, sh, body = self.request("POST", "/api/site/auth/session", body={"ticket": ticket},
                                     headers={"Cookie": cookies})
         self.assertEqual(st, 200, body)
@@ -206,23 +206,23 @@ class BaseHTTPTest(unittest.TestCase):
 
 
 class MandatoryJoinAndCheckTests(BaseHTTPTest):
-    def test_join_requires_raye_account_and_stores_verified_identity_and_raye_os(self):
+    def test_join_requires_slate_account_and_stores_verified_identity_and_slate_os(self):
         disc_cookie = self.link_discord()
 
-        # Without Raye Account session -> refused with account_link
+        # Without Slate Account session -> refused with account_link
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(),
                                    headers={"Cookie": disc_cookie})
         self.assertEqual(st, 400)
         self.assertEqual(json.loads(body)["error"], "account_link")
         self.assertEqual(self.app.join.store.list(), [])
 
-        # Sign in with Raye Account carrying email + active up-to-date Raye Linux PC
-        raye_os = {"devices": 1, "last_seen": int(self.clock()) - 3600, "version": "1.0.26"}
-        site_cookie, loc, sess_reply = self.sign_in_raye(
+        # Sign in with Slate Account carrying email + active up-to-date SlateOS PC
+        slate_os = {"devices": 1, "last_seen": int(self.clock()) - 3600, "version": "1.0.26"}
+        site_cookie, loc, sess_reply = self.sign_in_slate(
             sub="11111111-2222-3333-4444-555555555555",
             name="Alice",
             email="real.alice@example.org",
-            raye_os=raye_os,
+            slate_os=slate_os,
             ret="/en/join/beta/",
             screen="signup",
             prefill="Real.Alice@Example.org",
@@ -231,17 +231,17 @@ class MandatoryJoinAndCheckTests(BaseHTTPTest):
         self.assertIn("email=real.alice%40example.org", loc)
         self.assertEqual(sess_reply["return"], "/en/join/beta/")
 
-        # /api/site/me exposes linked account + email + raye_os + require_account
+        # /api/site/me exposes linked account + email + slate_os + require_account
         st, _, me_raw = self.request("GET", "/api/site/me", headers={"Cookie": site_cookie})
         self.assertEqual(st, 200)
         me = json.loads(me_raw)
         self.assertTrue(me["signed_in"])
         self.assertEqual(me["account_id"], "11111111-2222-3333-4444-555555555555")
         self.assertEqual(me["email"], "real.alice@example.org")
-        self.assertEqual(me["raye_os"]["version"], "1.0.26")
+        self.assertEqual(me["slate_os"]["version"], "1.0.26")
         self.assertTrue(me["require_account"])
 
-        # Submit with BOTH Discord + Raye Account -> accepted!
+        # Submit with BOTH Discord + Slate Account -> accepted!
         both = f"{disc_cookie}; {site_cookie}"
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(),
                                    headers={"Cookie": both}, ip="198.51.100.42")
@@ -256,22 +256,22 @@ class MandatoryJoinAndCheckTests(BaseHTTPTest):
         # Keyed HMAC hash, NEVER raw IP
         self.assertEqual(len(row["ip_hash"]), 64)
         self.assertNotIn("198.51.100.42", row["ip_hash"])
-        # raye_os persisted and counted in starting Trust Score
-        self.assertEqual(json.loads(row["raye_os"])["version"], "1.0.26")
+        # slate_os persisted and counted in starting Trust Score
+        self.assertEqual(json.loads(row["slate_os"])["version"], "1.0.26")
         score, breakdown = team.start_score(row, latest_version="1.0.26", clock=self.clock)
         joined = " | ".join(breakdown)
-        self.assertIn("Raye account linked", joined)
-        self.assertIn("Active Raye Linux PC", joined)
-        self.assertIn("Raye Linux up to date", joined)
+        self.assertIn("Slate account linked", joined)
+        self.assertIn("Active SlateOS PC", joined)
+        self.assertIn("SlateOS up to date", joined)
         self.assertGreaterEqual(score, 40)
 
-    def test_suspended_raye_account_is_refused_on_join(self):
+    def test_suspended_slate_account_is_refused_on_join(self):
         disc_cookie = self.link_discord()
         sub = "99999999-2222-3333-4444-555555555555"
         self.internal_accounts.statuses[sub] = {
             "exists": True, "email_verified": True, "suspended": True
         }
-        site_cookie, _, _ = self.sign_in_raye(sub=sub, email="banned@example.org")
+        site_cookie, _, _ = self.sign_in_slate(sub=sub, email="banned@example.org")
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(),
                                    headers={"Cookie": f"{disc_cookie}; {site_cookie}"})
         self.assertEqual(st, 400)
@@ -296,7 +296,7 @@ class MandatoryJoinAndCheckTests(BaseHTTPTest):
         self.internal_accounts.accounts["bad@example.org"] = {"exists": True, "suspended": True}
 
         # Existing, missing or suspended: the same answer, so the check is no
-        # oracle for who has a Raye account; the account server is not asked.
+        # oracle for who has a Slate account; the account server is not asked.
         for typed in ("Known@Example.org", "newcomer@example.org", "bad@example.org"):
             st, _, body = self.request("POST", "/api/join/account-check",
                                        body={"email": typed, "return": "/rejoindre/beta-privee/", "lang": "fr"},
@@ -324,7 +324,7 @@ class AntiBanEvasionTests(BaseHTTPTest):
     def test_blocked_application_blocks_by_ip_hash_ipv6_64_account_id_and_verified_email_only(self):
         # First attacker submits hateful app from IPv6 2001:db8:abcd:1234::1
         disc1 = self.link_discord(uid="100000000000000001", username="bad_actor")
-        site1, _, _ = self.sign_in_raye(sub="aaaaaaaa-1111-1111-1111-111111111111",
+        site1, _, _ = self.sign_in_slate(sub="aaaaaaaa-1111-1111-1111-111111111111",
                                         email="attacker@example.org")
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(why=HATE_WHY),
                                    headers={"Cookie": f"{disc1}; {site1}"},
@@ -333,9 +333,9 @@ class AntiBanEvasionTests(BaseHTTPTest):
         self.assertEqual(json.loads(body)["error"], "not_accepted")
         self.assertEqual(len(self.app.join.store.list()), 1)
 
-        # 1. Evader creates new Discord + new Raye Account, but applies from SAME IPv6 /64 -> BLOCKED!
+        # 1. Evader creates new Discord + new Slate Account, but applies from SAME IPv6 /64 -> BLOCKED!
         disc2 = self.link_discord(uid="100000000000000002", username="evader_ip")
-        site2, _, _ = self.sign_in_raye(sub="bbbbbbbb-2222-2222-2222-222222222222",
+        site2, _, _ = self.sign_in_slate(sub="bbbbbbbb-2222-2222-2222-222222222222",
                                         email="evader1@example.org")
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(),
                                    headers={"Cookie": f"{disc2}; {site2}"},
@@ -354,7 +354,7 @@ class AntiBanEvasionTests(BaseHTTPTest):
 
         # 3. Evader uses new IP + new Discord + recreated account_id with SAME verified email -> BLOCKED!
         disc4 = self.link_discord(uid="100000000000000004", username="evader_email")
-        site4, _, _ = self.sign_in_raye(sub="cccccccc-3333-3333-3333-333333333333",
+        site4, _, _ = self.sign_in_slate(sub="cccccccc-3333-3333-3333-333333333333",
                                         email="ATTACKER@example.org")
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(),
                                    headers={"Cookie": f"{disc4}; {site4}"},
@@ -378,7 +378,7 @@ class AntiBanEvasionTests(BaseHTTPTest):
 
         # 5. After 30 days, IP hash expires and purge() scrubs ip_hash on ALL old rows (even approved)
         disc_ok = self.link_discord(uid="100000000000000009", username="good_user")
-        site_ok, _, _ = self.sign_in_raye(sub="dddddddd-4444-4444-4444-444444444444",
+        site_ok, _, _ = self.sign_in_slate(sub="dddddddd-4444-4444-4444-444444444444",
                                           email="good@example.org")
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(),
                                    headers={"Cookie": f"{disc_ok}; {site_ok}"},
@@ -397,15 +397,15 @@ class AntiBanEvasionTests(BaseHTTPTest):
         self.assertIsNone(self.app.join.store.get(ok_ref)["ip_hash"])
 
 
-class RayeOsTrustScoreTests(BaseHTTPTest):
+class SlateOsTrustScoreTests(BaseHTTPTest):
     def test_version_parsing_order(self):
         ordered = ["1.0~rc1", "1.0~rc3", "1.0", "1.0.2", "1.0.14", "1.0.24.1", "1.0.25", "1.0.26", "2.0"]
-        parsed = [team.parse_raye_version(v) for v in ordered]
+        parsed = [team.parse_slate_version(v) for v in ordered]
         self.assertEqual(parsed, sorted(parsed))
-        self.assertIsNone(team.parse_raye_version("not-a-version"))
+        self.assertIsNone(team.parse_slate_version("not-a-version"))
 
-    def test_raye_os_sync_awards_active_uptodate_and_capped_upgrades_without_double_counting(self):
-        # Create member via application WITHOUT raye_os first
+    def test_slate_os_sync_awards_active_uptodate_and_capped_upgrades_without_double_counting(self):
+        # Create member via application WITHOUT slate_os first
         bob_uuid = "00000000-0000-4000-8000-0000000000b0"
         self.add_test_member("bob_tester", "beta", discord_id="222",
                              email="bob@example.org", account_id=bob_uuid)
@@ -415,17 +415,17 @@ class RayeOsTrustScoreTests(BaseHTTPTest):
         now = int(self.clock())
 
         # Unauthorized call is stealth-rejected with 404 (bad token OR untrusted IP)
-        st, _, _ = self.request("POST", "/api/team/internal/raye-os",
+        st, _, _ = self.request("POST", "/api/team/internal/slate-os",
                                 body={"latest_version": "1.0.26", "items": []},
                                 ip="192.168.8.219")
         self.assertEqual(st, 404)
-        st, _, _ = self.request("POST", "/api/team/internal/raye-os", headers=hdrs,
+        st, _, _ = self.request("POST", "/api/team/internal/slate-os", headers=hdrs,
                                 body={"latest_version": "1.0.26", "items": []},
                                 ip="203.0.113.10")
         self.assertEqual(st, 404)
 
         # First sync: active PC on 1.0.24 (not up to date vs 1.0.26) -> +5 active only
-        st, _, body = self.request("POST", "/api/team/internal/raye-os", headers=hdrs,
+        st, _, body = self.request("POST", "/api/team/internal/slate-os", headers=hdrs,
                                    ip="192.168.8.219", body={
             "latest_version": "1.0.26",
             "items": [{"discord": "bob_tester", "devices": 1,
@@ -435,7 +435,7 @@ class RayeOsTrustScoreTests(BaseHTTPTest):
         self.assertEqual(self.app.team.member("bob_tester")["score"], base_score + 5)
 
         # Duplicate sync with same version -> 0 extra points
-        st, _, _ = self.request("POST", "/api/team/internal/raye-os", headers=hdrs,
+        st, _, _ = self.request("POST", "/api/team/internal/slate-os", headers=hdrs,
                                 ip="192.168.8.219", body={
             "latest_version": "1.0.26",
             "items": [{"discord": "bob_tester", "devices": 1,
@@ -444,7 +444,7 @@ class RayeOsTrustScoreTests(BaseHTTPTest):
         self.assertEqual(self.app.team.member("bob_tester")["score"], base_score + 5)
 
         # Upgrade 1 (1.0.24 -> 1.0.26, now up to date!) -> +5 up to date + +2 upgrade = +7
-        st, _, _ = self.request("POST", "/api/team/internal/raye-os", headers=hdrs,
+        st, _, _ = self.request("POST", "/api/team/internal/slate-os", headers=hdrs,
                                 ip="192.168.8.219", body={
             "latest_version": "1.0.26",
             "items": [{"discord": "bob_tester", "devices": 1,
@@ -453,7 +453,7 @@ class RayeOsTrustScoreTests(BaseHTTPTest):
         self.assertEqual(self.app.team.member("bob_tester")["score"], base_score + 12)
 
         # Downgrade (1.0.26 -> 1.0.25) -> 0 points
-        self.request("POST", "/api/team/internal/raye-os", headers=hdrs,
+        self.request("POST", "/api/team/internal/slate-os", headers=hdrs,
                      ip="192.168.8.219", body={
             "latest_version": "1.0.26",
             "items": [{"discord": "bob_tester", "devices": 1,
@@ -463,7 +463,7 @@ class RayeOsTrustScoreTests(BaseHTTPTest):
 
         # Upgrades 2, 3, and 4 -> +2, +2, then CAPPED at 3 upgrades (+0 on 4th!)
         for ver, expected_delta in [("1.0.27", 14), ("1.0.28", 16), ("1.0.29", 16)]:
-            self.request("POST", "/api/team/internal/raye-os", headers=hdrs,
+            self.request("POST", "/api/team/internal/slate-os", headers=hdrs,
                          ip="192.168.8.219", body={
                 "latest_version": ver,
                 "items": [{"discord": "bob_tester", "devices": 1,
@@ -473,17 +473,17 @@ class RayeOsTrustScoreTests(BaseHTTPTest):
 
         # Exposed in member() for Staff Panel
         info = self.app.team.member("bob_tester")
-        self.assertEqual(info["raye_os"]["version"], "1.0.29")
-        self.assertTrue(info["raye_os"]["active"])
-        self.assertTrue(info["raye_os"]["uptodate"])
+        self.assertEqual(info["slate_os"]["version"], "1.0.29")
+        self.assertTrue(info["slate_os"]["active"])
+        self.assertTrue(info["slate_os"]["uptodate"])
 
     def test_no_double_counting_between_start_score_and_continuous_sync(self):
         disc = self.link_discord(uid="777", username="carol_os")
         now = int(self.clock())
         carol_uuid = "00000000-0000-4000-8000-000000000c01"
-        site, _, _ = self.sign_in_raye(
+        site, _, _ = self.sign_in_slate(
             sub=carol_uuid, name="Carol", email="carol@example.org",
-            raye_os={"devices": 1, "last_seen": now - 600, "version": "1.0.26"},
+            slate_os={"devices": 1, "last_seen": now - 600, "version": "1.0.26"},
         )
         st, _, body = self.request("POST", "/api/join", body=self.join_payload(),
                                    headers={"Cookie": f"{disc}; {site}"})
@@ -492,10 +492,10 @@ class RayeOsTrustScoreTests(BaseHTTPTest):
         self.app.staff.act(ref, "accepted", "owner")
         start = self.app.team.member("carol_os")["score"]
         # Continuous sync with the same active up-to-date 1.0.26 MUST add 0 points!
-        self.app.team.record_raye_os("carol_os", 1, now - 60, "1.0.26", latest_version="1.0.26")
+        self.app.team.record_slate_os("carol_os", 1, now - 60, "1.0.26", latest_version="1.0.26")
         self.assertEqual(self.app.team.member("carol_os")["score"], start)
         # Real upgrade to 1.0.27 adds +2!
-        self.app.team.record_raye_os("carol_os", 1, now, "1.0.27", latest_version="1.0.27")
+        self.app.team.record_slate_os("carol_os", 1, now, "1.0.27", latest_version="1.0.27")
         self.assertEqual(self.app.team.member("carol_os")["score"], start + 2)
 
 
@@ -564,12 +564,12 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
         self.assertIn(b"old@example.org", html)
         self.assertIn(b"screen=signup", html)
         link_cookie = [c.split(";", 1)[0] for c in h.get_all("Set-Cookie")
-                       if c.startswith("raye_link_token=")][0]
+                       if c.startswith("slate_link_token=")][0]
         # Second GET still valid!
         self.assertIsNotNone(self.app.team.check_link_token(tok))
 
         # Member signs in with an account already belonging to member_two -> 409 Conflict!
-        taken_cookie, _, _ = self.sign_in_raye(sub=taken_uuid, name="Two",
+        taken_cookie, _, _ = self.sign_in_slate(sub=taken_uuid, name="Two",
                                                email="two@example.org", ret="/api/team/link-account")
         st, _, html = self.request("POST", "/api/team/link-account",
                                    form={"action": "confirm"},
@@ -579,8 +579,8 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
         # Token still valid so member_one can switch to their own account!
         self.assertIsNotNone(self.app.team.check_link_token(tok))
 
-        # Member signs in with their own Raye Account under a DIFFERENT email -> confirm screen shows both emails
-        diff_cookie, _, _ = self.sign_in_raye(sub=one_uuid, name="Member One",
+        # Member signs in with their own Slate Account under a DIFFERENT email -> confirm screen shows both emails
+        diff_cookie, _, _ = self.sign_in_slate(sub=one_uuid, name="Member One",
                                               email="different.new@example.org",
                                               ret="/api/team/link-account")
         st, _, html = self.request("GET", "/api/team/link-account",
@@ -614,7 +614,7 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
         smtp_env = Path(self.tmp) / "smtp.env"
         smtp_env.write_text("SMTP_HOST=127.0.0.1\nSMTP_PORT=25\nSMTP_USER=u\nSMTP_PASSWORD=p\n")
         cfg_mail = make_config(self.tmp, smtp_env_paths=(str(smtp_env),),
-                               site_url="https://www.rayelinux.com")
+                               site_url="https://www.slateos.invalid")
         sent = []
         import unittest.mock
         with unittest.mock.patch.object(team_mail, "send", side_effect=lambda s, msg, to, *a: sent.append(to)):
@@ -668,7 +668,7 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
         smtp_env = Path(self.tmp) / "smtp.env"
         smtp_env.write_text("SMTP_HOST=127.0.0.1\nSMTP_PORT=25\nSMTP_USER=u\nSMTP_PASSWORD=p\n")
         cfg_mail = make_config(self.tmp, smtp_env_paths=(str(smtp_env),),
-                               site_url="https://www.rayelinux.com")
+                               site_url="https://www.slateos.invalid")
         sent_msgs = []
         import unittest.mock
         with unittest.mock.patch.object(team_mail, "send", side_effect=lambda s, msg, to, *a: sent_msgs.append((to, msg))):
@@ -716,7 +716,7 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
 
 
 class JoinFrontendAssetsTests(unittest.TestCase):
-    def test_built_join_pages_and_js_have_raye_account_flow(self):
+    def test_built_join_pages_and_js_have_slate_account_flow(self):
         repo = Path(__file__).resolve().parents[2]
         for rel in ("rejoindre/beta-privee/index.html", "en/join/beta/index.html",
                     "rejoindre/developpement/index.html", "en/join/developer/index.html"):

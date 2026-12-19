@@ -9,18 +9,18 @@ from unittest.mock import AsyncMock, MagicMock, Mock
 
 import pytest
 
-from raye_site import discord_ai as ai, discord_gateway as gateway
-from raye_site.config import DiscordAIConfig
+from slate_site import discord_ai as ai, discord_gateway as gateway
+from slate_site.config import DiscordAIConfig
 
 
 def test_settings_match_production_and_reject_public_ollama():
     config = DiscordAIConfig.from_env({})
     assert config.ollama_url == "http://127.0.0.1:11434"
-    assert config.model == "TechorayeAI:latest"
+    assert config.model == "SlateAI:latest"
     assert config.help_channels == {1570839286687727711, 1570841908136120407, 1570839287728050206}
     assert config.owner_id == 1404671427960897609
     with pytest.raises(ValueError, match="local network"):
-        DiscordAIConfig.from_env({"RAYE_AI_OLLAMA_URL": "http://8.8.8.8:11434"})
+        DiscordAIConfig.from_env({"SLATE_AI_OLLAMA_URL": "http://8.8.8.8:11434"})
 
 
 @pytest.fixture
@@ -30,7 +30,7 @@ def discord_runtime(tmp_path, monkeypatch):
     (credential_dir / "discord-bot-token").write_text("test-discord-token\n")
     monkeypatch.setenv("CREDENTIALS_DIRECTORY", str(credential_dir))
     for name in ("OLLAMA_URL", "OLLAMA_MODEL", "HELP_CHANNELS", "OWNER_ID"):
-        monkeypatch.delenv("RAYE_AI_" + name, raising=False)
+        monkeypatch.delenv("SLATE_AI_" + name, raising=False)
 
     class Thread(SimpleNamespace):
         pass
@@ -55,7 +55,7 @@ def discord_runtime(tmp_path, monkeypatch):
     session.post = MagicMock()
     response = session.post.return_value.__aenter__.return_value
     response.status = 200
-    response.json = AsyncMock(return_value={"done": True, "message": {"content": "Ouvre Raye Update."}})
+    response.json = AsyncMock(return_value={"done": True, "message": {"content": "Ouvre Slate Update."}})
 
     monkeypatch.setitem(sys.modules, "discord", SimpleNamespace(
         Intents=SimpleNamespace(none=SimpleNamespace),
@@ -98,7 +98,7 @@ def test_gateway_starts_without_claude_credentials_and_posts_only_to_ollama(disc
     runtime.client.start = start
     asyncio.run(gateway.run())
     question.reply.assert_awaited_once_with(
-        embed=SimpleNamespace(description="Ouvre Raye Update.",
+        embed=SimpleNamespace(description="Ouvre Slate Update.",
                               footer={"text": "AI-generated. AI can make mistakes."}),
         allowed_mentions="none", mention_author=False,
     )
@@ -106,20 +106,20 @@ def test_gateway_starts_without_claude_credentials_and_posts_only_to_ollama(disc
     args, kwargs = runtime.session.post.call_args
     assert args == ("http://127.0.0.1:11434/api/chat",)
     assert kwargs["allow_redirects"] is False
-    assert kwargs["json"]["model"] == "TechorayeAI:latest"
+    assert kwargs["json"]["model"] == "SlateAI:latest"
 
 
 def test_outage_alerts_owner_once_until_ollama_recovers(discord_runtime):
     runtime = discord_runtime
     runtime.response.json.side_effect = [
-        TimeoutError, TimeoutError, {"done": True, "message": {"content": "Utilise Raye Update."}}, TimeoutError,
+        TimeoutError, TimeoutError, {"done": True, "message": {"content": "Utilise Slate Update."}}, TimeoutError,
     ]
 
     async def start(token):
         for member in range(4):
             question = message(member)
             await runtime.client.on_message(question)
-            expected = "Utilise Raye Update." if member == 2 else ai.UNAVAILABLE
+            expected = "Utilise Slate Update." if member == 2 else ai.UNAVAILABLE
             question.reply.assert_awaited_once_with(
                 embed=SimpleNamespace(description=expected,
                                   footer={"text": "AI-generated. AI can make mistakes."}),
@@ -198,7 +198,7 @@ def test_model_only_handles_one_request_at_a_time(discord_runtime):
             if counter == 1:
                 first_started.set()
                 await release_first.wait()
-            return {"done": True, "message": {"content": "Ouvre Raye Update."}}
+            return {"done": True, "message": {"content": "Ouvre Slate Update."}}
 
         runtime.response.json.side_effect = respond
         first = asyncio.create_task(runtime.client.on_message(message(1)))
@@ -218,9 +218,9 @@ def test_model_only_handles_one_request_at_a_time(discord_runtime):
 
 def test_service_uses_only_bot_credential():
     deploy = Path(__file__).resolve().parents[2] / "deploy"
-    unit = (deploy / "systemd" / "raye-discord-ai.service").read_text()
+    unit = (deploy / "systemd" / "slate-discord-ai.service").read_text()
     assert [line for line in unit.splitlines() if line.startswith("LoadCredential=")] == [
-        "LoadCredential=discord-bot-token:/etc/raye-site/discord-bot-token",
+        "LoadCredential=discord-bot-token:/etc/slate-site/discord-bot-token",
         "LoadCredential=virustotal-api-key",    # no path: optional, from /etc/credstore
     ]
     assert "LoadCredentialEncrypted=anthropic-api-key" in unit.splitlines()
@@ -238,7 +238,7 @@ def test_new_member_can_keep_using_assistant(discord_runtime):
             question.author.created_at = datetime.now(timezone.utc) - timedelta(minutes=5)
             await runtime.client.on_message(question)
             assert question.reply.await_args.kwargs["embed"] == SimpleNamespace(
-                description="Ouvre Raye Update.",
+                description="Ouvre Slate Update.",
                 footer={"text": "AI-generated. AI can make mistakes."},
             )
 
@@ -251,18 +251,18 @@ def test_gateway_supplies_official_website_excerpts(discord_runtime):
     runtime = discord_runtime
 
     async def start(token):
-        await runtime.client.on_message(message(content="What is the difference between the two Raye desktops?"))
+        await runtime.client.on_message(message(content="What is the difference between the two Slate desktops?"))
 
     runtime.client.start = start
     asyncio.run(gateway.run())
     messages = runtime.session.post.call_args.kwargs["json"]["messages"]
-    assert "https://rayelinux.com/" in messages[0]["content"]
-    assert "Official Raye Linux website excerpts" in messages[0]["content"]
-    assert "https://rayelinux.comNone" not in messages[0]["content"]
+    assert "https://slateos.invalid/" in messages[0]["content"]
+    assert "Official SlateOS website excerpts" in messages[0]["content"]
+    assert "https://slateos.invalidNone" not in messages[0]["content"]
 
 
 def link_watch(monkeypatch, results):
-    from raye_site import link_scan
+    from slate_site import link_scan
     scanner = SimpleNamespace(check_message=AsyncMock(return_value=results))
     monkeypatch.setattr(link_scan, "from_env",
                         lambda env, config: link_scan.LinkWatch(scanner, 555))
@@ -270,7 +270,7 @@ def link_watch(monkeypatch, results):
 
 
 def test_link_check_runs_beside_the_assistant_and_removes_a_dangerous_link(discord_runtime, monkeypatch):
-    from raye_site import link_scan
+    from slate_site import link_scan
     runtime = discord_runtime
     scanner = link_watch(monkeypatch, [link_scan.Result(
         "https://evil.example/x", "dangerous", ("found", "dangerous", {"malicious": 4}), ("dangerous", "phish"))])
@@ -304,7 +304,7 @@ def test_link_check_ignores_allowlisted_links_and_bots(discord_runtime, monkeypa
     bot.author.bot = True
 
     async def start(token):
-        await runtime.client.on_message(message(content="Voir https://rayelinux.com/download"))
+        await runtime.client.on_message(message(content="Voir https://slateos.invalid/download"))
         await runtime.client.on_message(bot)
         await asyncio.sleep(0)
 
@@ -338,7 +338,7 @@ def test_edited_message_with_a_new_link_is_checked(discord_runtime, monkeypatch)
 
 def test_link_check_is_off_without_a_staff_channel(discord_runtime, monkeypatch):
     runtime = discord_runtime
-    monkeypatch.delenv("RAYE_LINKSCAN_STAFF_CHANNEL", raising=False)
+    monkeypatch.delenv("SLATE_LINKSCAN_STAFF_CHANNEL", raising=False)
     question = message(content="Pilote AMD ? https://evil.example/x")
     question.delete = AsyncMock()
 
@@ -353,7 +353,7 @@ def test_link_check_is_off_without_a_staff_channel(discord_runtime, monkeypatch)
 
 
 def test_a_member_flooding_links_is_reported_once_not_scanned(discord_runtime, monkeypatch):
-    from raye_site import link_scan
+    from slate_site import link_scan
     runtime = discord_runtime
     scanner = link_watch(monkeypatch, [link_scan.Result("https://a.example/", "clean")])
     staff = SimpleNamespace(send=AsyncMock())
@@ -439,7 +439,7 @@ def test_mention_alone_on_a_reply_answers_about_the_replied_message(discord_runt
     user = json.loads(sent_to_model(runtime)[1]["content"])
     assert user["replied_message"] == "My ISO will not boot on my laptop"
     assert user["question"]
-    assert question.reply.await_args.kwargs["embed"].description == "Ouvre Raye Update."
+    assert question.reply.await_args.kwargs["embed"].description == "Ouvre Slate Update."
 
 
 def test_text_with_the_reply_keeps_the_replied_message_as_context(discord_runtime):
@@ -519,8 +519,8 @@ def test_images_never_go_to_claude(discord_runtime, tmp_path, monkeypatch):
 
 def test_team_channel_defaults_to_the_team_chat_and_is_parsed_from_env():
     assert DiscordAIConfig.from_env({}).team_channels == {1570839269507866664}
-    assert DiscordAIConfig.from_env({"RAYE_AI_TEAM_CHANNELS": ""}).team_channels == frozenset()
-    config = DiscordAIConfig.from_env({"RAYE_AI_TEAM_CHANNELS": "11, 22"})
+    assert DiscordAIConfig.from_env({"SLATE_AI_TEAM_CHANNELS": ""}).team_channels == frozenset()
+    config = DiscordAIConfig.from_env({"SLATE_AI_TEAM_CHANNELS": "11, 22"})
     assert config.team_channels == {11, 22}
     with pytest.raises(ValueError):
-        DiscordAIConfig.from_env({"RAYE_AI_TEAM_CHANNELS": "0"})
+        DiscordAIConfig.from_env({"SLATE_AI_TEAM_CHANNELS": "0"})

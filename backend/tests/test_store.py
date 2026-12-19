@@ -2,9 +2,9 @@ import os
 import sqlite3
 import unittest
 
-from raye_site import store as st
-from raye_site.store import Store
-from raye_site.tokens import hash_token
+from slate_site import store as st
+from slate_site.store import Store
+from slate_site.tokens import hash_token
 
 from helpers import Clock, TempDir
 

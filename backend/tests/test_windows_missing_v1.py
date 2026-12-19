@@ -34,13 +34,13 @@ class WindowsMissingTests(unittest.TestCase):
         self.assertTrue(section("en/windows-programs"))
         self.assertTrue(section("programmes-windows"))
 
-    def test_direct3d_to_vulkan_is_said_to_be_in_raye(self):
+    def test_direct3d_to_vulkan_is_said_to_be_in_slate(self):
         en, fr = section("en/windows-programs"), section("programmes-windows")
         self.assertNotIn("I haven't started a single game", en)
-        self.assertNotIn("not in Raye today", en)
+        self.assertNotIn("not in Slate today", en)
         self.assertIn("DXVK", en)
         self.assertIn("DXVK", fr)
-        self.assertNotIn("ne sont pas dans Raye aujourd'hui", fr)
+        self.assertNotIn("ne sont pas dans Slate aujourd'hui", fr)
 
     def test_fonts_are_said_to_stand_in_not_to_be_missing(self):
         en, fr = section("en/windows-programs"), section("programmes-windows")

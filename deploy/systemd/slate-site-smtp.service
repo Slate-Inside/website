@@ -1,0 +1,6 @@
+[Unit]
+Description=Reload SMTP settings of the slateos.invalid backend
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl try-restart slate-site.service

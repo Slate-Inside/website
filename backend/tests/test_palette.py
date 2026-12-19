@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The site wears the Raye Night of the desktop: neutral greys, the violet
+"""The site wears the Slate Night of the desktop: neutral greys, the violet
 only on buttons and links, no magenta."""
 import os
 import re
@@ -17,10 +17,10 @@ def var(name):
 
 
 class Palette(unittest.TestCase):
-    def test_tokens_match_raye_night(self):
-        self.assertEqual(var("bg-base"), "#141318")
-        self.assertEqual(var("text-primary"), "#F1F0F4")
-        self.assertEqual(var("text-secondary"), "#B5B3BC")
+    def test_tokens_match_slate_night(self):
+        self.assertEqual(var("bg-base"), "#131414")
+        self.assertEqual(var("text-primary"), "#F0F1F1")
+        self.assertEqual(var("text-secondary"), "#B4B4B5")
 
     def test_old_greys_are_gone(self):
         for root, _dirs, files in os.walk(SITE):

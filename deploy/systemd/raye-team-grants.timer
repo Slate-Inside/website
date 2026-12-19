@@ -1,9 +1,0 @@
-[Unit]
-Description=Raye Team access every three minutes
-
-[Timer]
-OnBootSec=2min
-OnUnitActiveSec=3min
-
-[Install]
-WantedBy=timers.target

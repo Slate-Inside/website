@@ -3,7 +3,7 @@ import test from "node:test";
 import { parseDiscordCounts } from "../src/lib/discord.ts";
 
 test("reads member and online counts from the invite payload", () => {
-  const payload = { guild: { name: "Raye Linux" }, approximate_member_count: 330, approximate_presence_count: 95 };
+  const payload = { guild: { name: "SlateOS" }, approximate_member_count: 330, approximate_presence_count: 95 };
   assert.deepEqual(parseDiscordCounts(payload), { members: 330, online: 95 });
 });
 

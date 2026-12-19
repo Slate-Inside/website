@@ -13,11 +13,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div className="footer-brand">
             <Brand locale={locale} label={t.home} />
             <p>{t.footer.tagline}</p>
-            <a href="mailto:bonjour@rayelinux.com">{t.footer.contact}</a>
+            <a href="mailto:bonjour@slateos.invalid">{t.footer.contact}</a>
             <div className="footer-social">
               {[
                 { href: externalLinks.github, label: "GitHub", icon: <GithubIcon size={19} /> },
-                { href: externalLinks.community, label: "Raye Community", icon: <MessagesSquare size={19} aria-hidden="true" />, sameTab: true },
+                { href: externalLinks.community, label: "Slate Community", icon: <MessagesSquare size={19} aria-hidden="true" />, sameTab: true },
                 { href: externalLinks.discord, label: "Discord", icon: <DiscordIcon size={19} /> },
                 { href: externalLinks.youtube, label: "YouTube", icon: <YoutubeIcon size={19} /> },
                 { href: externalLinks.tiktok, label: "TikTok", icon: <TiktokIcon size={18} /> },
@@ -52,7 +52,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="footer-bottom">
-          <p>© 2026 Raye Linux</p>
+          <p>© 2026 SlateOS</p>
           <div>
             {t.footer.legal.map((link) => (
               <a key={link.page} href={pageHref(link.page, locale)}>{link.label}</a>

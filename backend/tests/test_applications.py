@@ -12,9 +12,9 @@ import unittest
 import urllib.error
 import urllib.parse
 
-from raye_site import applications as apps
-from raye_site import server as srv
-from raye_site.store import Store
+from slate_site import applications as apps
+from slate_site import server as srv
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 
@@ -24,7 +24,7 @@ HOOK = "https://discord.com/api/webhooks/123456789012345678/" + "S" * 68
 def good(**over):
     fields = {"role": "beta", "lang": "en", "email": "Ana@Example.org", "discord": "@ana.tests",
               "languages": "English, French", "skills": "I test software on two laptops.",
-              "why": "I have used Raye since the first beta and I want to help find bugs.",
+              "why": "I have used Slate since the first beta and I want to help find bugs.",
               "github": "ana-tests", "links": "https://github.com/ana/tests", "consent": True,
               "verify_consent": True}
     fields.update(over)

@@ -4,9 +4,9 @@ import threading
 import unittest
 import urllib.parse
 
-from raye_site import server as srv
-from raye_site.ratelimit import RateLimiter
-from raye_site.store import Store
+from slate_site import server as srv
+from slate_site.ratelimit import RateLimiter
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 
@@ -325,7 +325,7 @@ class ServerTests(unittest.TestCase):
         self.assertNotIn("Python", r.getheader("Server") or "")
 
     def test_tokens_never_logged(self):
-        with self.assertLogs("raye_site.server", level="INFO") as logs:
+        with self.assertLogs("slate_site.server", level="INFO") as logs:
             self.request("GET", "/api/confirm?t=SECRETTOKENVALUE")
         joined = "\n".join(logs.output)
         self.assertIn("/api/confirm", joined)

@@ -15,7 +15,7 @@ export function LanguageLink({ locale, label }: { locale: Locale; label: string 
   const href = docTwin ?? localizedRoute?.[other] ?? (legacyLanguages as Record<string, string>)[normalizedPath] ?? locales[other].home;
 
   const rememberLanguage = () => {
-    try { localStorage.setItem("raye-lang", other); } catch {}
+    try { localStorage.setItem("slate-lang", other); } catch {}
   };
 
   return (

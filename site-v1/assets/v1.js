@@ -1,4 +1,4 @@
-// rayelinux.com, V1 pages: the "Join the team" form and the live numbers of
+// slateos.invalid, V1 pages: the "Join the team" form and the live numbers of
 // the Community page. Both talk to our own server only (/api/join,
 // /api/community); nothing is loaded from elsewhere. Without this script the
 // form still works (a plain POST answered by a page) and the Community page

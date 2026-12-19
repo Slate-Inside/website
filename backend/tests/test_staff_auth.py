@@ -1,4 +1,4 @@
-"""Signing in to the Raye Team panel with the Raye account (staff_auth.py)."""
+"""Signing in to the Slate Team panel with the Slate account (staff_auth.py)."""
 
 import base64
 import json
@@ -6,7 +6,7 @@ import unittest
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from raye_site import staff_auth as sa
+from slate_site import staff_auth as sa
 
 from helpers import Clock
 
@@ -51,7 +51,7 @@ class StaffAuthTests(unittest.TestCase):
         self.assertIsNone(self.auth.session(token))
 
     def test_a_session_survives_a_restart_when_kept_in_the_database(self):
-        from raye_site.applications import Store
+        from slate_site.applications import Store
         from helpers import TempDir
         with TempDir() as tmp:
             store = Store(tmp + "/site.db", self.clock)
@@ -63,9 +63,9 @@ class StaffAuthTests(unittest.TestCase):
             self.assertIsNone(again.session(token))
 
     def test_wrong_audience_state_expiry_or_key_are_refused(self):
-        self.assertIsNone(self.auth.check(self.ticket(aud="raye-community"), self.state))
+        self.assertIsNone(self.auth.check(self.ticket(aud="slate-community"), self.state))
         self.assertIsNone(self.auth.check(self.ticket(), "o" * 24))
-        self.assertIsNone(self.auth.check(self.ticket(prefix="raye-community-ticket-v1."), self.state))
+        self.assertIsNone(self.auth.check(self.ticket(prefix="slate-community-ticket-v1."), self.state))
         self.assertIsNone(self.auth.check(self.ticket(exp=int(self.clock()) - 1), self.state))
         other = sa.StaffAuth(Ed25519PrivateKey.generate().public_key(), clock=self.clock)
         self.assertIsNone(other.check(self.ticket(), self.state))

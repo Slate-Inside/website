@@ -2,7 +2,7 @@
 """Runs the rate-limit key map through a real nginx (the one installed on
 the server) and compares it with ipaddress for thousands of IPv6 forms.
 
-    python3 tests/nginx_limitkey_check.py path/to/raye-site-limitkey.conf
+    python3 tests/nginx_limitkey_check.py path/to/slate-site-limitkey.conf
 """
 
 import http.client
@@ -28,7 +28,7 @@ http {{
         listen 127.0.0.1:{port};
         set_real_ip_from 127.0.0.1;
         real_ip_header X-Forwarded-For;
-        location / {{ return 200 "$raye_limit_key"; }}
+        location / {{ return 200 "$slate_limit_key"; }}
     }}
 }}
 """

@@ -1,6 +1,6 @@
 # Public team directory API
 
-The Team pages read the official public directory from `https://rayelinux.com/api/team/public`. The server-side endpoint is configured with `TEAM_API_URL` in `.env.example`; the application uses the official URL by default and permits an environment override for testing or future API changes. The endpoint value is never sent to the browser.
+The Team pages read the official public directory from `https://slateos.invalid/api/team/public`. The server-side endpoint is configured with `TEAM_API_URL` in `.env.example`; the application uses the official URL by default and permits an environment override for testing or future API changes. The endpoint value is never sent to the browser.
 
 ## Response contract
 
@@ -32,7 +32,7 @@ Example using the published response format:
           "name": "hesaboat",
           "avatar": "/api/team/avatar/554847371561926667.png",
           "roles": ["developers", "translators"],
-          "role_names": ["Raye Developer", "Translator"]
+          "role_names": ["Slate Developer", "Translator"]
         }
       ]
     }

@@ -31,7 +31,7 @@ SHOTS_SRC = os.path.join(REPO, "shots")
 SHOT_FILE = re.compile(r"^[a-z0-9-]+-(fr|en)-(1600|800)\.(webp|jpg)$")
 NBSP = " "
 # copied as they are from the coming-soon site's assets
-SHARED_ASSETS = ("support.js", "site.css", "app.js", "favicon.svg", "raye-mark.svg", "raye-eye.svg")
+SHARED_ASSETS = ("support.js", "site.css", "app.js", "favicon.svg", "slate-mark.svg", "slate-eye.svg")
 
 
 class Site:
@@ -93,7 +93,7 @@ class Site:
 <title>{title}</title>
 <meta name="description" content="{html.escape(description)}">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#141318">
+<meta name="theme-color" content="#131414">
 <link rel="canonical" href="{url}{here}">
 <link rel="alternate" hreflang="{lang}" href="{url}{here}">
 <link rel="alternate" hreflang="{other}" href="{url}{there}">
@@ -102,7 +102,7 @@ class Site:
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/v1.css">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Raye Linux">
+<meta property="og:site_name" content="SlateOS">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:url" content="{url}{here}">
@@ -133,7 +133,7 @@ class Site:
         return f"""<header class="topbar">
 <div class="topbar-in">
 <a class="brand" href="{self.path('home', lang)}" aria-label="{ui['brand_label']}">
-<img src="/assets/raye-mark.svg" alt="" width="28" height="28"><span>Raye Linux</span></a>
+<img src="/assets/slate-mark.svg" alt="" width="28" height="28"><span>SlateOS</span></a>
 <nav class="nav" aria-label="{ui['nav_label']}">
 <ul>
 {links}
@@ -159,7 +159,7 @@ class Site:
 <div class="wrap">
 <div class="footer-cols">
 <div class="footer-brand">
-<img src="/assets/raye-mark.svg" alt="" width="28" height="28">
+<img src="/assets/slate-mark.svg" alt="" width="28" height="28">
 <p>{ui['rights']}<br><a href="mailto:{ui['mail']}">{ui['mail']}</a></p>
 <p><a class="btn btn-quiet btn-small" href="{self.b.DISCORD}" rel="noopener">Discord</a></p>
 </div>
@@ -288,7 +288,7 @@ class Site:
         if kind == "note":
             paras = "\n".join(f"<p>{self.t(x, lang)}</p>" for x in b[2])
             return (f'<div class="author-note v1-note">\n<h2 id="note">{b[1][lang]}</h2>\n'
-                    f'{paras}\n<p class="signature">techoraye</p>\n</div>')
+                    f'{paras}\n<p class="signature">SlateOS</p>\n</div>')
         raise ValueError(f"unknown block {kind}")
 
     def pair(self, b, lang):
@@ -349,7 +349,7 @@ class Site:
     def content_page(self, lang, key):
         c = V.CONTENT[key]
         h1 = self.t(c["h1"], lang)
-        title = f"{re.sub('<[^>]+>', '', h1)} · Raye Linux"
+        title = f"{re.sub('<[^>]+>', '', h1)} · SlateOS"
         main = f"""<header class="page-head">
 <p class="eyebrow">{c['eyebrow'][lang]}</p>
 <h1>{h1}</h1>
@@ -472,7 +472,7 @@ def lang_js():
   var target = MAP[window.location.pathname];
   if (!target) return;
   var choice = null;
-  try {{ choice = window.localStorage.getItem("raye-lang"); }} catch (e) {{ /* storage off */ }}
+  try {{ choice = window.localStorage.getItem("slate-lang"); }} catch (e) {{ /* storage off */ }}
   if (choice === "fr") return;
   if (choice !== "en") {{
     var langs = navigator.languages && navigator.languages.length

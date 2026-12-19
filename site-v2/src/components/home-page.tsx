@@ -33,7 +33,7 @@ const features = [
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = messages[locale];
-  const notInRayeHref = locale === "en" ? "/en/docs/not-in-raye/" : "/docs/pas-dans-raye/";
+  const notInSlateHref = locale === "en" ? "/en/docs/not-in-slate/" : "/docs/pas-dans-slate/";
   const installDocHref = locale === "en" ? "/en/docs/installing/" : "/docs/installer/";
 
   return (
@@ -75,8 +75,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         <figure className="hero-shot">
           <div className="screenshot-frame">
             <div className="hero-shot-bar" aria-hidden="true">
-              <Image src="/assets/raye-mark.svg" alt="" width={18} height={18} />
-              <span>Raye Linux</span>
+              <Image src="/assets/slate-mark.svg" alt="" width={18} height={18} />
+              <span>SlateOS</span>
             </div>
             <Image
               className="desktop-image"
@@ -160,7 +160,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="fit-footer">
-            <a className="card-link" href={notInRayeHref}>
+            <a className="card-link" href={notInSlateHref}>
               {t.fit.docsLink}
               <ArrowRight size={15} aria-hidden="true" />
             </a>
@@ -199,7 +199,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 
       <section className="partners-section container" aria-labelledby="partners-title">
         <div className="partners-band">
-          <Image className="partner-logo" src="/assets/raye-security-256.webp" alt={t.partners.logoAlt} width={64} height={64} />
+          <Image className="partner-logo" src="/assets/slate-security-256.webp" alt={t.partners.logoAlt} width={64} height={64} />
           <div className="partners-band-copy">
             <h2 id="partners-title">{t.partners.title}</h2>
             <p>{t.partners.body}</p>

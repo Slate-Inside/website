@@ -1,16 +1,16 @@
 {
   "release": "2.0",
-  "title": "Raye Linux 2.0",
+  "title": "SlateOS 2.0",
   "date": "2026-12-13",
-  "iso": "raye-2.0-amd64.iso",
+  "iso": "slate-2.0-amd64.iso",
   "size": 3208640512,
   "sha256": "1937717b3ae4cb704fc46309473274526ade88b0c1167e4a4f468e03dbc704a0",
   "urls": {
-    "r2": "https://dl.rayelinux.com/iso/2.0/raye-2.0-amd64.iso",
-    "r2_folder": "https://dl.rayelinux.com/iso/2.0/",
-    "github": "https://github.com/Raye-Linux/iso/releases/tag/v2.0",
-    "github_download": "https://github.com/Raye-Linux/iso/releases/download/v2.0/",
-    "issues": "https://github.com/Raye-Linux/iso/issues"
+    "r2": "https://dl.slateos.invalid/iso/2.0/slate-2.0-amd64.iso",
+    "r2_folder": "https://dl.slateos.invalid/iso/2.0/",
+    "github": "https://github.com/Slate-Inside/iso/releases/tag/v2.0",
+    "github_download": "https://github.com/Slate-Inside/iso/releases/download/v2.0/",
+    "issues": "https://github.com/Slate-Inside/iso/issues"
   },
   "parts": []
 }

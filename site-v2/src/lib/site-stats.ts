@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises";
 import { z } from "zod";
 
-// Written every 5 minutes by the lab (site-stats.py): finished ISO downloads and PCs seen by Raye Update.
-const STATS_URL = "https://rayelinux.com/stats.json";
+// Written every 5 minutes by the lab (site-stats.py): finished ISO downloads and PCs seen by Slate Update.
+const STATS_URL = "https://slateos.invalid/stats.json";
 // The same file, on infra-01's disk (site-stats.py installs it there). Read on every visit: the page used to
 // keep the numbers of its build, because the sandboxed service cannot write the cache that refreshes it.
-const STATS_FILE = process.env.RAYE_STATS_FILE ?? "/srv/www/rayelinux/stats.json";
+const STATS_FILE = process.env.SLATE_STATS_FILE ?? "/srv/www/slateos/stats.json";
 const REVALIDATE_SECONDS = 600;
 const TIMEOUT_MS = 3000;
 const MAX_COUNT = 100_000_000;
@@ -30,7 +30,7 @@ export async function getSiteStats(): Promise<SiteStats | null> {
   }
   try {
     const response = await fetch(STATS_URL, {
-      headers: { Accept: "application/json", "User-Agent": "rayelinux.com" },
+      headers: { Accept: "application/json", "User-Agent": "slateos.invalid" },
       next: { revalidate: REVALIDATE_SECONDS },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

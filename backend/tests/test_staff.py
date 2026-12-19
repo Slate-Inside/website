@@ -9,10 +9,10 @@ import sqlite3
 import threading
 import unittest
 
-from raye_site import applications as apps
-from raye_site import server as srv
-from raye_site import staff as st
-from raye_site.store import Store
+from slate_site import applications as apps
+from slate_site import server as srv
+from slate_site import staff as st
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 from test_applications import FakeOpener, good
@@ -137,7 +137,7 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(r.status, 404)                       # wrong token
         ok = dict(token="i" * 40, name="", ip="127.0.0.1")
         r, j = self.call("POST", "/api/team/internal/discord", body, **ok)
-        self.assertEqual((r.status, j["view"]["description"]), (200, "You are not in the Raye Team."))
+        self.assertEqual((r.status, j["view"]["description"]), (200, "You are not in the Slate Team."))
         r, _ = self.call("POST", "/api/team/internal/discord", {"action": "boom", "discord_id": "1"}, **ok)
         self.assertEqual(r.status, 400)
 

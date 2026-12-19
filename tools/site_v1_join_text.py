@@ -4,12 +4,12 @@ French and English side by side, as in site_v1_text.py, which merges the
 PAGES below into its own.
 
 The role keys ("beta", "public-beta", ...) are the ones the backend
-accepts (backend/raye_site/applications.py, DISCORD_ROLES); a test checks
+accepts (backend/slate_site/applications.py, DISCORD_ROLES); a test checks
 that both lists agree. Nothing here promises what is not built: applications
-require a verified Raye account (Discord is optional, but to be accepted a person
-needs a linked Discord or a Raye Community account), the testing
-roles' update channels unlock from the badge the team adds to the Raye
-account, and every application is read by a person of the Raye Team."""
+require a verified Slate account (Discord is optional, but to be accepted a person
+needs a linked Discord or a Slate Community account), the testing
+roles' update channels unlock from the badge the team adds to the Slate
+account, and every application is read by a person of the Slate Team."""
 
 
 def L(fr, en):
@@ -54,14 +54,14 @@ PAGES = {
 }
 
 TEAM = {
-    "description": L("Les personnes qui développent, traduisent, testent et font vivre Raye Linux.",
-                     "Meet the people who develop, translate, test and contribute to Raye Linux."),
+    "description": L("Les personnes qui développent, traduisent, testent et font vivre SlateOS.",
+                     "Meet the people who develop, translate, test and contribute to SlateOS."),
     "link": L("Voir les membres de l'équipe", "Meet the team"),
     "loading": L("Chargement de la liste des membres…", "Loading team members…"),
     "empty": L("Il n'y a encore aucun membre à afficher.", "There are no members to show yet."),
     "unavailable": L("La liste des membres est indisponible.", "The team list is unavailable."),
     "groups": {
-        "team": L("Raye Team", "Raye Team"),
+        "team": L("Slate Team", "Slate Team"),
         "moderators": L("Modération", "Moderators"),
         "developers": L("Développement", "Developers"),
         "translators": L("Traduction", "Translators"),
@@ -74,26 +74,26 @@ TEAM = {
 
 JOIN = {
     "eyebrow": L("Rejoindre l'équipe", "Join the team"),
-    "h1": L("Aidez à faire Raye.", "Help make Raye."),
-    "lede": L("Raye est fait par une seule personne, avec l'aide de sa communauté. Si vous "
+    "h1": L("Aidez à faire Slate.", "Help make Slate."),
+    "lede": L("Slate est fait par une seule personne, avec l'aide de sa communauté. Si vous "
               "voulez tester, traduire, modérer, coder ou dessiner, choisissez un rôle, lisez ce "
               "qu'il demande, puis envoyez une courte candidature.",
-              "Raye is made by one person, with help from its community. If you want to test, "
+              "Slate is made by one person, with help from its community. If you want to test, "
               "translate, moderate, write code or draw, pick a role, read what it asks for, "
               "then send a short application."),
-    "description": L("Les rôles ouverts dans l'équipe de Raye Linux : tests, modération, "
-                     "traduction, code et design. Chaque candidature est lue par la Raye Team.",
-                     "The open roles on the Raye Linux team: testing, moderation, translation, "
-                     "code and design. Every application is read by the Raye Team."),
+    "description": L("Les rôles ouverts dans l'équipe de SlateOS : tests, modération, "
+                     "traduction, code et design. Chaque candidature est lue par la Slate Team.",
+                     "The open roles on the SlateOS team: testing, moderation, translation, "
+                     "code and design. Every application is read by the Slate Team."),
     "roles_title": L("Les rôles", "The roles"),
     "how_title": L("Comment ça se passe", "How it works"),
     "how": [
         (L("Vous envoyez le formulaire", "You send the form"),
-         L("Deux minutes : votre compte Raye (Discord est facultatif) et quelques phrases "
+         L("Deux minutes : votre compte Slate (Discord est facultatif) et quelques phrases "
            "sur ce que vous voulez faire.",
-           "Two minutes: your Raye account (Discord is optional) and a few sentences on "
+           "Two minutes: your Slate account (Discord is optional) and a few sentences on "
            "what you want to do.")),
-        (L("La Raye Team la lit", "The Raye Team reads it"),
+        (L("La Slate Team la lit", "The Slate Team reads it"),
          L("Une personne de l'équipe lit chaque candidature. Rien n'est accepté automatiquement. "
            "Nous essayons de répondre en moins de deux semaines.",
            "A person on the team reads every application. Nothing is accepted automatically. "
@@ -101,16 +101,16 @@ JOIN = {
         (L("Vous recevez votre rôle", "You get your role"),
          L("Si c'est oui, vous recevez le rôle sur notre serveur Discord, avec son salon privé, "
            "si vous avez connecté Discord ; sinon tout vous arrive par courriel et sur une page "
-           "privée du site, et Raye Community est votre salon. Pour être accepté, il faut Discord "
-           "ou un compte Raye Community (connexion à community.rayelinux.com avec votre compte "
-           "Raye). Pour la bêta privée et la bêta Dev, l'équipe ajoute aussi le badge à votre compte "
-           "Raye : il débloque le canal dans Paramètres › Raye Update › Raye Insider.",
+           "privée du site, et Slate Community est votre salon. Pour être accepté, il faut Discord "
+           "ou un compte Slate Community (connexion à community.slateos.invalid avec votre compte "
+           "Slate). Pour la bêta privée et la bêta Dev, l'équipe ajoute aussi le badge à votre compte "
+           "Slate : il débloque le canal dans Paramètres › Slate Update › Slate Insider.",
            "If it's a yes, you get the role on our Discord server, with its private channel, "
            "if you connected Discord; otherwise everything reaches you by email and on a private "
-           "page of the site, and Raye Community is your chat. To be accepted you need Discord or "
-           "a Raye Community account (sign in to community.rayelinux.com with your Raye account). "
-           "For the private beta and the Dev beta, the team also adds the badge to your Raye "
-           "account: it unlocks the channel in Settings › Raye Update › Raye Insider.")),
+           "page of the site, and Slate Community is your chat. To be accepted you need Discord or "
+           "a Slate Community account (sign in to community.slateos.invalid with your Slate account). "
+           "For the private beta and the Dev beta, the team also adds the badge to your Slate "
+           "account: it unlocks the channel in Settings › Slate Update › Slate Insider.")),
         (L("Vous partez quand vous voulez", "You leave whenever you like"),
          L("Dites-le sur Discord ou par courriel : le rôle est retiré et votre candidature est "
            "effacée.",
@@ -121,8 +121,8 @@ JOIN = {
     "why": [
         L("Vous voyez les nouveautés avant tout le monde, et votre avis change ce qui sort.",
           "You see what's new before everyone else, and your opinion changes what ships."),
-        L("Vous parlez directement avec la Raye Team, dans un salon privé.",
-          "You talk with the Raye Team directly, in a private channel."),
+        L("Vous parlez directement avec la Slate Team, dans un salon privé.",
+          "You talk with the Slate Team directly, in a private channel."),
         L("Rien à payer, aucun contrat : c'est du bénévolat, à votre rythme.",
           "Nothing to pay, no contract: it's volunteering, at your own pace."),
     ],
@@ -138,10 +138,10 @@ ROLES = {
         "page": "jbeta",
         "summary": L("Installer les bêtas privées avant leur sortie et dire ce qui casse.",
                      "Install the private betas before they ship and say what breaks."),
-        "lede": L("Les testeurs de la bêta privée reçoivent les versions de Raye avant tout le "
+        "lede": L("Les testeurs de la bêta privée reçoivent les versions de Slate avant tout le "
                   "monde, sur un vrai PC, et nous disent ce qui ne va pas avant que ça arrive "
                   "chez les autres.",
-                  "Private beta testers get Raye versions before anyone else, on a real PC, and "
+                  "Private beta testers get Slate versions before anyone else, on a real PC, and "
                   "tell us what's wrong before it reaches everyone."),
         "at": [(L("Temps", "Time"), L("quelques heures par bêta", "a few hours per beta")),
                (L("Discord", "Discord"), L("rôle Beta Tester, salon #beta-testers",
@@ -153,9 +153,9 @@ ROLES = {
               "côté de votre système actuel.",
               "You install each private beta on a PC you really use, or next to your current "
               "system."),
-            L("Vous suivez une courte liste de choses à essayer, puis vous utilisez Raye comme "
+            L("Vous suivez une courte liste de choses à essayer, puis vous utilisez Slate comme "
               "d'habitude.",
-              "You go through a short list of things to try, then use Raye as you normally "
+              "You go through a short list of things to try, then use Slate as you normally "
               "would."),
             L("Vous signalez chaque problème dans #beta-testers, avec ce que vous avez fait et "
               "ce qui s'est passé.",
@@ -229,8 +229,8 @@ ROLES = {
               "You try the fixes we send you and say whether they work."),
         ],
         "expect": [
-            L("Être à l'aise avec un terminal et avec les points de restauration de Raye.",
-              "Being at ease with a terminal and with Raye's restore points."),
+            L("Être à l'aise avec un terminal et avec les points de restauration de Slate.",
+              "Being at ease with a terminal and with Slate's restore points."),
             L("Un PC de test, ou une machine virtuelle, jamais votre seul PC de travail.",
               "A test PC, or a virtual machine, never your only work PC."),
             L("Garder pour vous ce qui n'est pas encore sorti quand l'équipe le demande.",
@@ -239,8 +239,8 @@ ROLES = {
     },
     "moderator": {
         "page": "jmod",
-        "summary": L("Garder le serveur Discord de Raye Linux accueillant et utile, avec calme.",
-                     "Keep the Raye Linux Discord server welcoming and useful, calmly."),
+        "summary": L("Garder le serveur Discord de SlateOS accueillant et utile, avec calme.",
+                     "Keep the SlateOS Discord server welcoming and useful, calmly."),
         "lede": L("Les modérateurs gardent le serveur accueillant : ils répondent, orientent, et "
                   "retirent ce qui enfreint les règles, avec calme.",
                   "Moderators keep the server welcoming: they answer, point people to the right "
@@ -272,11 +272,11 @@ ROLES = {
     },
     "translator": {
         "page": "jtranslate",
-        "summary": L("Mettre Raye et ce site dans une nouvelle langue, ou relire le français.",
-                     "Put Raye and this site in a new language, or proofread the French."),
-        "lede": L("Raye parle anglais et français. Les traducteurs l'ouvrent à d'autres langues "
+        "summary": L("Mettre Slate et ce site dans une nouvelle langue, ou relire le français.",
+                     "Put Slate and this site in a new language, or proofread the French."),
+        "lede": L("Slate parle anglais et français. Les traducteurs l'ouvrent à d'autres langues "
                   "et relisent les textes existants pour qu'ils sonnent juste.",
-                  "Raye speaks English and French. Translators open it to other languages and "
+                  "Slate speaks English and French. Translators open it to other languages and "
                   "proofread the existing texts so they sound right."),
         "at": [(L("Temps", "Time"), L("à votre rythme, par lots de textes",
                                       "at your own pace, in batches of texts")),
@@ -284,25 +284,25 @@ ROLES = {
                (L("Langues", "Languages"), L("dites lesquelles dans le formulaire",
                                              "say which in the form"))],
         "means": [
-            L("Vous traduisez les textes des applications de Raye et de ce site, à partir de "
+            L("Vous traduisez les textes des applications de Slate et de ce site, à partir de "
               "l'anglais.",
-              "You translate the texts of Raye's apps and of this site, from English."),
-            L("Vous gardez les mots que Raye utilise partout de la même façon (Démarrer, "
+              "You translate the texts of Slate's apps and of this site, from English."),
+            L("Vous gardez les mots que Slate utilise partout de la même façon (Démarrer, "
               "Paramètres, Explorateur de fichiers).",
-              "You keep the words Raye uses the same everywhere (Start, Settings, File "
+              "You keep the words Slate uses the same everywhere (Start, Settings, File "
               "Explorer)."),
-            L("Vous relisez la traduction dans Raye lui-même, pour les textes trop longs ou "
+            L("Vous relisez la traduction dans Slate lui-même, pour les textes trop longs ou "
               "coupés.",
-              "You check the translation in Raye itself, for texts that are too long or cut "
+              "You check the translation in Slate itself, for texts that are too long or cut "
               "off."),
         ],
         "expect": [
             L("Écrire la langue cible comme votre langue de tous les jours.",
               "Writing the target language like your everyday language."),
             L("Bien lire l'anglais.", "Reading English well."),
-            L("Des phrases simples, sans jargon : Raye est fait pour des gens qui ne sont pas "
+            L("Des phrases simples, sans jargon : Slate est fait pour des gens qui ne sont pas "
               "techniciens.",
-              "Simple sentences, no jargon: Raye is made for people who are not "
+              "Simple sentences, no jargon: Slate is made for people who are not "
               "technicians."),
         ],
     },
@@ -310,13 +310,13 @@ ROLES = {
         "page": "jcode",
         "summary": L("Corriger des bogues et écrire du code dans les dépôts publics.",
                      "Fix bugs and write code in the public repositories."),
-        "lede": L("Tout le code de Raye est public. Les développeurs commencent par un petit "
+        "lede": L("Tout le code de Slate est public. Les développeurs commencent par un petit "
                   "bogue, puis prennent ce qui leur plaît.",
-                  "All of Raye's code is public. Developers start with a small bug, then take "
+                  "All of Slate's code is public. Developers start with a small bug, then take "
                   "on what they like."),
         "at": [(L("Temps", "Time"), L("à votre rythme", "at your own pace")),
-               (L("Discord", "Discord"), L("rôle Raye Developer, salon de développement",
-                                           "Raye Developer role, development channel")),
+               (L("Discord", "Discord"), L("rôle Slate Developer, salon de développement",
+                                           "Slate Developer role, development channel")),
                (L("Code", "Code"), L("C++ et QML, Python, Rust, shell",
                                      "C++ and QML, Python, Rust, shell"))],
         "means": [
@@ -342,9 +342,9 @@ ROLES = {
         "page": "jother",
         "summary": L("Icônes, fonds d'écran, sons, guides, vidéos : ce que vous savez faire.",
                      "Icons, wallpapers, sounds, guides, videos: whatever you're good at."),
-        "lede": L("Raye a besoin de plus que du code : des images, des sons, des guides et des "
+        "lede": L("Slate a besoin de plus que du code : des images, des sons, des guides et des "
                   "vidéos. Dites-nous ce que vous savez faire.",
-                  "Raye needs more than code: pictures, sounds, guides and videos. Tell us what "
+                  "Slate needs more than code: pictures, sounds, guides and videos. Tell us what "
                   "you're good at."),
         "at": [(L("Temps", "Time"), L("par projet", "per project")),
                (L("Discord", "Discord"), L("rôle Contributor", "Contributor role")),
@@ -358,10 +358,10 @@ ROLES = {
         "expect": [
             L("Un travail qui est le vôtre, sans élément copié d'ailleurs.",
               "Work that is your own, with nothing copied from elsewhere."),
-            L("Le publier sous une licence libre, pour qu'il puisse faire partie de Raye.",
-              "Publishing it under a free license, so it can be part of Raye."),
-            L("Suivre le style de Raye : sobre, lisible, pas d'effets pour rien.",
-              "Following Raye's style: plain, readable, no effects for their own sake."),
+            L("Le publier sous une licence libre, pour qu'il puisse faire partie de Slate.",
+              "Publishing it under a free license, so it can be part of Slate."),
+            L("Suivre le style de Slate : sobre, lisible, pas d'effets pour rien.",
+              "Following Slate's style: plain, readable, no effects for their own sake."),
         ],
     },
 }
@@ -372,9 +372,9 @@ ROLE_UI = {
     "expect": L("Ce que nous demandons", "What we ask"),
     "apply": L("Postuler", "Apply"),
     "all_roles": L("Tous les rôles", "All roles"),
-    "approval": L("Chaque candidature est lue par la Raye Team. Rien n'est accepté "
+    "approval": L("Chaque candidature est lue par la Slate Team. Rien n'est accepté "
                   "automatiquement.",
-                  "Every application is read by the Raye Team. Nothing is accepted "
+                  "Every application is read by the Slate Team. Nothing is accepted "
                   "automatically."),
 }
 
@@ -390,64 +390,64 @@ FORM = {
                "with the same accounts. Your answers are kept while you connect, and every "
                "application first goes through an automated check."),
     "step_discord": L("Discord", "Discord"),
-    "step_account": L("Compte Raye", "Raye account"),
+    "step_account": L("Compte Slate", "Slate account"),
     "step_about": L("À propos de vous", "About you"),
-    "email": L("Adresse courriel (compte Raye)", "Email address (Raye account)"),
-    "email_hint": L("Nous vérifions si un compte Raye existe pour cette adresse. Elle n'est jamais "
+    "email": L("Adresse courriel (compte Slate)", "Email address (Slate account)"),
+    "email_hint": L("Nous vérifions si un compte Slate existe pour cette adresse. Elle n'est jamais "
                     "publiée, ni envoyée sur Discord.",
-                    "We check whether a Raye account exists for this address. It is never "
+                    "We check whether a Slate account exists for this address. It is never "
                     "published, nor sent to Discord."),
-    "accounts": L("Un compte Raye vérifié est obligatoire : il protège les candidatures contre "
+    "accounts": L("Un compte Slate vérifié est obligatoire : il protège les candidatures contre "
                   "les abus, active vos badges d'équipe et compte dans votre Trust Score.",
-                  "A verified Raye account is required: it protects applications against "
+                  "A verified Slate account is required: it protects applications against "
                   "abuse, activates your team badges and counts in your Trust Score."),
-    "account_none": L("Compte Raye pas encore lié.", "Raye account not linked yet."),
-    "account_linked": L("Compte Raye bien lié : {name} ({email})",
-                        "Raye account linked: {name} ({email})"),
-    "account_linked_short": L("Compte Raye bien lié : {name}",
-                              "Raye account linked: {name}"),
+    "account_none": L("Compte Slate pas encore lié.", "Slate account not linked yet."),
+    "account_linked": L("Compte Slate bien lié : {name} ({email})",
+                        "Slate account linked: {name} ({email})"),
+    "account_linked_short": L("Compte Slate bien lié : {name}",
+                              "Slate account linked: {name}"),
     "account_checking": L("Vérification de votre adresse courriel…",
                           "Checking your email address…"),
-    "account_exists": L("Un compte Raye existe déjà pour cette adresse. Connectez-le pour le "
+    "account_exists": L("Un compte Slate existe déjà pour cette adresse. Connectez-le pour le "
                         "lier à votre candidature : vos réponses déjà remplies restent intactes.",
-                        "A Raye account already exists for this address. Sign in to link it to "
+                        "A Slate account already exists for this address. Sign in to link it to "
                         "your application: everything you have filled in stays intact."),
-    "account_missing": L("Aucun compte Raye n'existe encore pour cette adresse. Un compte Raye "
+    "account_missing": L("Aucun compte Slate n'existe encore pour cette adresse. Un compte Slate "
                          "est obligatoire pour postuler : créez-le maintenant, puis vous "
                          "reviendrez automatiquement sur ce formulaire avec vos réponses "
                          "conservées.",
-                         "No Raye account exists for this address yet. A Raye account is required "
+                         "No Slate account exists for this address yet. A Slate account is required "
                          "to apply: create one now, and you will come straight back to this form "
                          "with your answers kept."),
-    "account_unknown": L("Connectez votre compte Raye existant, ou créez-en un nouveau. Vos "
+    "account_unknown": L("Connectez votre compte Slate existant, ou créez-en un nouveau. Vos "
                          "réponses déjà remplies sont conservées.",
-                         "Sign in with your existing Raye account, or create a new one. "
+                         "Sign in with your existing Slate account, or create a new one. "
                          "Everything you have filled in is kept."),
-    "account_need_discord": L("Entrez votre adresse pour détecter votre compte Raye, ou "
+    "account_need_discord": L("Entrez votre adresse pour détecter votre compte Slate, ou "
                               "utilisez les boutons ci-dessous.",
-                              "Enter your address to detect your Raye account, or use the "
+                              "Enter your address to detect your Slate account, or use the "
                               "buttons below."),
     "account_check_failed": L("Impossible de vérifier cette adresse pour le moment. Vous pouvez "
                               "tout de même vous connecter ou créer un compte ci-dessous.",
                               "Could not check this address right now. You can still sign in or "
                               "create an account below."),
-    "account_connect": L("Connecter et lier mon compte Raye",
-                         "Sign in and link my Raye account"),
-    "account_create": L("Créer mon compte Raye", "Create my Raye account"),
+    "account_connect": L("Connecter et lier mon compte Slate",
+                         "Sign in and link my Slate account"),
+    "account_create": L("Créer mon compte Slate", "Create my Slate account"),
     "account_check": L("Vérifier", "Check"),
-    "account_change": L("Utiliser un autre compte Raye", "Use another Raye account"),
+    "account_change": L("Utiliser un autre compte Slate", "Use another Slate account"),
     "discord": L("Nom d'utilisateur Discord", "Discord username"),
     # the Discord account is linked, not typed (backend: join_oauth.py, scope "identify")
     "discord_account": L("Compte Discord (facultatif)", "Discord account (optional)"),
     "discord_link_hint": L("Facultatif. Avec Discord, le rôle est donné à ce compte ; Discord nous "
                            "transmet seulement son identifiant et votre nom d'utilisateur. Sans "
                            "Discord, tout arrive par courriel et sur une page privée du site, et "
-                           "Raye Community est votre salon. Pour être accepté, il faut Discord ou "
-                           "un compte Raye Community.",
+                           "Slate Community est votre salon. Pour être accepté, il faut Discord ou "
+                           "un compte Slate Community.",
                            "Optional. With Discord, the role is given to this account; Discord "
                            "only gives us its id and your username. Without Discord, everything "
-                           "reaches you by email and on a private page of the site, and Raye "
-                           "Community is your chat. To be accepted you need Discord or a Raye "
+                           "reaches you by email and on a private page of the site, and Slate "
+                           "Community is your chat. To be accepted you need Discord or a Slate "
                            "Community account."),
     "discord_connect": L("Connecter Discord (facultatif)", "Connect Discord (optional)"),
     "discord_change": L("Utiliser un autre compte", "Use another account"),
@@ -509,19 +509,19 @@ FORM = {
                    "Translations go through GitHub: your username."),
     "why": L("Pourquoi voulez-vous aider ?", "Why do you want to help?"),
     "why_hint": L("Entre 30 et 1 500 caractères.", "Between 30 and 1,500 characters."),
-    "consent": L("J'accepte que la Raye Team garde cette candidature pour l'étudier, comme le "
+    "consent": L("J'accepte que la Slate Team garde cette candidature pour l'étudier, comme le "
                  "dit la {privacy}. Si je suis accepté, mon nom Discord et ma photo pourront "
                  "paraître sur la page Équipe.",
-                 "I agree that the Raye Team keeps this application to review it, as the "
+                 "I agree that the Slate Team keeps this application to review it, as the "
                  "{privacy} says. If I'm accepted, my Discord name and picture may appear on "
                  "the Team page."),
     "verify_consent": L(
-        "J'accepte que la Raye Team vérifie ce que j'ai indiqué : mes liens, mon compte GitHub, "
-        "mon historique dans les espaces de Raye (Discord, candidatures, Trust Score) et des "
+        "J'accepte que la Slate Team vérifie ce que j'ai indiqué : mes liens, mon compte GitHub, "
+        "mon historique dans les espaces de Slate (Discord, candidatures, Trust Score) et des "
         "signaux d'abus. Rien n'est cherché sur moi ailleurs, et aucune décision n'est prise "
         "automatiquement contre moi : la liste exacte est dans la {privacy}.",
-        "I agree that the Raye Team checks what I gave: my links, my GitHub account, my history "
-        "inside Raye's spaces (Discord, applications, Trust Score) and abuse signals. Nothing "
+        "I agree that the Slate Team checks what I gave: my links, my GitHub account, my history "
+        "inside Slate's spaces (Discord, applications, Trust Score) and abuse signals. Nothing "
         "else is looked up about me, and nothing is decided against me automatically: the exact "
         "list is in the {privacy}."),
     "privacy_link": L("politique de confidentialité", "privacy policy"),
@@ -531,9 +531,9 @@ FORM = {
     "sending": L("Envoi…", "Sending…"),
     "done": L("Candidature envoyée", "Application sent"),
     "failed": L("L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez à "
-                "bonjour@rayelinux.com.",
+                "bonjour@slateos.invalid.",
                 "Sending failed. Check your connection and try again, or write to "
-                "bonjour@rayelinux.com."),
+                "bonjour@slateos.invalid."),
     "reference": L("Référence", "Reference"),
 }
 
@@ -541,16 +541,16 @@ FORM = {
 
 COMMUNITY = {
     "eyebrow": L("Communauté", "Community"),
-    "h1": L("Les gens de Raye.", "The people of Raye."),
+    "h1": L("Les gens de Slate.", "The people of Slate."),
     "lede": L("La communauté se retrouve sur Discord, en anglais et en français. C'est là "
               "qu'on pose ses questions, qu'on signale un bogue et qu'on propose ce qui viendra "
-              "ensuite. Raye Community, le clavardage de Raye, est ouverte en bêta à côté.",
+              "ensuite. Slate Community, le clavardage de Slate, est ouverte en bêta à côté.",
               "The community meets on Discord, in English and French. That's where you ask "
-              "questions, report a bug and suggest what comes next. Raye Community, Raye's own "
+              "questions, report a bug and suggest what comes next. Slate Community, Slate's own "
               "chat, is open as a beta next to it."),
-    "description": L("Le serveur Discord de Raye Linux : aide en anglais et en français, bogues, "
+    "description": L("Le serveur Discord de SlateOS : aide en anglais et en français, bogues, "
                      "idées et nouvelles. Le nombre de membres en direct, et comment y entrer.",
-                     "The Raye Linux Discord server: help in English and French, bugs, ideas "
+                     "The SlateOS Discord server: help in English and French, bugs, ideas "
                      "and news. How many people are there right now, and how to join."),
     "live_label": L("Sur le serveur Discord", "On the Discord server"),
     "live_wait": L("Le nombre de membres s'affiche ici quand la page a pu le lire.",
@@ -567,9 +567,9 @@ COMMUNITY = {
     "there_title": L("Ce que vous y trouvez", "What you'll find there"),
     "there": [
         (L("Aide", "Help"),
-         L("Une question sur Raye, l'installation ou un programme : posez-la, en anglais ou en "
+         L("Une question sur Slate, l'installation ou un programme : posez-la, en anglais ou en "
            "français.",
-           "A question about Raye, installing it or a program: ask it, in English or "
+           "A question about Slate, installing it or a program: ask it, in English or "
            "French.")),
         (L("Bogues", "Bugs"),
          L("Un forum où chaque bogue a son fil, avec ce qui a été essayé et sa correction.",
@@ -584,18 +584,18 @@ COMMUNITY = {
          L("Ce qui fonctionne, ce qui ne fonctionne pas, et comment.",
            "What runs, what doesn't, and how.")),
     ],
-    "chat_title": L("Raye Community, en bêta", "Raye Community, in beta"),
-    "chat": L("Raye Community est le clavardage de Raye, sur le site et dans Raye Linux. Vous y "
-              "entrez avec votre compte Raye, et vos rôles et badges vous suivent. C'est un "
+    "chat_title": L("Slate Community, en bêta", "Slate Community, in beta"),
+    "chat": L("Slate Community est le clavardage de Slate, sur le site et dans SlateOS. Vous y "
+              "entrez avec votre compte Slate, et vos rôles et badges vous suivent. C'est un "
               "début : les salons du serveur Discord, les images, les messages privés et les "
               "tickets arrivent avec la 1.1. D'ici là, l'aide et les bogues restent sur "
               "Discord. Ce qu'elle garde est sur la page {privacy}.",
-              "Raye Community is Raye's own chat, on the website and in Raye Linux. You enter "
-              "it with your Raye account, and your roles and badges follow you. It's a start: "
+              "Slate Community is Slate's own chat, on the website and in SlateOS. You enter "
+              "it with your Slate account, and your roles and badges follow you. It's a start: "
               "the Discord server's channels, images, private messages and tickets come with "
               "1.1. Until then, help and bugs stay on Discord. What it keeps is on the "
               "{privacy} page."),
-    "chat_go": L("Ouvrir Raye Community", "Open Raye Community"),
+    "chat_go": L("Ouvrir Slate Community", "Open Slate Community"),
     "privacy_word": L("Confidentialité", "Privacy"),
     "help_title": L("Aller plus loin", "Going further"),
     "help": L("Le serveur a ses {rules}. Et si vous voulez donner un coup de main pour tester, "
@@ -615,9 +615,9 @@ RULES = {
               "vous envoyez par ce site : rapports de bogue et candidatures.",
               "The same rules as on our Discord server. They also apply to what you send "
               "through this site: bug reports and applications."),
-    "description": L("Les règles du serveur Discord de Raye Linux et de ce que vous envoyez par "
+    "description": L("Les règles du serveur Discord de SlateOS et de ce que vous envoyez par "
                      "le site, et ce que font les modérateurs.",
-                     "The rules of the Raye Linux Discord server and of what you send through "
+                     "The rules of the SlateOS Discord server and of what you send through "
                      "the site, and what moderators do."),
     "rules": [
         (L("Soyez bienveillants.", "Be kind."),
@@ -667,10 +667,10 @@ RULES = {
           "If something bothers you, mention a moderator or open a ticket on the server."),
     ],
     "appeal_title": L("Contester une décision", "Appealing a decision"),
-    "appeal": L("Écrivez à <a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a> "
+    "appeal": L("Écrivez à <a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> "
                 "en disant ce qui s'est passé. Une autre personne de l'équipe que celle qui a "
                 "décidé relit la décision quand c'est possible.",
-                "Write to <a href=\"mailto:bonjour@rayelinux.com\">bonjour@rayelinux.com</a> "
+                "Write to <a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> "
                 "and say what happened. Someone on the team other than the person who decided "
                 "reviews the decision whenever possible."),
 }

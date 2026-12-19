@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const INVITE_API = "https://discord.com/api/v10/invites/rayelinux?with_counts=true";
+const INVITE_API = "https://discord.com/api/v10/invites/slateos?with_counts=true";
 const REVALIDATE_SECONDS = 600;
 const TIMEOUT_MS = 3000;
 const MAX_COUNT = 10_000_000;
@@ -26,7 +26,7 @@ export function parseDiscordCounts(data: unknown): DiscordCounts | null {
 export async function getDiscordCounts(): Promise<DiscordCounts | null> {
   try {
     const response = await fetch(INVITE_API, {
-      headers: { Accept: "application/json", "User-Agent": "rayelinux.com" },
+      headers: { Accept: "application/json", "User-Agent": "slateos.invalid" },
       next: { revalidate: REVALIDATE_SECONDS },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

@@ -6,16 +6,16 @@ import json
 import threading
 import unittest
 
-from raye_site import community
-from raye_site import server as srv
-from raye_site.store import Store
+from slate_site import community
+from slate_site import server as srv
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 from test_applications import FakeOpener
 
 INVITE = json.dumps({
     "code": "TrxhUkabyB", "inviter": {"id": "1", "username": "someone", "avatar": "abc"},
-    "guild": {"id": "1570836408745074770", "name": "Raye Linux", "icon": "deadbeef"},
+    "guild": {"id": "1570836408745074770", "name": "SlateOS", "icon": "deadbeef"},
     "approximate_member_count": 68, "approximate_presence_count": 13}).encode()
 
 
@@ -24,7 +24,7 @@ class CommunityTests(unittest.TestCase):
         c = community.Community("TrxhUkabyB", Clock(), FakeOpener(body=INVITE))
         status, data = c.status()
         self.assertEqual(status, 200)
-        self.assertEqual(data, {"ok": True, "name": "Raye Linux", "members": 68, "online": 13,
+        self.assertEqual(data, {"ok": True, "name": "SlateOS", "members": 68, "online": 13,
                                 "invite": "https://discord.gg/TrxhUkabyB"})
         self.assertNotIn("someone", json.dumps(data))
         self.assertIn("with_counts=true", c.opener.requests[0].full_url)

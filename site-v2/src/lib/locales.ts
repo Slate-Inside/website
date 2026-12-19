@@ -41,9 +41,9 @@ export const reviewsAnchor = { fr: "avis", en: "reviews" } satisfies Record<Loca
 export const reviewsReturn = { fr: "/avis/", en: "/en/reviews/" } satisfies Record<Locale, string>;
 
 export const externalLinks = {
-  community: "https://community.rayelinux.com",
-  discord: "https://discord.gg/rayelinux",
-  github: "https://github.com/Raye-Linux",
-  youtube: "https://www.youtube.com/@rayelinux",
-  tiktok: "https://www.tiktok.com/@rayelinux",
+  community: "https://community.slateos.invalid",
+  discord: "https://www.slateos.invalid/discord",
+  github: "https://github.com/Slate-Inside",
+  youtube: "https://www.youtube.com/@slateos",
+  tiktok: "https://www.tiktok.com/@slateos",
 };

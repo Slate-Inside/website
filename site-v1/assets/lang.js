@@ -43,7 +43,7 @@
   var target = MAP[window.location.pathname];
   if (!target) return;
   var choice = null;
-  try { choice = window.localStorage.getItem("raye-lang"); } catch (e) { /* storage off */ }
+  try { choice = window.localStorage.getItem("slate-lang"); } catch (e) { /* storage off */ }
   if (choice === "fr") return;
   if (choice !== "en") {
     var langs = navigator.languages && navigator.languages.length

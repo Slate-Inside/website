@@ -4,9 +4,9 @@ clear Rebalance line per member, once."""
 
 import unittest
 
-from raye_site import applications as apps
-from raye_site import rescore
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import rescore
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
@@ -103,7 +103,7 @@ class RescoreTests(unittest.TestCase):
 
     def test_admin_command_is_a_dry_run_by_default(self):
         import contextlib, io, json, os
-        from raye_site import admin
+        from slate_site import admin
         prs = os.path.join(os.path.dirname(self.db), "prs.json")
         with open(prs, "w") as f:
             json.dump(self.prs, f)

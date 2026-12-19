@@ -1,0 +1,17 @@
+[Unit]
+Description=Slate Team access: queued Discord roles
+After=network-online.target slate-site.service
+
+[Service]
+Type=oneshot
+# root: it reads the bot token, which the site never sees
+WorkingDirectory=/opt/slate/site/backend
+ExecStart=/usr/bin/python3 -E -s -B /opt/slate/site/backend/slate-team-grants
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/private/slate-site
+# the Trust Score board, read by RivenBot for its buttons
+StateDirectory=slate-team-board
+StateDirectoryMode=0755
+ProtectHome=read-only
+PrivateTmp=yes

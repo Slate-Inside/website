@@ -6,9 +6,9 @@ with the BUG: note."""
 import time
 import unittest
 
-from raye_site import applications as apps
-from raye_site import inactivity as ia
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import inactivity as ia
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
@@ -96,7 +96,7 @@ class DecayTests(InactivityBase):
         self.assertEqual(self.score(), 41)
 
     def test_a_discord_day_with_some_messages_counts_as_active(self):
-        from raye_site import discord_activity as da
+        from slate_site import discord_activity as da
         self.run_days(ia.GRACE_DAYS - 1)
         day = time.strftime("%Y-%m-%d", time.gmtime(self.clock() - DAY))
         with da._connect(self.db) as conn:
@@ -318,7 +318,7 @@ class NoticeTextTests(unittest.TestCase):
 
 class WorkerNoticeTests(InactivityBase):
     def test_the_worker_sends_the_warning_in_the_members_language(self):
-        from raye_site import grants
+        from slate_site import grants
         with self.store._connect() as conn:
             conn.execute("UPDATE members SET lang = 'fr' WHERE discord = 'idle'")
         self.run_days(ia.WARN_FIRST_DAYS)
@@ -355,7 +355,7 @@ if __name__ == "__main__":
 class PanelRouteTests(InactivityBase):
     def act(self, action, fields, who="staff:owner"):
         from types import SimpleNamespace
-        from raye_site import staff_routes
+        from slate_site import staff_routes
         sf = SimpleNamespace(team=self.team, record=lambda *a: None, on_change=lambda: None)
         return staff_routes._member_action(
             sf, who, "idle", action, fields, lambda payload: ("ok", payload),
@@ -389,7 +389,7 @@ class PanelRouteTests(InactivityBase):
         self.assertEqual(self.act("away", {"days": "lots"})[:2], ("fail", 400))
 
     def test_the_panel_explains_the_rules_in_both_languages(self):
-        from raye_site.staff_panel import JS
+        from slate_site.staff_panel import JS
         rules = self.m()["inactivity_rules"]
         self.assertEqual(len(rules["en"]), len(rules["fr"]))
         self.assertTrue(any("BUG:" in r for r in rules["en"]))
@@ -415,7 +415,7 @@ class BeforeStartTests(InactivityBase):
 class OldDatabaseTests(unittest.TestCase):
     def test_the_worker_adds_the_new_columns_before_writing_points(self):
         import sqlite3
-        from raye_site import grants
+        from slate_site import grants
         with TempDir() as tmp:
             db = tmp + "/old.db"
             conn = sqlite3.connect(db)

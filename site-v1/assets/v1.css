@@ -1,15 +1,15 @@
-/* rayelinux.com, the V1 site. Loaded after site.css, which it extends:
+/* slateos.invalid, the V1 site. Loaded after site.css, which it extends:
    a reading column for long pages, real screenshots set wider than the text,
-   and the limits of each feature set right under it. Same colours (Raye
+   and the limits of each feature set right under it. Same colours (Slate
    Night tokens), same fonts, nothing loaded from elsewhere.
    Source: tools/site_v1.css, copied to assets/v1.css by site_v1.py. */
 
 /* the V1 pages keep the graphite base without the violet corner light of
    the coming-soon page: on a long page it is decoration with no reason */
 .v1 {
-  background: linear-gradient(160deg, #100F13 0%, #141318 50%, #1A191F 100%);
+  background: linear-gradient(160deg, #0F1010 0%, #131414 50%, #191A1A 100%);
   background-attachment: scroll;
-  --text-body: #DAD8E0;
+  --text-body: #D9D9DA;
   --amber: #FFC857;
   font-size: 1.0625rem;
   line-height: 1.65;
@@ -498,7 +498,7 @@ html { scroll-padding-top: 5rem; }
   padding: 0.8rem 1rem;
   border-left: 3px solid var(--accent);
   border-radius: 0 var(--radius-control) var(--radius-control) 0;
-  background: rgba(123, 60, 255, 0.07);
+  background: rgba(102, 107, 119, 0.07);
   color: var(--text-body);
 }
 

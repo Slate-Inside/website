@@ -5,9 +5,9 @@ says where every point came from."""
 import json
 import unittest
 
-from raye_site import applications as apps
-from raye_site import discord_activity as da
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import discord_activity as da
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
@@ -185,7 +185,7 @@ class PanelSourceTests(Base):
         self.team.add_event("dev.one", 2, "helped on the forum", "staff:owner")
         events = self.team.member("dev.one")["events"]
         self.assertEqual(events[1]["kind"], "GitHub pull request")
-        self.assertEqual(events[1]["link"], "https://github.com/Raye-Linux/apps/pull/9")
+        self.assertEqual(events[1]["link"], "https://github.com/Slate-Inside/apps/pull/9")
         self.assertEqual(events[0]["kind"], "Staff")
         self.assertNotIn("link", {k for k, v in events[0].items() if v})
         sums = self.team.member("dev.one")["by_kind"]
@@ -202,7 +202,7 @@ class PanelSourceTests(Base):
                          "https://discord.com/channels/1/2/3")
 
     def test_the_panel_shows_the_source_and_its_link(self):
-        from raye_site import staff_panel
+        from slate_site import staff_panel
         page = staff_panel.PANEL_JS if hasattr(staff_panel, "PANEL_JS") else open(staff_panel.__file__).read()
         self.assertIn("e.kind", page)
         self.assertIn("e.link", page)

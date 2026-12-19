@@ -4,9 +4,9 @@ and a task marked done adds its points to the Trust Score."""
 
 import unittest
 
-from raye_site import applications as apps
-from raye_site import tasks as tk
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import tasks as tk
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 
@@ -126,7 +126,7 @@ class TaskTests(unittest.TestCase):
         tid = self.task()
         self.tasks.offer(tid, "owner")
         offer = self.tasks.offer_for_notice("task:%d" % self.tasks.offers(tid)[0]["id"])
-        self.assertTrue(offer["link"].startswith("https://www.rayelinux.com/api/team/task?t="))
+        self.assertTrue(offer["link"].startswith("https://www.slateos.invalid/api/team/task?t="))
         self.tasks.forget_secret(offer["id"])
         with self.store._connect() as conn:
             self.assertIsNone(conn.execute("SELECT secret FROM task_offers WHERE id = ?",

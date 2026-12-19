@@ -11,7 +11,7 @@ import tempfile
 import threading
 from email import message_from_bytes, policy
 
-from raye_site.config import Config, SmtpSettings
+from slate_site.config import Config, SmtpSettings
 
 
 class Clock:
@@ -28,7 +28,7 @@ class Clock:
 def make_config(tmp, **over):
     base = dict(
         db_path=os.path.join(tmp, "site.db"),
-        site_url="https://www.rayelinux.com",
+        site_url="https://www.slateos.invalid",
         listen_host="127.0.0.1",
         listen_port=0,
         smtp_env_paths=(os.path.join(tmp, "smtp.env"),),
@@ -40,8 +40,8 @@ def make_config(tmp, **over):
     return Config(**base)
 
 
-def write_smtp_env(path, host="127.0.0.1", port=2525, user="bonjour@rayelinux.com",
-                   password="s3cret-pass", sender="Raye Linux <bonjour@rayelinux.com>"):
+def write_smtp_env(path, host="127.0.0.1", port=2525, user="bonjour@slateos.invalid",
+                   password="s3cret-pass", sender="SlateOS <bonjour@slateos.invalid>"):
     with open(path, "w", encoding="utf-8") as f:
         f.write("# test\n")
         f.write(f"SMTP_HOST={host}\nSMTP_PORT={port}\nSMTP_USER={user}\n")
@@ -50,7 +50,7 @@ def write_smtp_env(path, host="127.0.0.1", port=2525, user="bonjour@rayelinux.co
 
 class TempDir:
     def __enter__(self):
-        self.path = tempfile.mkdtemp(prefix="raye-site-test-")
+        self.path = tempfile.mkdtemp(prefix="slate-site-test-")
         return self.path
 
     def __exit__(self, *exc):

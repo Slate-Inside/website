@@ -1,5 +1,5 @@
 {
- "intro": "What's coming to Raye Linux, in order. Community ideas always come first: share yours in #ideas. ✅ done · 🔨 in progress · 🕒 planned",
+ "intro": "What's coming to SlateOS, in order. Community ideas always come first: share yours in #ideas. ✅ done · 🔨 in progress · 🕒 planned",
  "sections": [
   {
    "title": "✅ V1 · end of November",
@@ -7,7 +7,7 @@
    "items": [
     [
      "done",
-     "Raye Linux 1.0 is out, with the 1.0.1 and 1.0.2 updates: everything it brought is in #release-notes and on rayelinux.com/en/whats-new"
+     "SlateOS 1.0 is out, with the 1.0.1 and 1.0.2 updates: everything it brought is in #release-notes and on slateos.invalid/en/whats-new"
     ]
    ]
   },
@@ -21,7 +21,7 @@
     ],
     [
      "doing",
-     "Stable channel: a full review of everything now on Beta, security first, before it reaches every Raye PC (two problems found so far, fixes on the way)"
+     "Stable channel: a full review of everything now on Beta, security first, before it reaches every Slate PC (two problems found so far, fixes on the way)"
     ],
     [
      "doing",
@@ -33,23 +33,23 @@
     ],
     [
      "doing",
-     "Community idea: app icons closer to the Windows 11 look, drawn by Raye"
+     "Community idea: app icons closer to the Windows 11 look, drawn by Slate"
     ],
     [
      "planned",
-     "Raye Setup: the slides shown during the install use the new screenshots of the real system, the same as the website"
+     "Slate Setup: the slides shown during the install use the new screenshots of the real system, the same as the website"
     ],
     [
      "doing",
-     "Raye Community complete, built on Matrix: encryption, images, private messages, the Discord server's channels and support tickets, statuses, your Raye profile picture, bots with Raye Assistant and staff tools, then it replaces the Discord server"
+     "Slate Community complete, built on Matrix: encryption, images, private messages, the Discord server's channels and support tickets, statuses, your Slate profile picture, bots with Slate Assistant and staff tools, then it replaces the Discord server"
     ],
     [
      "planned",
-     "Every language: all of Raye translated"
+     "Every language: all of Slate translated"
     ],
     [
      "planned",
-     "Raye WinLayer: Raye's Windows layer, faster with ntsync, a ready recipe for each tested app (components installed by themselves), and a diagnosis that suggests a fix when an app crashes"
+     "Slate WinLayer: Slate's Windows layer, faster with ntsync, a ready recipe for each tested app (components installed by themselves), and a diagnosis that suggests a fix when an app crashes"
     ],
     [
      "planned",
@@ -57,23 +57,23 @@
     ],
     [
      "planned",
-     "Raye WinLayer engine: new parts built by Raye on the ReactOS foundation take over step by step, first for console tools and small apps"
+     "Slate WinLayer engine: new parts built by Slate on the ReactOS foundation take over step by step, first for console tools and small apps"
     ],
     [
      "planned",
-     "Raye WinLayer tuned for Raye: the Raye kernel's speedups, lab-tested recipes sent to every Raye PC, and graphics drivers already in place"
+     "Slate WinLayer tuned for Slate: the Slate kernel's speedups, lab-tested recipes sent to every Slate PC, and graphics drivers already in place"
     ],
     [
      "planned",
-     "Raye WinLayer: programs that need the original .NET Framework or Edge's WebView2 start too"
+     "Slate WinLayer: programs that need the original .NET Framework or Edge's WebView2 start too"
     ],
     [
      "planned",
-     "Raye WinLayer: the first program opens fast after install, and installers no longer show an old-style gray window"
+     "Slate WinLayer: the first program opens fast after install, and installers no longer show an old-style gray window"
     ],
     [
      "doing",
-     "40+ popular Windows apps in the Store, each one tested, and \"Optimized for Raye\" badges"
+     "40+ popular Windows apps in the Store, each one tested, and \"Optimized for Slate\" badges"
     ],
     [
      "doing",
@@ -89,23 +89,23 @@
     ],
     [
      "doing",
-     "Raye Team panel: new moderators and team members start on probation, then get full access and sign in with their Raye account; people already in the team are added and told by private message"
+     "Slate Team panel: new moderators and team members start on probation, then get full access and sign in with their Slate account; people already in the team are added and told by private message"
     ],
     [
      "done",
-     "Raye Team panel: the team adds someone by hand (no application needed), gives or removes roles, including an admin role, and links a member's Raye account later"
+     "Slate Team panel: the team adds someone by hand (no application needed), gives or removes roles, including an admin role, and links a member's Slate account later"
     ],
     [
      "doing",
-     "A Team page on the website: everyone accepted into the Raye team shows up on their own, grouped by role (team, developers, translators, contributors, testers), with their Discord name and picture, or their Raye account's picture"
+     "A Team page on the website: everyone accepted into the Slate team shows up on their own, grouped by role (team, developers, translators, contributors, testers), with their Discord name and picture, or their Slate account's picture"
     ],
     [
      "doing",
-     "Raye Team: roadmap tasks offered to each member by skill, with Accept and Decline buttons"
+     "Slate Team: roadmap tasks offered to each member by skill, with Accept and Decline buttons"
     ],
     [
      "planned",
-     "Raye's own code forge (Forgejo) for all the source code, with issues and pull requests; GitHub, Codeberg and GitLab stay as mirrors"
+     "Slate's own code forge (Forgejo) for all the source code, with issues and pull requests; GitHub, Codeberg and GitLab stay as mirrors"
     ],
     [
      "done",
@@ -130,35 +130,35 @@
     ],
     [
      "planned",
-     "Raye WinLayer engine: real console tools, the registry and small apps without the heavy Windows parts run on Raye's own engine (experimental)"
+     "Slate WinLayer engine: real console tools, the registry and small apps without the heavy Windows parts run on Slate's own engine (experimental)"
     ],
     [
      "planned",
-     "Raye ASIO: low-latency audio for music apps like FL Studio, through PipeWire"
+     "Slate ASIO: low-latency audio for music apps like FL Studio, through PipeWire"
     ],
     [
      "planned",
-     "Community idea: DankMaterialShell (DMS) as a one-click setup for Hyprland, and for niri and MangoWC once Raye offers them"
+     "Community idea: DankMaterialShell (DMS) as a one-click setup for Hyprland, and for niri and MangoWC once Slate offers them"
     ],
     [
      "planned",
-     "FL Studio runs great on Raye: tested in the lab, its own recipe, low latency, and Open in the Store launches FL Studio itself, not one of its plugins"
+     "FL Studio runs great on Slate: tested in the lab, its own recipe, low latency, and Open in the Store launches FL Studio itself, not one of its plugins"
     ],
     [
      "planned",
-     "Windows programs: a Raye window with a progress bar when one gets ready, showing each step live (preparing, installing, setting up) instead of a single notification"
+     "Windows programs: a Slate window with a progress bar when one gets ready, showing each step live (preparing, installing, setting up) instead of a single notification"
     ],
     [
      "planned",
-     "Forgot your password? Reset it from the sign-in screen, with a recovery key made in Setup or with your Raye account"
+     "Forgot your password? Reset it from the sign-in screen, with a recovery key made in Setup or with your Slate account"
     ],
     [
      "planned",
-     "A new website: a simpler, hand-made look with one real screenshot on the home page, an honest \"Is Raye for you?\" part, and full documentation with a sidebar and search (install, updates, games, Windows programs, help)"
+     "A new website: a simpler, hand-made look with one real screenshot on the home page, an honest \"Is Slate for you?\" part, and full documentation with a sidebar and search (install, updates, games, Windows programs, help)"
     ],
     [
      "planned",
-     "Verified boot: the kernel, its startup files and its boot options in one image signed with Raye's key (UKI), so the PC refuses to start anything that was changed"
+     "Verified boot: the kernel, its startup files and its boot options in one image signed with Slate's key (UKI), so the PC refuses to start anything that was changed"
     ],
     [
      "planned",
@@ -173,11 +173,11 @@
    "items": [
     [
      "planned",
-     "Raye WinLayer: Direct3D 9, 10 and 11 games on Raye's own engine, and a published list of real apps tested and compared"
+     "Slate WinLayer: Direct3D 9, 10 and 11 games on Slate's own engine, and a published list of real apps tested and compared"
     ],
     [
      "planned",
-     "Raye WinLayer: the common Windows parts (COM, controls, Explorer pieces) rewritten by Raye, app by app from the lab's list"
+     "Slate WinLayer: the common Windows parts (COM, controls, Explorer pieces) rewritten by Slate, app by app from the lab's list"
     ]
    ]
   },

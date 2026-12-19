@@ -10,9 +10,9 @@ import os
 import threading
 import unittest
 
-from raye_site import bugs
-from raye_site import server as srv
-from raye_site.store import Store
+from slate_site import bugs
+from slate_site import server as srv
+from slate_site.store import Store
 
 from helpers import Clock, TempDir, make_config
 
@@ -114,13 +114,13 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(msg["thread_name"], "Le bureau gèle quand j'ouvre Fichiers")
         self.assertEqual(msg["allowed_mentions"], {"parse": []})
         embed = msg["embeds"][0]
-        self.assertEqual(embed["color"], 0x7B3CFF)
+        self.assertEqual(embed["color"], 0x666B77)
         self.assertEqual(embed["image"]["url"], "attachment://screenshot.jpg")
         self.assertEqual([f["name"] for f in embed["fields"]],
                          ["What happened", "Steps to reproduce"])
         self.assertEqual(embed["fields"][1]["value"], "1. ouvrir Fichiers\n2. brancher la clé")
         self.assertEqual(embed["footer"]["text"],
-                         "Sent from rayelinux.com · Firefox 160 on Linux · French")
+                         "Sent from slateos.invalid · Firefox 160 on Linux · French")
         dumped = json.dumps(msg)
         self.assertNotIn("me@x.ca", dumped)
         self.assertNotIn("Gecko", dumped)
@@ -130,7 +130,7 @@ class UnitTests(unittest.TestCase):
         embed = bugs.message(bugs.validate({"what": "The menu does not open at all"}))["embeds"][0]
         self.assertEqual([f["name"] for f in embed["fields"]], ["What happened"])
         self.assertNotIn("image", embed)
-        self.assertEqual(embed["footer"]["text"], "Sent from rayelinux.com · French")
+        self.assertEqual(embed["footer"]["text"], "Sent from slateos.invalid · French")
 
     def test_titles(self):
         for what, title in (("the panel freezes!!!", "The panel freezes"),
@@ -302,7 +302,7 @@ class EndpointTests(unittest.TestCase):
 
     def test_nothing_but_counters_reaches_the_journal(self):
         self.start()
-        with self.assertLogs("raye_site", level=logging.DEBUG) as logs:
+        with self.assertLogs("slate_site", level=logging.DEBUG) as logs:
             self.post({"what": SECRET_TEXT, "contact": "ann@example.ca"})
             self.hook.status = 500
             status, data = self.post({"what": SECRET_TEXT + " again"}, ip="203.0.113.10")
@@ -353,12 +353,12 @@ class FakeRiven:
                 fake.calls.append(self.path)
                 if fake.status != 200:
                     body, code = b'{"ok":false}', fake.status
-                elif self.path == "/api/public/raye/bugs":
+                elif self.path == "/api/public/slate/bugs":
                     body, code = json.dumps({"ok": True, "tags": ["Open", "Solved"], "bugs": [
                         {"id": "123", "title": "<b>Freeze</b>", "tags": ["Open"], "replies": 2,
                          "created": "2026-11-14T10:00:00Z", "archived": False, "secret": "x"},
                         {"id": "../9", "title": "bad"}]}).encode(), 200
-                elif self.path == "/api/public/raye/bugs/123":
+                elif self.path == "/api/public/slate/bugs/123":
                     body, code = json.dumps({"ok": True, "id": "123", "title": "Freeze",
                                              "tags": [], "replies": 1, "messages": [
                         {"author": "Ann", "text": "It froze", "date": "2026-11-14T10:00:00Z",

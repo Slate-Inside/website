@@ -11,10 +11,10 @@ type TeamMessages = {
 
 export const teamMessages = {
   fr: {
-    title: "Équipe · Raye Linux",
-    description: "Les personnes qui contribuent au développement, aux traductions et à la communauté de Raye Linux.",
-    heading: "L’équipe de Raye Linux",
-    intro: "Les personnes qui développent Raye, le traduisent et animent sa communauté.",
+    title: "Équipe · SlateOS",
+    description: "Les personnes qui contribuent au développement, aux traductions et à la communauté de SlateOS.",
+    heading: "L’équipe de SlateOS",
+    intro: "Les personnes qui développent Slate, le traduisent et animent sa communauté.",
     categories: {
       team: "Équipe", moderators: "Modération", developers: "Développement",
       translators: "Traduction", contributors: "Contributions", testers: "Tests",
@@ -27,10 +27,10 @@ export const teamMessages = {
     },
   },
   en: {
-    title: "Team · Raye Linux",
-    description: "The people contributing to Raye Linux development, translations and community.",
-    heading: "The Raye Linux team",
-    intro: "The people developing Raye, translating it and looking after its community.",
+    title: "Team · SlateOS",
+    description: "The people contributing to SlateOS development, translations and community.",
+    heading: "The SlateOS team",
+    intro: "The people developing Slate, translating it and looking after its community.",
     categories: {
       team: "Team", moderators: "Moderators", developers: "Developers",
       translators: "Translators", contributors: "Contributors", testers: "Testers",

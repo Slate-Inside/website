@@ -4,9 +4,9 @@ import io
 import os
 import unittest
 
-from raye_site import admin
-from raye_site.config import Config
-from raye_site.store import Store
+from slate_site import admin
+from slate_site.config import Config
+from slate_site.store import Store
 
 from helpers import Clock, TempDir
 
@@ -79,31 +79,31 @@ class AdminTests(unittest.TestCase):
 class ConfigTests(unittest.TestCase):
     def test_from_env(self):
         env = {
-            "RAYE_SITE_DB": "/x/site.db",
-            "RAYE_SITE_URL": "https://rayelinux.com/",
-            "RAYE_SITE_PORT": "9000",
+            "SLATE_SITE_DB": "/x/site.db",
+            "SLATE_SITE_URL": "https://slateos.invalid/",
+            "SLATE_SITE_PORT": "9000",
             "CREDENTIALS_DIRECTORY": "/run/creds",
         }
         cfg = Config.from_env(env)
         self.assertEqual(cfg.db_path, "/x/site.db")
-        self.assertEqual(cfg.site_url, "https://rayelinux.com")
+        self.assertEqual(cfg.site_url, "https://slateos.invalid")
         self.assertEqual(cfg.listen_port, 9000)
         self.assertEqual(cfg.listen_host, "127.0.0.1")
         self.assertIn("/run/creds/smtp_smtp.env", cfg.smtp_env_paths)
         self.assertEqual(cfg.smtp_tls_name, "mail.example.org")
 
     def test_defaults_and_state_directory(self):
-        cfg = Config.from_env({"STATE_DIRECTORY": "/var/lib/raye-site"})
-        self.assertEqual(cfg.db_path, "/var/lib/raye-site/site.db")
-        self.assertEqual(cfg.smtp_env_paths, ("/etc/raye-site/smtp.env",))
+        cfg = Config.from_env({"STATE_DIRECTORY": "/var/lib/slate-site"})
+        self.assertEqual(cfg.db_path, "/var/lib/slate-site/site.db")
+        self.assertEqual(cfg.smtp_env_paths, ("/etc/slate-site/smtp.env",))
 
     def test_listen_host_must_be_loopback(self):
         with self.assertRaises(ValueError):
-            Config.from_env({"RAYE_SITE_HOST": "0.0.0.0"})
+            Config.from_env({"SLATE_SITE_HOST": "0.0.0.0"})
 
     def test_site_url_must_be_https(self):
         with self.assertRaises(ValueError):
-            Config.from_env({"RAYE_SITE_URL": "http://rayelinux.com"})
+            Config.from_env({"SLATE_SITE_URL": "http://slateos.invalid"})
 
 
 if __name__ == "__main__":

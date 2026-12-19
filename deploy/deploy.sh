@@ -1,11 +1,11 @@
 #!/bin/sh
-# Deploy rayelinux.com. Idempotent: run it again after any change.
+# Deploy slateos.invalid. Idempotent: run it again after any change.
 #
 # The site lives on two servers:
 #   - the pages (site/) are served as files by the web server in front
-#     ($PAGES_TARGET, /var/www/raye-site);
+#     ($PAGES_TARGET, /var/www/slate-site);
 #   - the backend (backend/: forms, help bubble, its knowledge base) runs as
-#     raye-site.service on $BACKEND_TARGET, in $BACKEND_DIR.
+#     slate-site.service on $BACKEND_TARGET, in $BACKEND_DIR.
 # The web server's nginx config and the backend's systemd unit are set up on
 # those servers and are not touched here: this copies the site and restarts
 # the backend. Both need ssh to debian@<host> with passwordless sudo.
@@ -20,7 +20,7 @@
 set -eu
 
 HERE=$(cd "$(dirname "$0")/.." && pwd)
-STAGE=raye-site-stage
+STAGE=slate-site-stage
 
 cd "$HERE"
 
@@ -29,7 +29,7 @@ if [ ! -r deploy/site.env ]; then
     exit 1
 fi
 . ./deploy/site.env
-BACKEND_DIR=${BACKEND_DIR:-/opt/raye-site/backend}
+BACKEND_DIR=${BACKEND_DIR:-/opt/slate-site/backend}
 ONLY=${ONLY:-}
 case "$ONLY" in "" | pages | backend) ;; *)
     echo "ONLY must be pages or backend, not '$ONLY'" >&2
@@ -44,7 +44,7 @@ for name in PAGES_TARGET BACKEND_TARGET; do
     fi
 done
 # where build_support_kb.py finds the release notes and the Discord texts
-export RAYE_PUBLISH RAYE_DISCORD_TEXTS
+export SLATE_PUBLISH SLATE_DISCORD_TEXTS
 
 if [ "${SKIP_TESTS:-0}" != 1 ]; then
     echo "== tests"
@@ -68,9 +68,9 @@ if [ "$ONLY" != backend ]; then
         --exclude-from="$EXCLUDES" site "$PAGES_TARGET:$STAGE/"
     ssh "$PAGES_TARGET" "sudo sh -s" <<REMOTE
 set -eu
-install -d -m 0755 -o root -g root /var/www/raye-site
-rsync -rlt --safe-links --delete --chown=root:root --chmod=D755,F644 /home/debian/$STAGE/site/ /var/www/raye-site/
-curl -fsS -o /dev/null -w 'pages %{http_code}\n' -H 'Host: rayelinux.com' http://127.0.0.1/
+install -d -m 0755 -o root -g root /var/www/slate-site
+rsync -rlt --safe-links --delete --chown=root:root --chmod=D755,F644 /home/debian/$STAGE/site/ /var/www/slate-site/
+curl -fsS -o /dev/null -w 'pages %{http_code}\n' -H 'Host: slateos.invalid' http://127.0.0.1/
 REMOTE
 fi
 
@@ -84,20 +84,20 @@ if [ "$ONLY" != pages ]; then
 set -eu
 dir=$BACKEND_DIR
 # the service must already exist there: this script does not set servers up
-systemctl cat raye-site.service >/dev/null
+systemctl cat slate-site.service >/dev/null
 install -d -m 0755 -o root -g root "\$dir"
 rsync -rlt --safe-links --delete --exclude '__pycache__' --exclude '.pytest_cache' --chown=root:root --chmod=D755,F644 /home/debian/$STAGE/backend/ "\$dir/"
-chmod 755 "\$dir/raye-site-server" "\$dir/raye-site-admin"
+chmod 755 "\$dir/slate-site-server" "\$dir/slate-site-admin"
 install -m 0644 -o root -g root /home/debian/$STAGE/README.md "\$dir/../README.md"
-python3 -m compileall -q "\$dir/raye_site"
-systemctl restart raye-site.service
+python3 -m compileall -q "\$dir/slate_site"
+systemctl restart slate-site.service
 for i in 1 2 3 4 5 6 7 8 9 10; do
     curl -fsS http://127.0.0.1:8081/api/health >/dev/null 2>&1 && break
     sleep 1
 done
 curl -fsS http://127.0.0.1:8081/api/health
 echo
-systemctl is-active raye-site.service
+systemctl is-active slate-site.service
 REMOTE
 fi
 echo "== done"

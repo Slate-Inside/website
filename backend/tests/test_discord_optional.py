@@ -1,17 +1,17 @@
-"""Discord is optional: the Raye account is the only required identity. To be
-accepted, an applicant needs a linked Discord or a Raye Community account.
+"""Discord is optional: the Slate account is the only required identity. To be
+accepted, an applicant needs a linked Discord or a Slate Community account.
 A member without Discord is skipped (not retried) by the Discord grants, is
 never penalised for it, and can link Discord later."""
 
 import os
 import unittest
 
-from raye_site import applications as apps
-from raye_site import grants
-from raye_site import identity
-from raye_site import inactivity as ia
-from raye_site import staff as st
-from raye_site import team as tm
+from slate_site import applications as apps
+from slate_site import grants
+from slate_site import identity
+from slate_site import inactivity as ia
+from slate_site import staff as st
+from slate_site import team as tm
 
 from helpers import Clock, TempDir, make_config
 from test_applications import FakeOpener, good
@@ -164,9 +164,9 @@ class FileLookup(unittest.TestCase):
         self.assertIsNone(identity.community_has_account(Boom(), ACCOUNT))
 
     def test_config_reads_the_env(self):
-        from raye_site.config import Config
-        cfg = Config.from_env({"RAYE_COMMUNITY_ACCOUNTS_FILE": "/var/lib/raye-site/community.txt"})
-        self.assertEqual(cfg.community_accounts_path, "/var/lib/raye-site/community.txt")
+        from slate_site.config import Config
+        cfg = Config.from_env({"SLATE_COMMUNITY_ACCOUNTS_FILE": "/var/lib/slate-site/community.txt"})
+        self.assertEqual(cfg.community_accounts_path, "/var/lib/slate-site/community.txt")
         self.assertEqual(cfg.join_require_discord, "0")
 
 
@@ -287,7 +287,7 @@ class NoPenaltyWithoutDiscord(Base):
 
     def test_discord_sources_ignore_members_without_discord(self):
         import sqlite3
-        from raye_site import discord_activity, discord_good, sanctions, rescore
+        from slate_site import discord_activity, discord_good, sanctions, rescore
         name = self.add_members()
         for mod in (discord_activity, discord_good, sanctions, rescore):
             self.assertTrue(hasattr(mod, "__name__"))
@@ -303,8 +303,8 @@ class NoPenaltyWithoutDiscord(Base):
 class PanelRoute(unittest.TestCase):
     def test_accept_over_http_is_refused_with_no_contact_then_allowed(self):
         import http.client, json, threading
-        from raye_site import server as srv
-        from raye_site.store import Store
+        from slate_site import server as srv
+        from slate_site.store import Store
         token = "t0ken-" + "x" * 30
         with TempDir() as tmp:
             tokfile = os.path.join(tmp, "staff-token")

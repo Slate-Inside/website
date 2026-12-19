@@ -1,6 +1,6 @@
 """What a search engine reads on the V1 site: the sitemap (every page in both
 languages, with its hreflang pair), robots.txt, the IndexNow key file and the
-schema.org data of each page. Every address is on https://www.rayelinux.com
+schema.org data of each page. Every address is on https://www.slateos.invalid
 (build_pages.URL); the bare name redirects to it at the server.
 
 A data block, not a script: the CSP does not apply to it and nothing runs."""
@@ -47,13 +47,13 @@ def robots(site):
 def ldjson(site, lang, key, title):
     """The schema.org block of a page, or "" (the 404 has none)."""
     url, b = site.b.URL, site.b
-    org = {"@type": "Organization", "@id": url + "/#organization", "name": "Raye Linux",
-           "url": url + "/", "logo": url + "/assets/raye-mark.svg",
-           "email": "bonjour@rayelinux.com",
-           "sameAs": ["https://github.com/Raye-Linux", "https://codeberg.org/Raye-Linux",
-                      "https://gitlab.com/raye-linux", b.DISCORD]}
+    org = {"@type": "Organization", "@id": url + "/#organization", "name": "SlateOS",
+           "url": url + "/", "logo": url + "/assets/slate-mark.svg",
+           "email": "bonjour@slateos.invalid",
+           "sameAs": ["https://github.com/Slate-Inside", "https://codeberg.org/Slate-Inside",
+                      "https://gitlab.com/slate-inside", b.DISCORD]}
     if key == "home":
-        app = {"@type": "SoftwareApplication", "@id": url + "/#software", "name": "Raye Linux",
+        app = {"@type": "SoftwareApplication", "@id": url + "/#software", "name": "SlateOS",
                "description": V.HOME["description"][lang],
                "applicationCategory": "OperatingSystem", "operatingSystem": "Linux",
                "softwareVersion": V.VERSION, "isAccessibleForFree": True,
@@ -66,7 +66,7 @@ def ldjson(site, lang, key, title):
             info = b.release_info()
             app["downloadUrl"] = info["urls"]["r2"]
             app["datePublished"] = info["date"]
-        site_ = {"@type": "WebSite", "@id": url + "/#website", "name": "Raye Linux", "url": url + "/",
+        site_ = {"@type": "WebSite", "@id": url + "/#website", "name": "SlateOS", "url": url + "/",
                  "inLanguage": lang, "publisher": {"@id": url + "/#organization"}}
         data = {"@context": "https://schema.org", "@graph": [site_, org, app]}
     else:

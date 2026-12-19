@@ -6,9 +6,9 @@ Inspected for the first site-v2 iteration. These are contracts found in the repo
 
 `tools/build_pages.py` currently sets `V1_LIVE = True` and `DOWNLOAD_LIVE = True`. The current pages are therefore in `site/`; `site-v1/` is a previous staged snapshot. Text is paired in French and English in the Python content modules. French URLs are rooted at `/`, English at `/en/`. Earlier `/fr/` addresses are redirected by nginx.
 
-`tools/release.json` describes Raye Linux 1.0, published 2026-11-26, including the ISO URL, size and SHA-256. `tools/stats.json` contains dated counters; the homepage deliberately does not present these as live figures. `tools/site_v1_text.py` records benchmark versions and test conditions; these are not universal performance promises. `shots/README.md` describes screenshot provenance. The current published image assets are retained without alteration.
+`tools/release.json` describes SlateOS 1.0, published 2026-11-26, including the ISO URL, size and SHA-256. `tools/stats.json` contains dated counters; the homepage deliberately does not present these as live figures. `tools/site_v1_text.py` records benchmark versions and test conditions; these are not universal performance promises. `shots/README.md` describes screenshot provenance. The current published image assets are retained without alteration.
 
-`deploy/nginx/raye-site.conf` serves static pages and forwards `/api/` to the Python service on port 8081. The streaming support endpoint has buffering disabled. Application bodies are limited to 4 KB at nginx even though the backend's application reader permits 8 KB: future forms must respect the stricter deployed limit unless infrastructure is separately changed. `deploy/deploy.sh` builds/tests and publishes the old static tree; it has not been changed to deploy Next.js. There is also a hostname discrepancy worth resolving during an eventual deployment: generated canonical URLs use `www.rayelinux.com`, while the checked-in nginx config redirects `www` to the bare domain. This iteration retains the existing content's canonical convention.
+`deploy/nginx/slate-site.conf` serves static pages and forwards `/api/` to the Python service on port 8081. The streaming support endpoint has buffering disabled. Application bodies are limited to 4 KB at nginx even though the backend's application reader permits 8 KB: future forms must respect the stricter deployed limit unless infrastructure is separately changed. `deploy/deploy.sh` builds/tests and publishes the old static tree; it has not been changed to deploy Next.js. There is also a hostname discrepancy worth resolving during an eventual deployment: generated canonical URLs use `www.slateos.invalid`, while the checked-in nginx config redirects `www` to the bare domain. This iteration retains the existing content's canonical convention.
 
 ## Public contracts
 
@@ -25,7 +25,7 @@ Inspected for the first site-v2 iteration. These are contracts found in the repo
 
 ### Developer applications
 
-Source: `backend/raye_site/applications.py`, `server.py`, and `tools/site_v1.js`.
+Source: `backend/slate_site/applications.py`, `server.py`, and `tools/site_v1.js`.
 
 `POST /api/join` fields are `role`, `lang`, `email` or `account_token`, `discord`, `languages`, `skills`, `why`, `links`, `github`, `consent`, and the `website` honeypot. The developer role key is `developer`; other accepted keys are `beta`, `public-beta`, `beta-dev`, `moderator`, `translator`, and `other`.
 
@@ -36,8 +36,8 @@ JSON replies contain `ok`, `error`, `message`, and, on a successful real submiss
 ## Team roles, authentication and permissions
 
 - `team.py` owns membership, scores, probation, grants and revocations. `staff_routes.py` exposes authenticated member/application management under `/api/staff/`.
-- `grants.py` and `deploy/systemd/raye-team-grants.*` apply queued Discord roles outside the web process. Role IDs and the bot-token location are server configuration, not frontend constants.
-- `staff_auth.py` currently uses a Raye-account signed-ticket flow: auth start, callback, then session creation. It verifies Ed25519 signatures, audience, expiration, state and one-use nonces. Sessions last 12 hours and store token hashes. Permission checks remain server-side.
+- `grants.py` and `deploy/systemd/slate-team-grants.*` apply queued Discord roles outside the web process. Role IDs and the bot-token location are server configuration, not frontend constants.
+- `staff_auth.py` currently uses a Slate-account signed-ticket flow: auth start, callback, then session creation. It verifies Ed25519 signatures, audience, expiration, state and one-use nonces. Sessions last 12 hours and store token hashes. Permission checks remain server-side.
 - `/api/team/internal/*` serves machine-to-machine badge synchronization, account linking and developer events. It requires both an internal bearer token and an IP allowlist. It must never become a browser API.
 - Internal linking accepts `discord` and `account_id`; staff member management also handles GitHub/email linkage. A typed username alone is not proof of account ownership.
 
