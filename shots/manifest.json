@@ -1,90 +1,90 @@
 {
   "desktop-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "desktop-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "control-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "control-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "desktop-choice-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "desktop-choice-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "explorer-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "explorer-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "lock-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "lock-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "quick-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "quick-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "settings-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "settings-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "steam-store-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "steam-store-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "taskmgr-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "taskmgr-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "uac-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "uac-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "win-x-en": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   },
   "win-x-fr": {
     "version": "1.0",
-    "date": "2026-11-26"
+    "date": "2026-12-20"
   }
 }
