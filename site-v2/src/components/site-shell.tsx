@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Viewport } from "next";
-import { headers } from "next/headers";
 import Script from "next/script";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
@@ -10,8 +9,9 @@ import "@/app/globals.css";
 
 export const siteViewport: Viewport = { themeColor: "#000000", colorScheme: "dark light" };
 
-export async function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+// A static export (GitHub Pages): no per-request nonce, so no nonce attributes.
+export function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const nonce = undefined;
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>

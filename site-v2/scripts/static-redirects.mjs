@@ -1,0 +1,52 @@
+// After `next build` (output: "export"): GitHub Pages cannot send redirects,
+// so each old address gets a small page that moves the visitor on, keeping
+// the #part and ?query. Search engines follow the canonical link and the
+// meta refresh. Also keeps /legacy/ (the raw copies the pages are built
+// from) out of search results.
+import { mkdir, readFile, writeFile, access } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const out = path.join(root, "out");
+const SITE = "https://www.slateinside.com";
+const routes = JSON.parse(await readFile(path.join(root, "src/content/legacy-routes.json"), "utf8"));
+
+const moves = [
+  ["/fr/", "/"],
+  ["/download/", "/en/download/"],
+  ["/roadmap/", "/en/whats-new/"],
+  ["/avis/", "/#avis"],
+  ["/en/reviews/", "/en/#reviews"],
+];
+// the coming-soon site had French under /fr/; it is at the root now
+for (const { source } of routes) {
+  if (!source.startsWith("/en/")) moves.push([`/fr${source}`, source]);
+}
+
+function page(target) {
+  const href = target.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+  return `<!doctype html>
+<html><head><meta charset="utf-8">
+<title>SlateOS</title>
+<link rel="canonical" href="${SITE}${href}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${href}">
+<script>location.replace(${JSON.stringify(target)}.split("#")[0] + location.search + (location.hash || (${JSON.stringify(target)}.includes("#") ? "#" + ${JSON.stringify(target)}.split("#")[1] : "")))</script>
+</head><body><a href="${href}">${SITE}${href}</a></body></html>
+`;
+}
+
+let written = 0;
+for (const [from, to] of moves) {
+  const file = path.join(out, from, "index.html");
+  // never replace a real page
+  try { await access(file); continue; } catch {}
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, page(to));
+  written++;
+}
+const robots = path.join(out, "robots.txt");
+const text = await readFile(robots, "utf8");
+if (!text.includes("Disallow: /legacy/")) await writeFile(robots, text.replace("Disallow: /api/\n", "Disallow: /api/\nDisallow: /legacy/\n"));
+console.log(`static-redirects: ${written} redirect pages`);
