@@ -1404,7 +1404,7 @@ def source(lang):
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️]")
 ROADMAP_STATES = ("done", "doing", "planned")
 # the Discord colour of a section, as one of the page's tones
-ROADMAP_TONES = {"3ddc97": "done", "9b6bff": "doing", "f5b942": "next", "8a8f98": "later"}
+ROADMAP_TONES = {"3ddc97": "done", "838894": "doing", "f5b942": "next", "8a8f98": "later"}
 def roadmap_clean(text):
     """The Discord text without its emoji: the key of the French table."""
     return re.sub(r"\s+", " ", EMOJI.sub("", text)).strip()
