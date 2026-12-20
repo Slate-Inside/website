@@ -101,14 +101,13 @@ JOIN = {
         (L("Vous recevez votre rôle", "You get your role"),
          L("Si c'est oui, vous recevez le rôle sur notre serveur Discord, avec son salon privé, "
            "si vous avez connecté Discord ; sinon tout vous arrive par courriel et sur une page "
-           "privée du site, et Slate Community est votre salon. Pour être accepté, il faut Discord "
-           "ou un compte Slate Community (connexion à community.slateinside.com avec votre compte "
-           "Slate). Pour la bêta privée et la bêta Dev, l'équipe ajoute aussi le badge à votre compte "
+           "privée du site (Slate Community, notre salon, est encore en construction). Pour être "
+           "accepté, il faut pour l'instant un compte Discord. Pour la bêta privée et la bêta Dev, l'équipe ajoute aussi le badge à votre compte "
            "Slate : il débloque le canal dans Paramètres › Slate Update › Slate Insider.",
            "If it's a yes, you get the role on our Discord server, with its private channel, "
            "if you connected Discord; otherwise everything reaches you by email and on a private "
-           "page of the site, and Slate Community is your chat. To be accepted you need Discord or "
-           "a Slate Community account (sign in to community.slateinside.com with your Slate account). "
+           "page of the site (Slate Community, our chat, is still being built). For now, to be "
+           "accepted you need a Discord account. "
            "For the private beta and the Dev beta, the team also adds the badge to your Slate "
            "account: it unlocks the channel in Settings › Slate Update › Slate Insider.")),
         (L("Vous partez quand vous voulez", "You leave whenever you like"),
@@ -441,14 +440,14 @@ FORM = {
     "discord_account": L("Compte Discord (facultatif)", "Discord account (optional)"),
     "discord_link_hint": L("Facultatif. Avec Discord, le rôle est donné à ce compte ; Discord nous "
                            "transmet seulement son identifiant et votre nom d'utilisateur. Sans "
-                           "Discord, tout arrive par courriel et sur une page privée du site, et "
-                           "Slate Community est votre salon. Pour être accepté, il faut Discord ou "
-                           "un compte Slate Community.",
+                           "Discord, tout arrive par courriel et sur une page privée du site "
+                           "(Slate Community est encore en construction). Pour l'instant, il faut "
+                           "Discord pour être accepté.",
                            "Optional. With Discord, the role is given to this account; Discord "
                            "only gives us its id and your username. Without Discord, everything "
-                           "reaches you by email and on a private page of the site, and Slate "
-                           "Community is your chat. To be accepted you need Discord or a Slate "
-                           "Community account."),
+                           "reaches you by email and on a private page of the site (Slate "
+                           "Community is still being built). For now, you need Discord to be "
+                           "accepted."),
     "discord_connect": L("Connecter Discord (facultatif)", "Connect Discord (optional)"),
     "discord_change": L("Utiliser un autre compte", "Use another account"),
     "discord_connected": L("Connecté : {name}", "Connected: {name}"),
@@ -544,10 +543,10 @@ COMMUNITY = {
     "h1": L("Les gens de Slate.", "The people of Slate."),
     "lede": L("La communauté se retrouve sur Discord, en anglais et en français. C'est là "
               "qu'on pose ses questions, qu'on signale un bogue et qu'on propose ce qui viendra "
-              "ensuite. Slate Community, le clavardage de Slate, est ouverte en bêta à côté.",
+              "ensuite. Slate Community, le clavardage de Slate, est encore en construction.",
               "The community meets on Discord, in English and French. That's where you ask "
               "questions, report a bug and suggest what comes next. Slate Community, Slate's own "
-              "chat, is open as a beta next to it."),
+              "chat, is still being built."),
     "description": L("Le serveur Discord de SlateOS : aide en anglais et en français, bogues, "
                      "idées et nouvelles. Le nombre de membres en direct, et comment y entrer.",
                      "The SlateOS Discord server: help in English and French, bugs, ideas "
@@ -584,17 +583,15 @@ COMMUNITY = {
          L("Ce qui fonctionne, ce qui ne fonctionne pas, et comment.",
            "What runs, what doesn't, and how.")),
     ],
-    "chat_title": L("Slate Community, en bêta", "Slate Community, in beta"),
-    "chat": L("Slate Community est le clavardage de Slate, sur le site et dans SlateOS. Vous y "
-              "entrez avec votre compte Slate, et vos rôles et badges vous suivent. C'est un "
-              "début : les salons du serveur Discord, les images, les messages privés et les "
-              "tickets arrivent avec la 1.1. D'ici là, l'aide et les bogues restent sur "
-              "Discord. Ce qu'elle garde est sur la page {privacy}.",
-              "Slate Community is Slate's own chat, on the website and in SlateOS. You enter "
-              "it with your Slate account, and your roles and badges follow you. It's a start: "
-              "the Discord server's channels, images, private messages and tickets come with "
-              "1.1. Until then, help and bugs stay on Discord. What it keeps is on the "
-              "{privacy} page."),
+    "chat_title": L("Slate Community, bientôt", "Slate Community, coming soon"),
+    "chat": L("Slate Community sera le clavardage de Slate, sur le site et dans SlateOS : vous y "
+              "entrerez avec votre compte Slate, et vos rôles et badges vous suivront. Elle n'est pas "
+              "encore ouverte : nous la construisons. D'ici là, l'aide et les bogues passent par "
+              "Discord. Ce que nous gardons est sur la page {privacy}.",
+              "Slate Community will be Slate's own chat, on the website and in SlateOS: you'll "
+              "enter it with your Slate account, and your roles and badges will follow you. It "
+              "isn't open yet: we're still building it. Until then, help and bugs go through "
+              "Discord. What we keep is on the {privacy} page."),
     "chat_go": L("Ouvrir Slate Community", "Open Slate Community"),
     "privacy_word": L("Confidentialité", "Privacy"),
     "help_title": L("Aller plus loin", "Going further"),

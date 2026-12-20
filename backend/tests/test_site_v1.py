@@ -572,7 +572,10 @@ class PeopleAndLegalTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 self.assertIn("data-community", text)
                 self.assertIn(f'href="{B.DISCORD}"', text)
-                self.assertIn(f'href="{B.COMMUNITY_CHAT}"', text)
+                if getattr(B, "COMMUNITY_OPEN", True):
+                    self.assertIn(f'href="{B.COMMUNITY_CHAT}"', text)
+                else:  # still being built: no button to it yet
+                    self.assertNotIn(f'href="{B.COMMUNITY_CHAT}"', text)
                 self.assertNotIn("<iframe", text)
         js = read("assets/v1.js")
         self.assertIn('"/api/community"', js)

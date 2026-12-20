@@ -28,6 +28,8 @@ URL = "https://www.slateinside.com"
 DISCORD = "https://www.slateinside.com/discord"
 # Slate Community, Slate's own chat (open as a beta since 1.0)
 COMMUNITY_CHAT = "https://community.slateinside.com/"
+# SlateOS: Slate Community is still being built; True puts its buttons back
+COMMUNITY_OPEN = False
 RELEASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release.json")
 # the same list as #roadmap on the Discord, copied here by roadmap/update.sh
 ROADMAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "roadmap.json")
