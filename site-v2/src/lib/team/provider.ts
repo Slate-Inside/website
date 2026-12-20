@@ -1,5 +1,4 @@
 import "server-only";
-import { connection } from "next/server";
 import { publicTeamResponseSchema, type TeamDirectoryResult } from "./schema";
 
 const MAX_RESPONSE_BYTES = 256 * 1024;
@@ -50,7 +49,6 @@ async function readBoundedBytes(response: Response, maxBytes: number): Promise<B
 }
 
 export async function getTeamDirectory(): Promise<TeamDirectoryResult> {
-  await connection();
   const target = teamEndpointUrl();
   if (target.status === "not-configured") return { status: "not-configured" };
   if (target.status === "invalid") return { status: "unavailable" };
@@ -58,7 +56,7 @@ export async function getTeamDirectory(): Promise<TeamDirectoryResult> {
   try {
     const response = await fetch(target.url, {
       headers: { Accept: "application/json" },
-      cache: "no-store",
+      cache: "force-cache", // static export: read once, when the site is built
       redirect: "error",
       signal: AbortSignal.timeout(5000),
     });
@@ -86,7 +84,6 @@ export async function getTeamDirectory(): Promise<TeamDirectoryResult> {
 }
 
 export async function getTeamAvatarBundle(): Promise<TeamAvatarBundleResult> {
-  await connection();
   const target = teamEndpointUrl();
   if (target.status !== "ok") return { avatars: {}, fallback: true };
 
@@ -94,7 +91,7 @@ export async function getTeamAvatarBundle(): Promise<TeamAvatarBundleResult> {
     const bundleUrl = new URL("/api/team/avatars", target.url.origin);
     const response = await fetch(bundleUrl, {
       headers: { Accept: "application/json" },
-      cache: "no-store",
+      cache: "force-cache", // static export: read once, when the site is built
       redirect: "error",
       signal: AbortSignal.timeout(8000),
     });

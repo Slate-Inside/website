@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "import:legacy": "node scripts/import-legacy.mjs",
     "check:site": "node scripts/check-site.mjs",
-    "check:join": "node scripts/check-join-overflow.mjs"
+    "check:join": "node scripts/check-join-overflow.mjs",
+    "build:static": "npm run import:legacy && next build && node scripts/static-redirects.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.88.0",

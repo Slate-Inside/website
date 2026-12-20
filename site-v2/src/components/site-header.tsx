@@ -9,6 +9,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { DocsSearch } from "./docs-search";
 import { AccountButton } from "./reviews/account-button";
 import { SIGN_UP, signInHref } from "@/lib/account-links";
+import { COMMUNITY_OPEN, SERVER_FEATURES } from "@/lib/features";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   const t = messages[locale];
@@ -16,7 +17,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const links = [
     { href: pageHref("docs", locale), label: t.nav.docs },
     { href: pageHref("whatsNew", locale), label: t.nav.whatsNew },
-    { href: pageHref("reviews", locale), label: t.nav.reviews },
+    ...(SERVER_FEATURES ? [{ href: pageHref("reviews", locale), label: t.nav.reviews }] : []),
     { href: pageHref("team", locale), label: t.nav.team },
     { href: pageHref("community", locale), label: t.nav.community },
     { href: pageHref("download", locale), label: t.nav.download },
@@ -58,14 +59,16 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 <span>{t.discord.name}</span>
                 <span className="visually-hidden"> {t.discord.newTab}</span>
               </a>
-              <a
-                className="icon-button"
-                href={externalLinks.community}
-                aria-label={t.community.openCommunity}
-                title={t.community.openCommunity}
-              >
-                <MessageSquare size={17} aria-hidden="true" />
-              </a>
+              {COMMUNITY_OPEN && (
+                <a
+                  className="icon-button"
+                  href={externalLinks.community}
+                  aria-label={t.community.openCommunity}
+                  title={t.community.openCommunity}
+                >
+                  <MessageSquare size={17} aria-hidden="true" />
+                </a>
+              )}
               <a
                 className="icon-button"
                 href={externalLinks.github}
@@ -77,7 +80,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
               <ThemeToggle lightLabel={t.nav.lightTheme} darkLabel={t.nav.darkTheme} />
               <LanguageLink locale={locale} label={t.nav.language} />
             </div>
-            <AccountButton labels={{ signIn: t.nav.signIn, signUp: t.nav.signUp, signOut: t.nav.signOut }} />
+            {SERVER_FEATURES && <AccountButton labels={{ signIn: t.nav.signIn, signUp: t.nav.signUp, signOut: t.nav.signOut }} />}
           </div>
           <MobileNav label={t.nav.menu}>
             <nav aria-label={t.nav.label}>
@@ -91,10 +94,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
                 {t.discord.join}
                 <span className="visually-hidden"> {t.discord.newTab}</span>
               </a>
-              <a href={externalLinks.community}>{t.community.openCommunity}</a>
+              {COMMUNITY_OPEN && <a href={externalLinks.community}>{t.community.openCommunity}</a>}
               <a href={externalLinks.github}>{t.nav.github}</a>
-              <a href={signInHref(reviewsReturn[locale])}>{t.nav.signIn}</a>
-              <a href={SIGN_UP}>{t.nav.signUp}</a>
+              {SERVER_FEATURES && <a href={signInHref(reviewsReturn[locale])}>{t.nav.signIn}</a>}
+              {SERVER_FEATURES && <a href={SIGN_UP}>{t.nav.signUp}</a>}
             </nav>
           </MobileNav>
         </div>

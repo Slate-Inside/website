@@ -1,11 +1,15 @@
-# Publishes site/ (the built pages) to GitHub Pages at www.slateinside.com
-# on every push to main. Files listed in deploy/not-yet-public stay off.
+# Builds the website (site-v2, Next.js, exported to plain files) and
+# publishes it to GitHub Pages at www.slateinside.com on every push to main.
+# A push to any site-v2-* branch only builds it: the result is kept as the
+# run's "github-pages" artifact, to look at before it goes live.
+# site-v2 takes its secondary pages from site/ (built by
+# tools/build_pages.py), so a change there republishes too.
 name: Publish the website
 
 on:
   push:
-    branches: [main]
-    paths: ["site/**", "deploy/not-yet-public", ".github/workflows/pages.yml"]
+    branches: [main, "site-v2-*"]
+    paths: ["site/**", "site-v2/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -14,25 +18,43 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site-v2/package-lock.json
+      - name: Build site-v2
+        working-directory: site-v2
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run build:static
+      - name: Gather the public pages
+        run: |
+          mv site-v2/out public
+          echo www.slateinside.com > public/CNAME
+          # Pages would otherwise hide _next/, where the scripts and styles are
+          touch public/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
   publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Gather the public pages
-        run: |
-          mkdir -p public
-          rsync -a --exclude-from=<(grep -v '^#' deploy/not-yet-public | grep -v '^$') site/ public/
-          echo www.slateinside.com > public/CNAME
-          touch public/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
       - id: deploy
         uses: actions/deploy-pages@v4

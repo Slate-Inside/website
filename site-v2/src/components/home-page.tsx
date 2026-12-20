@@ -22,6 +22,7 @@ import { StructuredData } from "./structured-data";
 import { HomeReviews } from "./reviews/home-reviews";
 import { DiscordCard } from "./discord-card";
 import { SiteStats } from "./site-stats";
+import { SERVER_FEATURES, SHOW_STATS } from "@/lib/features";
 import { HomeHeaderScroll } from "./home-header-scroll";
 
 const features = [
@@ -90,10 +91,10 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
           <figcaption className="hero-shot-caption">{t.hero.shotCaption}</figcaption>
         </figure>
-        <div className="hero-proof"><SiteStats locale={locale} /></div>
+        {SHOW_STATS && <div className="hero-proof"><SiteStats locale={locale} /></div>}
       </section>
 
-      <HomeReviews locale={locale} />
+      {SERVER_FEATURES && <HomeReviews locale={locale} />}
 
       <section id="why" className="why-section container" aria-labelledby="why-title">
         <div className="section-head">

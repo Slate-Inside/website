@@ -1,10 +1,9 @@
-import { headers } from "next/headers";
 import Script from "next/script";
 import { getLegacyPage, legacyStyles } from "@/lib/legacy";
 
-export async function LegacyPage({ pathname }: { pathname: string }) {
+export function LegacyPage({ pathname }: { pathname: string }) {
   const page = getLegacyPage(pathname);
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const nonce = undefined;
 
   return (
     <>

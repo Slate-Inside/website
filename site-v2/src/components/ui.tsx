@@ -6,7 +6,7 @@ export function Brand({ locale, label }: { locale: Locale; label: string }) {
   return (
     <a className="brand" href={locales[locale].home} aria-label={label}>
       <Image src="/assets/slate-mark.svg" width={40} height={40} alt="" unoptimized />
-      <span>slate<span className="brand-linux">linux</span></span>
+      <span>SlateOS</span>
     </a>
   );
 }
