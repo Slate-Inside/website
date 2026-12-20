@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the static pages of slateos.invalid, French and English, from one
+"""Writes the static pages of slateinside.com, French and English, from one
 template so the two languages never drift apart.
 
     python3 tools/build_pages.py
@@ -23,11 +23,11 @@ import legal_text  # noqa: E402
 import roadmap_text  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
-URL = "https://www.slateos.invalid"
+URL = "https://www.slateinside.com"
 # the community server; a permanent invite to #welcome
-DISCORD = "https://www.slateos.invalid/discord"
+DISCORD = "https://www.slateinside.com/discord"
 # Slate Community, Slate's own chat (open as a beta since 1.0)
-COMMUNITY_CHAT = "https://community.slateos.invalid/"
+COMMUNITY_CHAT = "https://community.slateinside.com/"
 RELEASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "release.json")
 # the same list as #roadmap on the Discord, copied here by roadmap/update.sh
 ROADMAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "roadmap.json")
@@ -44,7 +44,7 @@ DOWNLOAD_LIVE = True
 V1_LIVE = True
 
 # The GitHub mirror needs the Slate-Inside/releases repository to be public.
-# Until it is, the page offers dl.slateos.invalid only, and no step mentions parts.
+# Until it is, the page offers dl.slateinside.com only, and no step mentions parts.
 GITHUB_MIRROR = False
 
 # IndexNow (Bing, Yandex, Seznam, Naver): this key is public by design, the
@@ -482,7 +482,7 @@ def download(lang, shell=None):
 <h2 id="bug-title">{d['bug']}</h2>
 <p>{d['bug_text']}</p>
 <p><a href="{DISCORD}" rel="noopener">{d['bug_issue']}</a> · {d['bug_mail']}
-<a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a></p>
+<a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a></p>
 </section>
 </div>
 </main>
@@ -561,7 +561,7 @@ def structured_data(lang):
              "name": "SlateOS",
              "url": URL + "/",
              "logo": URL + "/assets/slate-eye.svg",
-             "email": "bonjour@slateos.invalid",
+             "email": "bonjour@slateinside.com",
              "sameAs": ["https://github.com/Slate-Inside", "https://codeberg.org/Slate-Inside",
                         "https://gitlab.com/slate-inside", DISCORD]},
         ],
@@ -666,7 +666,7 @@ def footer(lang, note=""):
 <h2>{f['help']}</h2>
 <ul>
 <li><a href="{DISCORD}" rel="noopener">Discord</a></li>
-<li><a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a></li>
+<li><a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a></li>
 </ul>
 </div>
 <div>
@@ -770,7 +770,7 @@ HOME = {
             ("Qui fait SlateOS ?",
              "SlateOS est un fork libre de Raye Linux 2.0, repris sous un autre nom et avec "
              "une autre identité visuelle, comme le demandent les licences et la marque de "
-             "Raye Linux. Pour nous écrire : bonjour@slateos.invalid, ou "
+             "Raye Linux. Pour nous écrire : bonjour@slateinside.com, ou "
              "github.com/Slate-Inside."),
             ("C'est gratuit ?",
              "Oui. SlateOS ne coûte rien à télécharger ni à utiliser, et il n'y a "
@@ -955,7 +955,7 @@ HOME = {
             ("Who makes SlateOS?",
              "SlateOS is a free fork of Raye Linux 2.0, carried on under its own name and "
              "look, as Raye Linux's licenses and trademark ask. To reach us: "
-             "bonjour@slateos.invalid, or github.com/Slate-Inside."),
+             "bonjour@slateinside.com, or github.com/Slate-Inside."),
             ("Is it free?",
              "Yes. SlateOS costs nothing to download or use, and there are no ads in "
              "it."),
@@ -1261,17 +1261,17 @@ def privacy(lang):
 
 
 LEGAL_DESCRIPTION = {
-    "privacy": {"en": "How SlateOS and slateos.invalid handle your personal information: "
+    "privacy": {"en": "How SlateOS and slateinside.com handle your personal information: "
                       "what is kept, why, for how long, and your rights.",
-                "fr": "Comment SlateOS et slateos.invalid traitent vos renseignements "
+                "fr": "Comment SlateOS et slateinside.com traitent vos renseignements "
                       "personnels : ce qui est gardé, pourquoi, combien de temps, et vos droits."},
-    "terms": {"en": "The terms of use of SlateOS and of the slateos.invalid website, "
+    "terms": {"en": "The terms of use of SlateOS and of the slateinside.com website, "
                     "including the public beta.",
-              "fr": "Les conditions d'utilisation de SlateOS et du site slateos.invalid, "
+              "fr": "Les conditions d'utilisation de SlateOS et du site slateinside.com, "
                     "y compris la bêta publique."},
-    "notice": {"en": "Legal notice of slateos.invalid: who publishes the SlateOS website "
+    "notice": {"en": "Legal notice of slateinside.com: who publishes the SlateOS website "
                      "and how to reach us.",
-               "fr": "Mentions légales de slateos.invalid : qui publie le site de SlateOS "
+               "fr": "Mentions légales de slateinside.com : qui publie le site de SlateOS "
                      "et comment nous joindre."},
     "licenses": {"en": "The free licenses of SlateOS and of the software it includes, "
                        "and the trademarks it names.",
@@ -1300,8 +1300,8 @@ def legal(lang, page):
 
 
 # The source code page. Every repository is on GitHub and copied, commit for
-# commit, to Codeberg, GitLab, a copy on Cloudflare (dl.slateos.invalid/git) and our
-# own Forgejo server (git.slateos.invalid).
+# commit, to Codeberg, GitLab, a copy on Cloudflare (dl.slateinside.com/git) and our
+# own Forgejo server (git.slateinside.com).
 # GitLab reserves the names "files" and "update", so those two carry a prefix there.
 REPOS = [
     ("iso", "The build of the installation image and the base packages.",
@@ -1344,7 +1344,7 @@ SOURCE = {
            "where": "Where to find it", "repo": "Repository", "ours": "Slate server",
            "help": "Found a bug or want to suggest something? Tell us on "
                    "<a href=\"{discord}\" rel=\"noopener\">Discord</a> or at "
-                   "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. Want to contribute? Read the "
+                   "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>. Want to contribute? Read the "
                    "<a href=\"https://github.com/Slate-Inside/.github/blob/main/CONTRIBUTING.md\" rel=\"noopener\">contributor guide</a>."},
     "fr": {"title": "Code source",
            "description": "Tout le code source de SlateOS, un logiciel libre : chaque dépôt, "
@@ -1356,7 +1356,7 @@ SOURCE = {
            "where": "Où le trouver", "repo": "Dépôt", "ours": "Serveur Slate",
            "help": "Un bogue, une idée ? Dites-le-nous sur "
                    "<a href=\"{discord}\" rel=\"noopener\">Discord</a> ou à "
-                   "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. Envie de contribuer ? Lisez le "
+                   "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>. Envie de contribuer ? Lisez le "
                    "<a href=\"https://github.com/Slate-Inside/.github/blob/main/CONTRIBUTING.md\" rel=\"noopener\">guide des contributeurs</a> (en anglais)."},
 }
 
@@ -1368,7 +1368,7 @@ def source(lang):
         links = [("GitHub", f"https://github.com/Slate-Inside/{name}"),
                  ("Codeberg", f"https://codeberg.org/Slate-Inside/{name}"),
                  ("GitLab", f"https://gitlab.com/slate-inside/{GITLAB_NAME.get(name, name)}"),
-                 ("Cloudflare", f"https://dl.slateos.invalid/git/{name}.git"),
+                 ("Cloudflare", f"https://dl.slateinside.com/git/{name}.git"),
                  (s["ours"], f"https://github.com/Slate-Inside/{name}")]
         buttons = " · ".join(f'<a href="{url}" rel="noopener">{label}</a>' for label, url in links)
         rows.append(f'<tr><th scope="row">{name}</th><td>{fr if lang == "fr" else en}</td>'
@@ -1561,7 +1561,7 @@ def not_found():
 
 
 def chooser():
-    """The bare slateos.invalid: no language of its own. lang.js sends the
+    """The bare slateinside.com: no language of its own. lang.js sends the
     visitor on to /fr/ or /en/ before the page draws; without scripts, the
     two links are all there is."""
     links = "\n".join(

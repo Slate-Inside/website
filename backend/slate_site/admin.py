@@ -42,7 +42,7 @@ def _cell(value: str) -> str:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="slate-site-admin",
-                                     description="Launch list of slateos.invalid")
+                                     description="Launch list of slateinside.com")
     parser.add_argument("--db", default=DEFAULT_DB, help="database file")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("count", help="pending, confirmed and unsubscribed addresses")
@@ -228,7 +228,7 @@ def team_command(args, join) -> int:
                 m = group.member(sample_dm["discord"])
                 print("--- sample Discord DM to %s ---\n%s" % (
                     m["discord"], account_required_dm(
-                        m, "https://www.slateos.invalid/api/team/link-account?t=<token>", days=args.days)))
+                        m, "https://www.slateinside.com/api/team/link-account?t=<token>", days=args.days)))
         print(f"{'queued' if args.send else 'would notify'}: {len(todo)}")
         return 0
     if args.what == "ask-github":

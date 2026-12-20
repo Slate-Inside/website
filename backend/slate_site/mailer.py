@@ -84,12 +84,12 @@ def send(settings: SmtpSettings, msg, to: str, tls_name: str, cafile: str | None
     envelope_from = _address(settings.sender).addr_spec
     with _SMTP(tls_name, timeout) as smtp:
         smtp.connect(settings.host, settings.port)
-        smtp.ehlo("slateos.invalid")
+        smtp.ehlo("slateinside.com")
         if not smtp.has_extn("starttls"):
             # never log in without TLS
             raise smtplib.SMTPNotSupportedError("server does not offer STARTTLS")
         smtp.starttls(context=context)
-        smtp.ehlo("slateos.invalid")
+        smtp.ehlo("slateinside.com")
         smtp.login(settings.user, settings.password)
         smtp.send_message(msg, from_addr=envelope_from, to_addrs=[to])
 

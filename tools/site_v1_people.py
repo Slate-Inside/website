@@ -130,7 +130,7 @@ def discord_link(lang, return_path):
 
 
 def account_link(lang, return_path):
-    """The Slate account, detected by email and linked via account.slateos.invalid.
+    """The Slate account, detected by email and linked via account.slateinside.com.
     Keeps the standard #email input + label so validation and fallback work cleanly."""
     f = J.FORM
     signin = "/api/site/auth/start?return=" + return_path
@@ -371,25 +371,25 @@ def people_band(site, lang):
 
 LEGAL_EYEBROW = {"fr": "Légal", "en": "Legal"}
 LEGAL_DESCRIPTION = {
-    "privacy": {"fr": "Ce que slateos.invalid et SlateOS gardent sur vous : candidatures, liste "
+    "privacy": {"fr": "Ce que slateinside.com et SlateOS gardent sur vous : candidatures, liste "
                       "de courriels, rapports de bogue. Combien de temps, et vos droits.",
-                "en": "What slateos.invalid and SlateOS keep about you: applications, mailing "
+                "en": "What slateinside.com and SlateOS keep about you: applications, mailing "
                       "list, bug reports. How long, and your rights."},
     "terms": {"fr": "Les conditions d'utilisation du site, du logiciel SlateOS, de la "
                     "communauté et des rôles de l'équipe.",
               "en": "The terms of use of the site, the SlateOS software, the community and "
                     "the team roles."},
-    "cookies": {"fr": "Les témoins (cookies) et le stockage local de slateos.invalid : aucun "
+    "cookies": {"fr": "Les témoins (cookies) et le stockage local de slateinside.com : aucun "
                       "aujourd'hui, sauf votre langue si vous la choisissez.",
-                "en": "The cookies and local storage of slateos.invalid: none today, except "
+                "en": "The cookies and local storage of slateinside.com: none today, except "
                       "your language if you pick one."},
     "betaterms": {"fr": "Les conditions pour tester les bêtas de SlateOS : ce qu'une bêta "
                         "peut faire, ce que nous demandons, et comment partir.",
                   "en": "The terms for testing SlateOS betas: what a beta can do, what we "
                         "ask, and how to leave."},
-    "notice": {"fr": "Qui publie slateos.invalid, où il est hébergé et comment signaler un "
+    "notice": {"fr": "Qui publie slateinside.com, où il est hébergé et comment signaler un "
                      "problème.",
-               "en": "Who publishes slateos.invalid, where it is hosted and how to report a "
+               "en": "Who publishes slateinside.com, where it is hosted and how to report a "
                      "problem."},
     "licenses": {"fr": "Les licences des composants de SlateOS, et les marques.",
                  "en": "The licenses of SlateOS's parts, and the trademarks."},

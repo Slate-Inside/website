@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True
 from test_site import (FORBIDDEN, ROOT, TOOLS, V1_LIVE, V1_DOWNLOAD, V1_TEXT,  # noqa: E402
                        builder, coming_soon_only, read)
 
-URL = "https://www.slateos.invalid"
+URL = "https://www.slateinside.com"
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 XHTML = "{http://www.w3.org/1999/xhtml}"
 # every public page, both languages (not the chooser at / nor the 404)
@@ -265,7 +265,7 @@ class IndexNowTests(unittest.TestCase):
         import indexnow
         body = indexnow.payload(indexnow.sitemap_urls())
         key = builder().INDEXNOW_KEY
-        self.assertEqual(body["host"], "www.slateos.invalid")
+        self.assertEqual(body["host"], "www.slateinside.com")
         self.assertEqual(body["key"], key)
         self.assertEqual(body["keyLocation"], f"{URL}/{key}.txt")
         self.assertEqual(len(body["urlList"]), sum(len(v) for v in PUBLIC.values()))

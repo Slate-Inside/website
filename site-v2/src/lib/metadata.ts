@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { messages } from "@/content/messages";
 import { locales, type Locale } from "./locales";
 
-export const siteOrigin = "https://www.slateos.invalid";
+export const siteOrigin = "https://www.slateinside.com";
 export function homeMetadata(locale: Locale): Metadata {
   const t = messages[locale];
   const image = { url: `/assets/shots/desktop-${locale}-1600.jpg`, width: 1600, height: 1000, alt: t.hero.shotAlt };

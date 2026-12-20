@@ -107,7 +107,7 @@ class LegalFaqTests(unittest.TestCase):
                                           r"quand ils ouvriront|planned and not open|"
                                           r"sont prévus|not built yet|pas encore construit)")
         self.assertIn("Settings › Slate Update › Slate Insider", page("en/beta-terms"))
-        self.assertIn("account.slateos.invalid", page("en/privacy"))
+        self.assertIn("account.slateinside.com", page("en/privacy"))
 
     def test_the_faq_answers_data_and_accounts(self):
         en, fr = page("en/questions"), page("questions")
@@ -123,8 +123,8 @@ class LegalFaqTests(unittest.TestCase):
         self.assertIn("DATA AND PRIVACY", facts)
         self.assertIn("no usage reports and no crash reports", facts)
         self.assertNotIn("not open yet", facts)
-        self.assertIn("account.slateos.invalid", facts)
-        self.assertIn("community.slateos.invalid", facts)
+        self.assertIn("account.slateinside.com", facts)
+        self.assertIn("community.slateinside.com", facts)
 
         # The roadmap has its own V1.2 section since 2026-11-27 (owner's choice).
 

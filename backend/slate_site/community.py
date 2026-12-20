@@ -1,7 +1,7 @@
 """Live member counters for the Community page.
 
 Prefers Slate Community (Matrix) via `stats_url` (e.g.
-https://community.slateos.invalid/api/stats) and falls back to Discord's public
+https://community.slateinside.com/api/stats) and falls back to Discord's public
 invite endpoint when only a Discord invite is configured. The browser never
 talks directly to Discord."""
 
@@ -32,7 +32,7 @@ class Community:
 
     def _fetch_matrix(self):
         req = urllib.request.Request(self.stats_url, headers={"Accept": "application/json",
-                                                              "User-Agent": "slateos.invalid"})
+                                                              "User-Agent": "slateinside.com"})
         try:
             with self.opener.open(req, timeout=TIMEOUT) as r:
                 data = json.loads(r.read(100_000))
@@ -44,14 +44,14 @@ class Community:
         if not isinstance(members, int) or not (0 <= members < 10_000_000):
             return None
         name = data.get("name") if isinstance(data.get("name"), str) else "SlateOS"
-        url = data.get("url") if isinstance(data.get("url"), str) and data["url"].startswith("https://") else "https://community.slateos.invalid"
+        url = data.get("url") if isinstance(data.get("url"), str) and data["url"].startswith("https://") else "https://community.slateinside.com"
         return {"ok": True, "name": name[:100], "members": members, "online": data.get("online", 0),
                 "invite": url}
 
     def _fetch_discord(self):
         url = "https://discord.com/api/v10/invites/%s?with_counts=true" % self.invite
         req = urllib.request.Request(url, headers={"Accept": "application/json",
-                                                   "User-Agent": "slateos.invalid"})
+                                                   "User-Agent": "slateinside.com"})
         try:
             with self.opener.open(req, timeout=TIMEOUT) as r:
                 data = json.loads(r.read(200_000))

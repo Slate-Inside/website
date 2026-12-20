@@ -245,7 +245,7 @@ def page(site, lang):
 <h2 id="bug-title">{t['bug']}</h2>
 <p>{t['bug_text']}</p>
 <p><a href="{b.DISCORD}" rel="noopener">{t['bug_issue']}</a> · {t['bug_mail']}
-<a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a></p>
+<a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a></p>
 </section>
 </div>
 </main>

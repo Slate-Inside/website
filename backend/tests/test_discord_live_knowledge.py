@@ -10,7 +10,7 @@ from slate_site import support
 
 KB = {
     "release": "SlateOS 2.0",
-    "site": "https://slateos.invalid",
+    "site": "https://slateinside.com",
     "sources": {},
     "chunks": [
         {"id": "a", "lang": "en", "title": "Release notes", "url": "/en/whats-new/",

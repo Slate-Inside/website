@@ -1,4 +1,4 @@
-"""The help bubble of slateos.invalid: questions answered by the language model
+"""The help bubble of slateinside.com: questions answered by the language model
 on our own server (Ollama), from the knowledge base built by
 tools/build_support_kb.py and nothing else.
 
@@ -161,7 +161,7 @@ def system_prompt(kb, lang, chunks):
     language = "French" if lang == "fr" else "English"
     help_channel = "#help"
     return (
-        f"You answer visitors' questions on slateos.invalid, the website of SlateOS, "
+        f"You answer visitors' questions on slateinside.com, the website of SlateOS, "
         f"a free desktop operating system. The current release is {kb['release']}.\n"
         "Rules you always follow:\n"
         "- Only answer questions about SlateOS: installing it, using it, updates, programs, "

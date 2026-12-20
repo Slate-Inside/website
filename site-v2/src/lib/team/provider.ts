@@ -15,7 +15,7 @@ export type TeamAvatarBundleResult = {
 function teamEndpointUrl(): { status: "not-configured" } | { status: "invalid" } | { status: "ok"; url: URL } {
   const configuredEndpoint = process.env.TEAM_API_URL;
   if (configuredEndpoint === "") return { status: "not-configured" };
-  const endpoint = configuredEndpoint?.trim() || "https://slateos.invalid/api/team/public";
+  const endpoint = configuredEndpoint?.trim() || "https://slateinside.com/api/team/public";
   try {
     const url = new URL(endpoint);
     if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {

@@ -1,4 +1,4 @@
-# slateos.invalid
+# slateinside.com
 
 > **SlateOS is a fork of [Raye Linux](https://github.com/Raye-Linux) 2.0.** This repository comes from [Raye-Linux/website](https://github.com/Raye-Linux/website), renamed and restyled for SlateOS (grey accent, SlateOS logo). Raye Linux's copyright notices and licences are kept as they were; SlateOS's own changes are under the same licences.
 
@@ -51,8 +51,8 @@ GPL-3.0-or-later (`LICENSE`).
 
 ## Links
 
-- Website: https://www.slateos.invalid
-- Discord: https://www.slateos.invalid/discord (questions, bug reports, news)
+- Website: https://www.slateinside.com
+- Discord: https://www.slateinside.com/discord (questions, bug reports, news)
 
 
 ## SlateOS Discord bot

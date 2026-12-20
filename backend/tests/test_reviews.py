@@ -1,4 +1,4 @@
-"""Reviews of SlateOS on slateos.invalid: a Slate account is required, the
+"""Reviews of SlateOS on slateinside.com: a Slate account is required, the
 local AI moderates, and only a review it approved (or a person did) shows."""
 
 import base64
@@ -153,7 +153,7 @@ class ReviewHttpTests(unittest.TestCase):
     def sign_in(self, back="/en/reviews/", expect="/en/reviews/"):
         r, _ = self.request("GET", "/api/site/auth/start?return=" + back)
         self.assertEqual(r.status, 302)
-        self.assertIn("account.slateos.invalid/account/site/ticket?state=", r.getheader("Location"))
+        self.assertIn("account.slateinside.com/account/site/ticket?state=", r.getheader("Location"))
         state = r.getheader("Location").split("state=")[1]
         cookies = "; ".join(c.split(";")[0] for c in r.headers.get_all("Set-Cookie"))
         r, data = self.request("POST", "/api/site/auth/session",
@@ -164,7 +164,7 @@ class ReviewHttpTests(unittest.TestCase):
         return r.getheader("Set-Cookie").split(";")[0]
 
     def post_review(self, cookie, **over):
-        headers = {"Content-Type": "application/json", "Origin": "https://slateos.invalid"}
+        headers = {"Content-Type": "application/json", "Origin": "https://slateinside.com"}
         if cookie:
             headers["Cookie"] = cookie
         headers.update(over)

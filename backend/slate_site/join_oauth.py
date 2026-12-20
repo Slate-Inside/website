@@ -32,7 +32,7 @@ SESSION_TTL = 1800       # 30 minutes to finish filling out the application form
 MAX_SESSIONS = 2000
 MAX_STATES = 2000
 TIMEOUT = 10
-USER_AGENT = "SlateOSSite/1.0 (+https://slateos.invalid)"
+USER_AGENT = "SlateOSSite/1.0 (+https://slateinside.com)"
 
 # Only redirect back to one of the "Join the team" pages on this site
 # (the role pages, or the Team pages of the new site).

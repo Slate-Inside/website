@@ -71,7 +71,7 @@ def publish_git_mirror(url, user, token, expected):
 
 
 def publish_r2(expected):
-    url = "https://dl.slateos.invalid/git/website.git"
+    url = "https://dl.slateinside.com/git/website.git"
     current = git("ls-remote", url, MAIN).split()
     if current:
         git("merge-base", "--is-ancestor", current[0], expected)

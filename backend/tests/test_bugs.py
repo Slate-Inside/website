@@ -120,7 +120,7 @@ class UnitTests(unittest.TestCase):
                          ["What happened", "Steps to reproduce"])
         self.assertEqual(embed["fields"][1]["value"], "1. ouvrir Fichiers\n2. brancher la clé")
         self.assertEqual(embed["footer"]["text"],
-                         "Sent from slateos.invalid · Firefox 160 on Linux · French")
+                         "Sent from slateinside.com · Firefox 160 on Linux · French")
         dumped = json.dumps(msg)
         self.assertNotIn("me@x.ca", dumped)
         self.assertNotIn("Gecko", dumped)
@@ -130,7 +130,7 @@ class UnitTests(unittest.TestCase):
         embed = bugs.message(bugs.validate({"what": "The menu does not open at all"}))["embeds"][0]
         self.assertEqual([f["name"] for f in embed["fields"]], ["What happened"])
         self.assertNotIn("image", embed)
-        self.assertEqual(embed["footer"]["text"], "Sent from slateos.invalid · French")
+        self.assertEqual(embed["footer"]["text"], "Sent from slateinside.com · French")
 
     def test_titles(self):
         for what, title in (("the panel freezes!!!", "The panel freezes"),

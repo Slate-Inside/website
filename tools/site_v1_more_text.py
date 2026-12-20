@@ -536,12 +536,12 @@ OLDPCS = {
         H("yours", "Si vous essayez", "If you try it"),
         P("Si vous avez un PC ancien, essayez la session d'essai depuis la clé : elle ne touche "
           "pas au disque. Puis dites-moi, sur Discord ou à "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, le modèle du PC, "
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>, le modèle du PC, "
           "ce qui s'est passé, et le fichier <code>slate-gpu.txt</code> si l'écran est resté "
           "noir ou en basse résolution. C'est comme ça que cette page s'allongera.",
           "If you have an older PC, try the trial session from the stick: it doesn't touch the "
           "disk. Then tell me, on Discord or at "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, the PC's model, "
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>, the PC's model, "
           "what happened, and the <code>slate-gpu.txt</code> file if the screen stayed black or "
           "in low resolution. That's how this page will grow."),
     ],

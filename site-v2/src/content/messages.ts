@@ -230,7 +230,7 @@ const fr: Messages = {
   stats: {
     downloads: "téléchargements",
     pcs: "PC sous Slate",
-    note: "Téléchargements : les copies complètes de l'ISO servies par dl.slateos.invalid depuis le 14 novembre 2026. PC : les adresses internet différentes qui ont cherché des mises à jour Slate depuis le 12 novembre 2026. Rien n'est collecté sur votre PC : on compte seulement les demandes que nos serveurs reçoivent déjà.",
+    note: "Téléchargements : les copies complètes de l'ISO servies par dl.slateinside.com depuis le 14 novembre 2026. PC : les adresses internet différentes qui ont cherché des mises à jour Slate depuis le 12 novembre 2026. Rien n'est collecté sur votre PC : on compte seulement les demandes que nos serveurs reçoivent déjà.",
   },
   discord: {
     name: "Discord",
@@ -414,7 +414,7 @@ const en: Messages = {
   stats: {
     downloads: "downloads",
     pcs: "PCs running Slate",
-    note: "Downloads: full copies of the ISO served by dl.slateos.invalid since November 14, 2026. PCs: different internet addresses that checked for Slate updates since November 12, 2026. Nothing is collected from your PC: we only count the requests our servers already receive.",
+    note: "Downloads: full copies of the ISO served by dl.slateinside.com since November 14, 2026. PCs: different internet addresses that checked for Slate updates since November 12, 2026. Nothing is collected from your PC: we only count the requests our servers already receive.",
   },
   discord: {
     name: "Discord",

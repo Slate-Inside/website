@@ -193,7 +193,7 @@
   // Light formatting from the answers: **bold**, *italic*, `code`, lists, and links
   // to this site only. Built node by node, never as HTML.
   function inline(parent, text) {
-    var re = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|(?:https:\/\/slateos\.invalid)?\/[A-Za-z0-9\-\/#]*\/(?=[\s.,;:)]|$))/g;
+    var re = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|(?:https:\/\/slateinside\.com)?\/[A-Za-z0-9\-\/#]*\/(?=[\s.,;:)]|$))/g;
     var at = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > at) parent.appendChild(document.createTextNode(text.slice(at, m.index)));
@@ -201,7 +201,7 @@
       if (t.slice(0, 2) === "**") parent.appendChild(el("strong", null, t.slice(2, -2)));
       else if (t[0] === "*") parent.appendChild(el("em", null, t.slice(1, -1)));
       else if (t[0] === "`") parent.appendChild(el("code", null, t.slice(1, -1)));
-      else parent.appendChild(link(t.replace(/^https:\/\/slateos\.invalid/, ""), t));
+      else parent.appendChild(link(t.replace(/^https:\/\/slateinside\.com/, ""), t));
       at = m.index + t.length;
     }
     if (at < text.length) parent.appendChild(document.createTextNode(text.slice(at)));

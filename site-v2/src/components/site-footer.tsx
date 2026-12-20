@@ -13,7 +13,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <div className="footer-brand">
             <Brand locale={locale} label={t.home} />
             <p>{t.footer.tagline}</p>
-            <a href="mailto:bonjour@slateos.invalid">{t.footer.contact}</a>
+            <a href="mailto:bonjour@slateinside.com">{t.footer.contact}</a>
             <div className="footer-social">
               {[
                 { href: externalLinks.github, label: "GitHub", icon: <GithubIcon size={19} /> },

@@ -10,8 +10,8 @@ export function generateMetadata(): Metadata {
     title: doc ? `${doc.title} — SlateOS` : "Documentation — SlateOS",
     description: doc?.description ?? "Complete documentation for SlateOS 1.0.",
     alternates: {
-      canonical: "https://www.slateos.invalid/en/docs/",
-      languages: { en: "https://www.slateos.invalid/en/docs/", fr: "https://www.slateos.invalid/docs/" },
+      canonical: "https://www.slateinside.com/en/docs/",
+      languages: { en: "https://www.slateinside.com/en/docs/", fr: "https://www.slateinside.com/docs/" },
     },
   };
 }

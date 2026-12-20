@@ -695,7 +695,7 @@ def staff_message(app):
         fields.append({"name": "Skills", "value": app["skills"][:1024]})
     fields.append({"name": "Why", "value": app["why"][:1024]})
     return {
-        "username": "slateos.invalid",
+        "username": "slateinside.com",
         "embeds": [{
             "title": "New application: " + ROLE_NAMES[app["role"]],
             "color": 0x666B77,
@@ -722,7 +722,7 @@ class Accounts:
         """(account id, email) of a valid token with a confirmed address, or None."""
         req = urllib.request.Request(self.base + "/v1/me", headers={
             "Authorization": "Bearer " + token, "Accept": "application/json",
-            "User-Agent": "slateos.invalid"})
+            "User-Agent": "slateinside.com"})
         try:
             with self.opener.open(req, timeout=TIMEOUT) as r:
                 data = json.loads(r.read(65536))
@@ -741,7 +741,7 @@ def _staff_check(self, token):
     verified address, or None. The role comes from the account server."""
     req = urllib.request.Request(self.base + "/v1/me", headers={
         "Authorization": "Bearer " + token, "Accept": "application/json",
-        "User-Agent": "slateos.invalid"})
+        "User-Agent": "slateinside.com"})
     try:
         with self.opener.open(req, timeout=TIMEOUT) as r:
             data = json.loads(r.read(65536))

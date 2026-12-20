@@ -65,7 +65,7 @@ def main():
                         time.sleep(0.1)
                 status, body = request(
                     port, "POST", "/api/subscribe",
-                    json.dumps({"email": "essai@slateos.invalid", "lang": "fr", "consent": True}),
+                    json.dumps({"email": "essai@slateinside.com", "lang": "fr", "consent": True}),
                     {"Content-Type": "application/json", "X-Real-IP": "203.0.113.7"})
                 check("signup answered 200", status == 200 and json.loads(body)["ok"])
                 for _ in range(100):

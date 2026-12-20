@@ -137,7 +137,7 @@ class SendTests(Base):
         row = self.mail.send(TEAM, "alice", "Votre rôle", "Merci de répondre.", lang=None)
         msg, to = self.smtp.sent[0]
         self.assertEqual(to, SECRET_ADDR)
-        self.assertIn("bonjour@slateos.invalid", msg["From"])
+        self.assertIn("bonjour@slateinside.com", msg["From"])
         self.assertTrue(msg["Message-ID"].startswith("<"))
         text = msg.get_body(("plain",)).get_content()
         self.assertIn("Bonjour alice", text)
@@ -241,7 +241,7 @@ class ReceiveTests(SendTests):
 
     def test_a_reply_joins_its_thread_by_in_reply_to(self):
         first = self.mail.send(ADA, "alice", "Hello", "one")
-        self.reader({5: raw_mail("Alice <%s>" % SECRET_ADDR, "bonjour@slateos.invalid", "Re: Hello",
+        self.reader({5: raw_mail("Alice <%s>" % SECRET_ADDR, "bonjour@slateinside.com", "Re: Hello",
                                  "Thanks!\n", "<r1@x>", in_reply_to=first["message_id"])})
         self.assertEqual(self.mail.sync(), 1)
         t = self.mail.thread(ADA, first["thread"])
@@ -251,7 +251,7 @@ class ReceiveTests(SendTests):
 
     def test_the_same_message_is_stored_once(self):
         first = self.mail.send(ADA, "alice", "Hello", "one")
-        raw = raw_mail(SECRET_ADDR, "bonjour@slateos.invalid", "Re", "Hi", "<dup@x>", in_reply_to=first["message_id"])
+        raw = raw_mail(SECRET_ADDR, "bonjour@slateinside.com", "Re", "Hi", "<dup@x>", in_reply_to=first["message_id"])
         self.reader({5: raw})
         self.mail.sync()
         self.reader({5: raw, 6: raw})
@@ -260,12 +260,12 @@ class ReceiveTests(SendTests):
 
     def test_without_headers_the_member_address_finds_their_latest_thread(self):
         first = self.mail.send(ADA, "alice", "Hello", "one")
-        self.reader({7: raw_mail(SECRET_ADDR, "bonjour@slateos.invalid", "A new question", "Hi", "<n1@x>")})
+        self.reader({7: raw_mail(SECRET_ADDR, "bonjour@slateinside.com", "A new question", "Hi", "<n1@x>")})
         self.mail.sync()
         self.assertEqual(len(self.mail.thread(ADA, first["thread"])["messages"]), 2)
 
     def test_a_mail_from_a_member_with_no_thread_is_for_the_team_only(self):
-        self.reader({7: raw_mail(SECRET_ADDR, "bonjour@slateos.invalid", "Question", "Hi", "<n2@x>")})
+        self.reader({7: raw_mail(SECRET_ADDR, "bonjour@slateinside.com", "Question", "Hi", "<n2@x>")})
         self.mail.sync()
         (t,) = self.mail.threads(TEAM)
         self.assertEqual(t["member"], "alice")
@@ -273,7 +273,7 @@ class ReceiveTests(SendTests):
         self.assertIsNone(self.mail.thread(ADA, t["id"]))
 
     def test_mail_from_anyone_else_is_not_kept_at_all(self):
-        self.reader({8: raw_mail("Spam <spam@evil.example>", "bonjour@slateos.invalid", "Win", "Buy", "<s1@x>")})
+        self.reader({8: raw_mail("Spam <spam@evil.example>", "bonjour@slateinside.com", "Win", "Buy", "<s1@x>")})
         self.assertEqual(self.mail.sync(), 0)
         from contextlib import closing
         with closing(self.store._connect()) as conn:
@@ -281,7 +281,7 @@ class ReceiveTests(SendTests):
         self.assertEqual(self.mail.threads(TEAM), [])
 
     def test_html_only_mail_is_stored_as_plain_text_and_never_html(self):
-        self.reader({9: raw_mail(SECRET_ADDR, "bonjour@slateos.invalid", "H", "", "<h1@x>",
+        self.reader({9: raw_mail(SECRET_ADDR, "bonjour@slateinside.com", "H", "", "<h1@x>",
                                  html="<p>Hello <b>there</b></p><script>alert(1)</script><style>p{}</style>")})
         self.mail.sync()
         (t,) = self.mail.threads(TEAM)
@@ -291,7 +291,7 @@ class ReceiveTests(SendTests):
         self.assertNotIn("alert", body)
 
     def test_a_long_body_is_cut(self):
-        self.reader({9: raw_mail(SECRET_ADDR, "bonjour@slateos.invalid", "Big", "y" * 50000, "<b1@x>")})
+        self.reader({9: raw_mail(SECRET_ADDR, "bonjour@slateinside.com", "Big", "y" * 50000, "<b1@x>")})
         self.mail.sync()
         (t,) = self.mail.threads(TEAM)
         self.assertLessEqual(len(self.mail.thread(TEAM, t["id"])["messages"][0]["body"]), se.BODY_MAX)
@@ -310,7 +310,7 @@ class ReceiveTests(SendTests):
         self.assertTrue(self.mail.status()["error"])
 
     def test_the_thread_view_has_no_html_and_an_admin_cannot_read_others(self):
-        self.reader({7: raw_mail(SECRET_ADDR, "bonjour@slateos.invalid", "Question", "Hi", "<n2@x>")})
+        self.reader({7: raw_mail(SECRET_ADDR, "bonjour@slateinside.com", "Question", "Hi", "<n2@x>")})
         self.mail.sync()
         (t,) = self.mail.threads(TEAM)
         self.assertIsNone(self.mail.thread(BOB, t["id"]))
@@ -321,11 +321,11 @@ class CredentialsTests(unittest.TestCase):
         with TempDir() as tmp:
             path = os.path.join(tmp, "imap.env")
             with open(path, "w") as f:
-                f.write("IMAP_HOST=10.0.0.5\nIMAP_PORT=993\nIMAP_USER=bonjour@slateos.invalid\n"
-                        "IMAP_PASSWORD='pw'\nIMAP_TLS_NAME=mail.slateos.invalid\n")
+                f.write("IMAP_HOST=10.0.0.5\nIMAP_PORT=993\nIMAP_USER=bonjour@slateinside.com\n"
+                        "IMAP_PASSWORD='pw'\nIMAP_TLS_NAME=mail.slateinside.com\n")
             s = se.load_imap_settings((os.path.join(tmp, "none"), path))
             self.assertEqual((s.host, s.port, s.user, s.tls_name, s.folder),
-                             ("10.0.0.5", 993, "bonjour@slateos.invalid", "mail.slateos.invalid", "INBOX"))
+                             ("10.0.0.5", 993, "bonjour@slateinside.com", "mail.slateinside.com", "INBOX"))
             self.assertNotIn("pw", repr(s))
 
     def test_absent_or_incomplete_means_off(self):

@@ -1,4 +1,4 @@
-"""The legal pages of slateos.invalid: privacy, terms of use, legal notice,
+"""The legal pages of slateinside.com: privacy, terms of use, legal notice,
 licenses. Every claim is something measured on the servers or read in the
 code; when the code or a server changes, change the page the same day and
 add a line to CHANGES.
@@ -27,7 +27,7 @@ TRADEMARK = {
           "Slate familiar: the pictures, icons and code are our own.",
 }
 
-CONTACT = '<a href="mailto:bonjour@slateos.invalid">bonjour@slateos.invalid</a>'
+CONTACT = '<a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a>'
 
 UI = {
     "fr": {"updated": "Dernière mise à jour", "version": "version", "summary": "En bref",
@@ -84,22 +84,22 @@ PRIVACY_SUMMARY = [
      "how to reach you is never posted there."),
     ("SlateOS n'envoie aucun rapport d'utilisation ni de plantage depuis votre PC.",
      "SlateOS sends no usage reports and no crash reports from your PC."),
-    ("Vous pouvez tout consulter, corriger ou faire effacer : écrivez à bonjour@slateos.invalid, "
+    ("Vous pouvez tout consulter, corriger ou faire effacer : écrivez à bonjour@slateinside.com, "
      "réponse sous 30 jours.",
-     "You can see, correct or delete everything: write to bonjour@slateos.invalid, answer "
+     "You can see, correct or delete everything: write to bonjour@slateinside.com, answer "
      "within 30 days."),
 ]
 
 PRIVACY = [
     S("scope", "À quoi sert cette politique", "What this policy covers",
       P("Cette politique dit quels renseignements personnels sont recueillis quand vous "
-        "utilisez le site slateos.invalid, sa bulle d'aide, son formulaire de rapport de bogue, "
+        "utilisez le site slateinside.com, sa bulle d'aide, son formulaire de rapport de bogue, "
         "sa liste de courriels, notre serveur Discord et le logiciel SlateOS, pourquoi ils "
         "le sont, où ils vont, combien de temps ils restent et comment exercer vos droits. "
         "Elle est écrite à partir du code et des serveurs tels qu'ils fonctionnent "
         "réellement, et elle dit aussi ce qui n'est pas encore parfait.",
         "This policy says what personal information is collected when you use the "
-        "slateos.invalid website, its help bubble, its bug report form, its mailing list, our "
+        "slateinside.com website, its help bubble, its bug report form, its mailing list, our "
         "Discord server and the SlateOS software, why, where it goes, how long it stays and "
         "how to use your rights. It is written from the code and the servers as they really "
         "work, and it also says what isn't right yet."),
@@ -124,9 +124,9 @@ PRIVACY = [
          "<strong>I</strong>, <strong>me</strong>: the person who makes SlateOS and this "
          "site, introduced below. <strong>We</strong>, <strong>the team</strong>: that person "
          "and the people who moderate the Discord server with them."),
-        ("<strong>Le site</strong> : slateos.invalid et ses pages, en français sous /fr/ et en "
+        ("<strong>Le site</strong> : slateinside.com et ses pages, en français sous /fr/ et en "
          "anglais sous /en/.",
-         "<strong>The site</strong>: slateos.invalid and its pages, in French under /fr/ and in "
+         "<strong>The site</strong>: slateinside.com and its pages, in French under /fr/ and in "
          "English under /en/."),
         ("<strong>La bulle d'aide</strong> : le bouton « Aide » en bas des pages, qui répond "
          "aux questions et contient le formulaire « Signaler un bogue ».",
@@ -389,12 +389,12 @@ PRIVACY = [
         "connection on its servers, then passes it to my server through an encrypted tunnel: "
         "what you send to the site, including in the help bubble and the bug form, therefore "
         "passes through Cloudflare's servers."),
-      P("Le fichier ISO est servi par le stockage de Cloudflare (dl.slateos.invalid). Cloudflare "
+      P("Le fichier ISO est servi par le stockage de Cloudflare (dl.slateinside.com). Cloudflare "
         "voit donc votre adresse IP et les pages et fichiers demandés, et ces renseignements "
         "peuvent être traités hors du Québec et du Canada, selon sa propre politique de "
         "confidentialité. Cloudflare essaie d'ajouter un script de mesure d'audience aux "
         "pages ; la politique de sécurité du site le bloque, il ne s'exécute pas.",
-        "The ISO file is served from Cloudflare's storage (dl.slateos.invalid). Cloudflare "
+        "The ISO file is served from Cloudflare's storage (dl.slateinside.com). Cloudflare "
         "therefore sees your IP address and the pages and files you ask for, and this can be "
         "processed outside Québec and Canada, under its own privacy policy. Cloudflare tries "
         "to add an audience measurement script to the pages; the site's security policy blocks "
@@ -409,11 +409,11 @@ PRIVACY = [
       P("Une seule chose peut rester dans votre navigateur : si vous choisissez une langue "
         "avec le bouton de langue, ce choix est gardé dans le stockage local (clé "
         "« slate-lang », valeur « fr » ou « en »), sur votre appareil seulement. L'adresse "
-        "slateos.invalid le lit pour vous ouvrir la bonne langue. Il n'est jamais envoyé au "
+        "slateinside.com le lit pour vous ouvrir la bonne langue. Il n'est jamais envoyé au "
         "serveur. Pour l'effacer, videz les données du site dans votre navigateur.",
         "One thing only can stay in your browser: if you pick a language with the language "
         "button, that choice is kept in local storage (key \"slate-lang\", value \"fr\" or "
-        "\"en\"), on your device only. The slateos.invalid address reads it to open the right "
+        "\"en\"), on your device only. The slateinside.com address reads it to open the right "
         "language for you. It is never sent to the server. To clear it, clear the site's data "
         "in your browser."),
       P("La bulle d'aide et la case à cocher de la page de téléchargement ne gardent rien : "
@@ -437,12 +437,12 @@ PRIVACY = [
         "Moderators can delete messages and remove members under the server's rules. You can "
         "delete your own messages at any time.")),
     S("email", "Quand vous m'écrivez", "When you write to me",
-      P("Un courriel envoyé à bonjour@slateos.invalid arrive sur mon serveur de courrier, au "
+      P("Un courriel envoyé à bonjour@slateinside.com arrive sur mon serveur de courrier, au "
         "Québec, qui est copié chaque nuit sur un disque chez moi. Je le garde le temps de vous "
         "répondre et de suivre votre demande ; vous pouvez me demander de l'effacer ensuite. "
         "Pour une demande sur vos droits, je garde une trace de la demande et de ma réponse, "
         "parce que la loi peut me demander de prouver ma réponse.",
-        "An email sent to bonjour@slateos.invalid arrives on my mail server in Québec, which is "
+        "An email sent to bonjour@slateinside.com arrives on my mail server in Québec, which is "
         "copied every night to a disk at home. I keep it while I answer and follow up your "
         "request; you can ask me to delete it afterwards. For a request about your rights, I "
         "keep a record of the request and my answer, because the law can ask me to show that I "
@@ -487,10 +487,10 @@ PRIVACY = [
         "backups last after a deletion) and dated in the history below.")),
     S("software", "Ce que SlateOS contacte depuis votre PC", "What SlateOS contacts from your PC",
       L(("<strong>Slate Update</strong> télécharge les mises à jour de Slate depuis "
-         "dl.slateos.invalid (Cloudflare) et slate-inside.github.io (GitHub), et celles du "
+         "dl.slateinside.com (Cloudflare) et slate-inside.github.io (GitHub), et celles du "
          "système de base depuis ses serveurs officiels, puisque Slate est basé sur Ubuntu "
          "26.04 LTS.",
-         "<strong>Slate Update</strong> downloads Slate's updates from dl.slateos.invalid "
+         "<strong>Slate Update</strong> downloads Slate's updates from dl.slateinside.com "
          "(Cloudflare) and slate-inside.github.io (GitHub), and the base system's updates from "
          "its official servers, since Slate is based on Ubuntu 26.04 LTS."),
         ("Les mises à jour de micrologiciel viennent du service public LVFS, quand vous les "
@@ -729,11 +729,11 @@ TERMS_SUMMARY = [
 
 TERMS = [
     S("about", "À propos de ces conditions", "About these terms",
-      P("Ces conditions s'appliquent au site slateos.invalid (y compris sa bulle d'aide, son "
+      P("Ces conditions s'appliquent au site slateinside.com (y compris sa bulle d'aide, son "
         "formulaire de bogue et sa liste de courriels), au logiciel SlateOS et, quand ils "
         "ouvriront, aux comptes Slate. En les utilisant, vous acceptez ces conditions. Si vous "
         "ne les acceptez pas, n'utilisez pas le site ou le service concerné.",
-        "These terms apply to the slateos.invalid website (including its help bubble, bug form "
+        "These terms apply to the slateinside.com website (including its help bubble, bug form "
         "and mailing list), to the SlateOS software and, once they open, to Slate accounts. "
         "By using them, you accept these terms. If you don't accept them, don't use the site "
         "or service concerned."),
@@ -1057,15 +1057,15 @@ NOTICE_SUMMARY = [
     ("Le site tourne sur mes propres serveurs, au Québec ; les connexions passent par "
      "Cloudflare.",
      "The site runs on my own servers in Québec; connections go through Cloudflare."),
-    ("Contact : bonjour@slateos.invalid.", "Contact: bonjour@slateos.invalid."),
+    ("Contact : bonjour@slateinside.com.", "Contact: bonjour@slateinside.com."),
 ]
 
 NOTICE = [
     S("publisher", "Éditeur", "Publisher",
-      P("Le site slateos.invalid et SlateOS sont édités par une personne physique, au "
+      P("Le site slateinside.com et SlateOS sont édités par une personne physique, au "
         "Québec (Canada), sous le pseudonyme « techoraye ». Cette personne est aussi "
         "responsable de la publication et de la protection des renseignements personnels.",
-        "The slateos.invalid website and SlateOS are published by an individual in Québec "
+        "The slateinside.com website and SlateOS are published by an individual in Québec "
         "(Canada), under the pseudonym \"techoraye\". That person is also responsible for "
         "what is published and for protecting personal information."),
       P("Contact : {contact}. Je réponds en français ou en anglais.",
@@ -1075,8 +1075,8 @@ NOTICE = [
         [("Site, bulle d'aide, liste de courriels", "Site, help bubble, mailing list"),
          ("mes propres serveurs", "my own servers"),
          ("Québec, Canada", "Québec, Canada")],
-        [("Connexions, protection, fichiers à télécharger (dl.slateos.invalid)",
-          "Connections, protection, downloads (dl.slateos.invalid)"),
+        [("Connexions, protection, fichiers à télécharger (dl.slateinside.com)",
+          "Connections, protection, downloads (dl.slateinside.com)"),
          ("Cloudflare, Inc.", "Cloudflare, Inc."),
          ("San Francisco, États-Unis", "San Francisco, United States")],
         [("Passage des courriels sortants", "Outgoing emails pass through"),
@@ -1110,11 +1110,11 @@ NOTICE = [
     S("accessibility", "Accessibilité et langues", "Accessibility and languages",
       P("Le site est fait pour se lire au clavier, avec un lecteur d'écran, en grand texte et "
         "sans animation si vous le demandez à votre système. Il existe en français, sous /fr/, "
-        "et en anglais, sous /en/ ; l'adresse slateos.invalid ouvre la langue de votre "
+        "et en anglais, sous /en/ ; l'adresse slateinside.com ouvre la langue de votre "
         "navigateur. Si une page vous pose problème, dites-le-moi.",
         "The site is made to work with a keyboard, a screen reader, large text, and no motion "
         "if you ask your system for that. It exists in French, under /fr/, and in English, "
-        "under /en/; the slateos.invalid address opens your browser's language. If a page gives "
+        "under /en/; the slateinside.com address opens your browser's language. If a page gives "
         "you trouble, tell me.")),
     S("related", "Pages liées", "Related pages",
       L(("{privacy}", "{privacy}"), ("{terms}", "{terms}"), ("{licenses}", "{licenses}"))),
@@ -1130,8 +1130,8 @@ LICENSES_SUMMARY = [
      "Creative Commons BY-SA 4.0.",
      "Slate's own tools are under the GNU GPL 3; the kernel, under the GNU GPL 2; the handbook, "
      "under Creative Commons BY-SA 4.0."),
-    ("Le code source de chaque version s'obtient sur demande, à bonjour@slateos.invalid.",
-     "The source code of each version is available on request, at bonjour@slateos.invalid."),
+    ("Le code source de chaque version s'obtient sur demande, à bonjour@slateinside.com.",
+     "The source code of each version is available on request, at bonjour@slateinside.com."),
     ("Le nom « SlateOS » et le logo de SlateOS ne sont pas sous licence libre : une version "
      "modifiée porte un autre nom.",
      "The \"SlateOS\" name and the SlateOS logo are not under a free license: a changed "

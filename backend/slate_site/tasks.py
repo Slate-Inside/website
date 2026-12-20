@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS task_offers (
 # the skills a task can ask for: the roles of the join form
 SKILLS = ("developer", "translator", "other", "moderator", "beta", "public-beta", "beta-dev")
 TITLE_MIN, TITLE_MAX, DETAILS_MAX = 4, 120, 4000
-LINK = "https://www.slateos.invalid/api/team/task?t="
+LINK = "https://www.slateinside.com/api/team/task?t="
 
 
 class Tasks:

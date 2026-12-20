@@ -15,7 +15,7 @@ FILENAME = r"[0-9]{1,20}\.png"
 MAX_BYTES = 512 * 1024
 DAY = 24 * 60 * 60
 CDN = "https://cdn.discordapp.com"
-USER_AGENT = "DiscordBot (https://www.slateos.invalid, 1.0)"
+USER_AGENT = "DiscordBot (https://www.slateinside.com, 1.0)"
 ROSTER_FILE = "discord-roster.json"
 DISCORD_GROUPS = {
     "admin": ("team",),

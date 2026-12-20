@@ -1,7 +1,7 @@
 """Signing in to the Slate Team panel with the Slate account, like Slate Community.
 
     1. GET  /api/staff/auth/start     a state cookie, then off to the account site
-    2. account.slateos.invalid/account/staff/ticket?state=...   (signs a ticket)
+    2. account.slateinside.com/account/staff/ticket?state=...   (signs a ticket)
     3. GET  /api/staff/auth/callback#ticket=...   the panel page; its script posts
     4. POST /api/staff/auth/session   {"ticket"} -> a panel session for 12 hours
 
@@ -23,7 +23,7 @@ import time
 
 AUDIENCE = "slate-staff"
 PREFIX = "slate-staff-ticket-v1."
-ACCOUNT_SITE = "https://account.slateos.invalid/account/staff/ticket"
+ACCOUNT_SITE = "https://account.slateinside.com/account/staff/ticket"
 SESSION_TTL = 12 * 3600
 STATE_COOKIE = "slate_staff_state"
 STATE_RE = re.compile(r"^[A-Za-z0-9_-]{16,128}$")

@@ -9,9 +9,9 @@ from slate_site.store import Store
 
 from helpers import Clock, FakeSMTP, TempDir, make_certs, make_config, write_smtp_env
 
-CONFIRM = "https://www.slateos.invalid/api/confirm?t=AAA"
-UNSUB = "https://www.slateos.invalid/api/unsubscribe?t=BBB"
-SENDER = "SlateOS <bonjour@slateos.invalid>"
+CONFIRM = "https://www.slateinside.com/api/confirm?t=AAA"
+UNSUB = "https://www.slateinside.com/api/unsubscribe?t=BBB"
+SENDER = "SlateOS <bonjour@slateinside.com>"
 
 
 class EmailTests(unittest.TestCase):
@@ -22,9 +22,9 @@ class EmailTests(unittest.TestCase):
         self.assertIn("Confirmez", msg["Subject"])
         self.assertEqual(msg["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click")
         lu = msg["List-Unsubscribe"]
-        self.assertIn("<mailto:bonjour@slateos.invalid?subject=unsubscribe>", lu)
+        self.assertIn("<mailto:bonjour@slateinside.com?subject=unsubscribe>", lu)
         self.assertIn(f"<{UNSUB}>", lu)
-        self.assertTrue(msg["Message-ID"].endswith("@slateos.invalid>"))
+        self.assertTrue(msg["Message-ID"].endswith("@slateinside.com>"))
         self.assertTrue(msg.is_multipart())
         text = msg.get_body(("plain",)).get_content()
         html = msg.get_body(("html",)).get_content()
@@ -33,7 +33,7 @@ class EmailTests(unittest.TestCase):
         self.assertIn("48 heures", text)
         self.assertIn("En confirmant, vous acceptez de recevoir un seul courriel", text)
         self.assertIn("nouvelles", text)
-        self.assertIn('href="https://www.slateos.invalid/api/confirm?t=AAA"', html)
+        self.assertIn('href="https://www.slateinside.com/api/confirm?t=AAA"', html)
         self.assertIn('lang="fr"', html)
         self.assertNotIn("<img", html)
         self.assertNotIn("http://", html)
@@ -67,7 +67,7 @@ class SettingsTests(unittest.TestCase):
             self.assertIsNone(load_smtp_settings([p]))
             write_smtp_env(p, port=587)
             s = load_smtp_settings([os.path.join(tmp, "nope"), p])
-            self.assertEqual((s.host, s.port, s.user), ("127.0.0.1", 587, "bonjour@slateos.invalid"))
+            self.assertEqual((s.host, s.port, s.user), ("127.0.0.1", 587, "bonjour@slateinside.com"))
             self.assertEqual(s.password, "s3cret-pass")
             self.assertEqual(s.sender, SENDER)
             self.assertNotIn("s3cret", repr(s))
@@ -86,7 +86,7 @@ class SettingsTests(unittest.TestCase):
                         "garbage line\n")
             s = load_smtp_settings([p])
             self.assertEqual(s.host, "x")
-            self.assertEqual(s.sender, "SlateOS <bonjour@slateos.invalid>")
+            self.assertEqual(s.sender, "SlateOS <bonjour@slateinside.com>")
 
 
 class WorkerTests(unittest.TestCase):
@@ -134,11 +134,11 @@ class WorkerTests(unittest.TestCase):
             out = self.worker().process_once()
         self.assertEqual(out["sent"], 1)
         self.assertEqual(self.store.queue_size(), 0)
-        self.assertEqual(smtp.auth_ok, [("bonjour@slateos.invalid", True)])
+        self.assertEqual(smtp.auth_ok, [("bonjour@slateinside.com", True)])
         sent = smtp.messages[0]
         self.assertTrue(sent["tls"])
         self.assertEqual(sent["rcpts"], ["<a@x.ca>"])
-        self.assertIn("bonjour@slateos.invalid", sent["from"])
+        self.assertIn("bonjour@slateinside.com", sent["from"])
         text = sent["msg"].get_body(("plain",)).get_content()
         token = text.split("/api/confirm?t=")[1].split()[0]
         self.assertEqual(self.store.confirm(token), ("confirmed", "en"))
@@ -232,7 +232,7 @@ class LaunchMailTests(WorkerTests):
         launch = [m for m in smtp.messages if "bêta publique" in str(m["msg"]["Subject"])]
         self.assertEqual([m["rcpts"] for m in launch], [["<a@x.ca>"]])
         text = launch[0]["msg"].get_body(("plain",)).get_content()
-        self.assertIn("https://www.slateos.invalid/fr/telecharger/", text)
+        self.assertIn("https://www.slateinside.com/fr/telecharger/", text)
         self.assertNotIn("/api/confirm?t=", text)
         self.assertIn("List-Unsubscribe", launch[0]["msg"])
         token = text.split("/api/unsubscribe?t=")[1].split()[0]

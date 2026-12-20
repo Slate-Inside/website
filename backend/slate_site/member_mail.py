@@ -64,7 +64,7 @@ def _facts(team, key, member):
                       "day": member_dm.day(row["at"]), "score": member["score"]}
 
 
-def build(team, key, member, sender, site_url="https://www.slateos.invalid"):
+def build(team, key, member, sender, site_url="https://www.slateinside.com"):
     """The EmailMessage of a 'task:<offer>' or 'points:<event>' mail job, or None."""
     facts = _facts(team, key, member)
     if facts is None or not member.get("email"):
@@ -78,7 +78,7 @@ def build(team, key, member, sender, site_url="https://www.slateos.invalid"):
     msg = EmailMessage()
     msg["Subject"], msg["From"], msg["To"] = subject, sender, _address(member["email"])
     msg["Date"] = formatdate(localtime=False)
-    msg["Message-ID"] = make_msgid(domain="slateos.invalid")
+    msg["Message-ID"] = make_msgid(domain="slateinside.com")
     msg["Auto-Submitted"] = "auto-generated"
     hello = t["hello"].format(**values)
     msg.set_content("\n".join((hello, "", body, "", "%s: %s" % (t["open"], url), "", t["why"], "",

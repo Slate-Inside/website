@@ -26,7 +26,7 @@ export function parseDiscordCounts(data: unknown): DiscordCounts | null {
 export async function getDiscordCounts(): Promise<DiscordCounts | null> {
   try {
     const response = await fetch(INVITE_API, {
-      headers: { Accept: "application/json", "User-Agent": "slateos.invalid" },
+      headers: { Accept: "application/json", "User-Agent": "slateinside.com" },
       next: { revalidate: REVALIDATE_SECONDS },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

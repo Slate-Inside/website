@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://www.slateos.invalid/sitemap.xml
+Sitemap: https://www.slateinside.com/sitemap.xml

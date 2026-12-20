@@ -3,7 +3,7 @@
 The Slate account is the only required identity. Discord is optional. To be
 accepted, an applicant needs at least one way for staff to reach them in
 chat: a linked Discord, or a Slate Community account (they signed in to
-community.slateos.invalid with their Slate account).
+community.slateinside.com with their Slate account).
 
 A member without Discord is keyed by a placeholder name (see placeholder_name)
 that looks like a Discord username, so every table keyed by `discord` keeps

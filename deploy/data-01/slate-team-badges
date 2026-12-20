@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Gives and removes Slate account badges queued by slateos.invalid when people
+"""Gives and removes Slate account badges queued by slateinside.com when people
 join or leave the Slate Team, and links team members to their Slate account
 (found by their email address). Runs on the account server's machine (data-01)
 from slate-team-badges.timer, as slate-account with the server's environment.

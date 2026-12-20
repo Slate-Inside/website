@@ -1,7 +1,7 @@
-"""Reviews of SlateOS on slateos.invalid.
+"""Reviews of SlateOS on slateinside.com.
 
 A review needs a Slate account: the site signs in like the staff panel, with a
-ticket from account.slateos.invalid for the audience "slate-site". One review per
+ticket from account.slateinside.com for the audience "slate-site". One review per
 account, which its author may change. What shows on the site:
 
     - abuse (the same word lists as the bug reports): refused at once;
@@ -30,8 +30,8 @@ log = logging.getLogger(__name__)
 
 AUDIENCE = "slate-site"
 PREFIX = "slate-site-ticket-v1."
-ACCOUNT_SITE = "https://account.slateos.invalid/account/site/ticket"
-SIGNUP = "https://account.slateos.invalid/signup?next=/account"
+ACCOUNT_SITE = "https://account.slateinside.com/account/site/ticket"
+SIGNUP = "https://account.slateinside.com/signup?next=/account"
 STATE_COOKIE = "slate_site_state"
 RETURN_COOKIE = "slate_site_return"
 SESSION_COOKIE = "slate_site_session"
@@ -41,13 +41,13 @@ WRITES_PER_HOUR = 6
 PUBLIC_MAX = 200
 REPLY_MAX = 1000
 REPLY_MAILS_PER_HOUR = 3
-REVIEWS_LINK_EN = "https://slateos.invalid/en/#reviews"
-REVIEWS_LINK_FR = "https://slateos.invalid/#avis"
+REVIEWS_LINK_EN = "https://slateinside.com/en/#reviews"
+REVIEWS_LINK_FR = "https://slateinside.com/#avis"
 FRENCH_HINTS = {"le", "la", "les", "des", "est", "et", "je", "un", "une", "très", "pas", "pour",
                 "mon", "ma", "sur", "avec", "que", "qui", "ça", "c'est", "j'ai", "il", "elle",
                 "dans", "mais", "bien", "bon", "système", "merci", "vraiment", "fonctionne"}
 STATES = ("pending", "published", "rejected")
-ORIGINS = ("https://slateos.invalid", "https://www.slateos.invalid")
+ORIGINS = ("https://slateinside.com", "https://www.slateinside.com")
 RETURN_RE = re.compile(r"^/(?!/)[A-Za-z0-9/_.-]{0,80}$")
 AI_TIMEOUT = 40
 AI_PROMPT = (
@@ -363,21 +363,21 @@ CALLBACK_CSP = ("default-src 'none'; script-src 'self'; connect-src 'self'; styl
 CALLBACK_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slate account</title></head><body>
-<p id="msg">Signing you in to slateos.invalid&hellip;</p>
-<p><a href="/">slateos.invalid</a></p>
+<p id="msg">Signing you in to slateinside.com&hellip;</p>
+<p><a href="/">slateinside.com</a></p>
 <script src="/api/site/auth/callback.js"></script></body></html>"""
 CALLBACK_JS = """(function () {
   var m = /[#&]ticket=([^&]+)/.exec(location.hash), msg = document.getElementById('msg');
   history.replaceState(null, '', location.pathname);
-  if (!m) { msg.textContent = 'The sign-in did not finish. Try again from slateos.invalid.'; return; }
+  if (!m) { msg.textContent = 'The sign-in did not finish. Try again from slateinside.com.'; return; }
   fetch('/api/site/auth/session', {method: 'POST', credentials: 'same-origin',
     headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ticket: m[1]})})
     .then(function (r) { return r.json(); })
     .then(function (d) {
       if (d.ok) { location.replace(d['return'] || '/'); return; }
-      msg.textContent = 'The sign-in was refused. Try again from slateos.invalid.';
+      msg.textContent = 'The sign-in was refused. Try again from slateinside.com.';
     })
-    .catch(function () { msg.textContent = 'Network error. Try again from slateos.invalid.'; });
+    .catch(function () { msg.textContent = 'Network error. Try again from slateinside.com.'; });
 })();
 """
 NOSTORE = {"Cache-Control": "no-store", "X-Robots-Tag": "noindex"}

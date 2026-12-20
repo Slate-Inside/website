@@ -146,11 +146,11 @@ async def run():
                 return stats_cache["text"]
             stats_cache["at"] = now
             try:
-                async with session.get("https://slateos.invalid/stats.json", timeout=aiohttp.ClientTimeout(total=5),
+                async with session.get("https://slateinside.com/stats.json", timeout=aiohttp.ClientTimeout(total=5),
                                        headers={"User-Agent": "SlateOSBot/1.0"}, allow_redirects=False) as r:
                     s = await r.json(content_type=None) if r.status == 200 else {}
                 stats_cache["text"] = (
-                    "Live public SlateOS statistics (same numbers as the slateos.invalid home page): "
+                    "Live public SlateOS statistics (same numbers as the slateinside.com home page): "
                     f"{s['complete']} completed ISO downloads in total; {s['machines']} different PCs have run SlateOS "
                     "(seen by Slate Update). Quote these when asked how "
                     "many downloads or users Slate has."

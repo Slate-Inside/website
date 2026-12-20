@@ -67,7 +67,7 @@ LEVEL2_SCORE, MIN_DAYS = 70, 3
 START_MAX = 60
 EVENT_MAX = 25
 URL = re.compile(r"https?://[^\s<>\"']{4,200}", re.I)
-WORK_HOSTS = ("github.com", "gitlab.com", "codeberg.org", "git.slateos.invalid",
+WORK_HOSTS = ("github.com", "gitlab.com", "codeberg.org", "git.slateinside.com",
               "sr.ht", "crowdin.com", "weblate.org", "transifex.com")
 
 SCHEMA = """

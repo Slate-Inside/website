@@ -6,7 +6,7 @@ from email.headerregistry import Address
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 
-UNSUB_MAILTO = "mailto:bonjour@slateos.invalid?subject=unsubscribe"
+UNSUB_MAILTO = "mailto:bonjour@slateinside.com?subject=unsubscribe"
 
 TEXT = {
     "fr": {
@@ -93,7 +93,7 @@ def _html(lang: str, t: dict, confirm_url: str, unsub_url: str) -> str:
 <p style="margin:0 0 28px 0;">{e['sign']}</p>
 </td></tr>
 <tr><td style="padding:16px 32px 24px 32px;border-top:1px solid #E1E2E2;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;font-size:12px;color:#5A5A5B;">
-<a href="{u}" style="color:#585D67;">{e['unsub']}</a> &middot; slateos.invalid
+<a href="{u}" style="color:#585D67;">{e['unsub']}</a> &middot; slateinside.com
 </td></tr>
 </table></td></tr></table>
 </body></html>
@@ -109,7 +109,7 @@ def build_confirmation(to: str, lang: str, confirm_url: str, unsub_url: str,
     msg["From"] = _address(sender)
     msg["To"] = _address(to)
     msg["Date"] = formatdate(localtime=False)
-    msg["Message-ID"] = make_msgid(domain="slateos.invalid")
+    msg["Message-ID"] = make_msgid(domain="slateinside.com")
     msg["Content-Language"] = lang
     msg["Auto-Submitted"] = "auto-generated"
     msg["List-Unsubscribe"] = f"<{UNSUB_MAILTO}>, <{unsub_url}>"
@@ -139,7 +139,7 @@ LAUNCH = {
         "discord": "Le serveur Discord",
         "sign": "L'équipe SlateOS",
         "unsub": "Ne plus recevoir de courriels de SlateOS",
-        "url": "https://www.slateos.invalid/fr/telecharger/",
+        "url": "https://www.slateinside.com/fr/telecharger/",
     },
     "en": {
         "subject": "SlateOS is out in public beta",
@@ -152,10 +152,10 @@ LAUNCH = {
         "discord": "The Discord server",
         "sign": "The SlateOS team",
         "unsub": "Stop getting emails from SlateOS",
-        "url": "https://www.slateos.invalid/en/download/",
+        "url": "https://www.slateinside.com/en/download/",
     },
 }
-DISCORD = "https://www.slateos.invalid/discord"
+DISCORD = "https://www.slateinside.com/discord"
 
 
 def build_launch(to: str, lang: str, unsub_url: str, sender: str) -> EmailMessage:
@@ -166,7 +166,7 @@ def build_launch(to: str, lang: str, unsub_url: str, sender: str) -> EmailMessag
     msg["From"] = _address(sender)
     msg["To"] = _address(to)
     msg["Date"] = formatdate(localtime=False)
-    msg["Message-ID"] = make_msgid(domain="slateos.invalid")
+    msg["Message-ID"] = make_msgid(domain="slateinside.com")
     msg["Content-Language"] = lang
     msg["List-Unsubscribe"] = f"<{UNSUB_MAILTO}>, <{unsub_url}>"
     msg["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
@@ -187,7 +187,7 @@ def build_launch(to: str, lang: str, unsub_url: str, sender: str) -> EmailMessag
 <p style="margin:0;">{e['sign']}</p>
 </div>
 <p style="max-width:520px;margin:16px auto 0;font-size:12px;color:#69696a;text-align:center;">
-<a href="{u}" style="color:#585D67;">{e['unsub']}</a> &middot; slateos.invalid</p>
+<a href="{u}" style="color:#585D67;">{e['unsub']}</a> &middot; slateinside.com</p>
 </body>
 </html>""", subtype="html", cte="quoted-printable")
     return msg

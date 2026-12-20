@@ -224,7 +224,7 @@ class App:
             staff_auth.load_public_key(config.site_ticket_key_paths), None, clock, join_store)
         self.community = community.Community(config.discord_invite, clock, stats_url=config.community_stats_url)
         oauth_base = config.oauth_base_url or config.site_url.replace(
-            "https://www.slateos.invalid", "https://slateos.invalid")
+            "https://www.slateinside.com", "https://slateinside.com")
         self.join_oauth = join_oauth.JoinOAuth(
             oauth_base,
             discord_paths=config.discord_oauth_paths,
@@ -900,7 +900,7 @@ class Handler(BaseHTTPRequestHandler):
         # the form lives on www, the provider returns to the bare domain (its registered
         # callback): the cookie must be valid on both, or the callback never finds it
         host = urllib.parse.urlparse(self.app.join_oauth.base_url).hostname or ""
-        domain = "; Domain=slateos.invalid" if host == "slateos.invalid" or host.endswith(".slateos.invalid") else ""
+        domain = "; Domain=slateinside.com" if host == "slateinside.com" or host.endswith(".slateinside.com") else ""
         return (f"{join_oauth.COOKIE_NAME}={sid}; HttpOnly; Secure; SameSite=Lax; "
                 f"Path=/api/; Max-Age={join_oauth.SESSION_TTL}{domain}")
 

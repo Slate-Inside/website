@@ -129,7 +129,7 @@
   {
    "id": "faq:fr:18",
    "lang": "fr",
-   "text": "Non, il est facultatif : Slate marche pareil sans. Un compte Slate, ouvert depuis la 1.0 sur account.slateos.invalid, garde une liste de réglages, votre photo et votre bibliothèque d'applications d'un PC à l'autre ; jamais vos mots de passe ni vos fichiers. Il sert aussi à entrer dans Slate Community et à débloquer les canaux Bêta et Dev de Slate Insider.",
+   "text": "Non, il est facultatif : Slate marche pareil sans. Un compte Slate, ouvert depuis la 1.0 sur account.slateinside.com, garde une liste de réglages, votre photo et votre bibliothèque d'applications d'un PC à l'autre ; jamais vos mots de passe ni vos fichiers. Il sert aussi à entrer dans Slate Community et à débloquer les canaux Bêta et Dev de Slate Insider.",
    "title": "Faut-il un compte Slate ?",
    "url": "/questions/#q19"
   },
@@ -143,7 +143,7 @@
   {
    "id": "faq:fr:20",
    "lang": "fr",
-   "text": "Sur le serveur Discord, dans #bugs, ou à bonjour@slateos.invalid : quel PC vous avez, ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Une photo de l'écran aide beaucoup.",
+   "text": "Sur le serveur Discord, dans #bugs, ou à bonjour@slateinside.com : quel PC vous avez, ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Une photo de l'écran aide beaucoup.",
    "title": "Comment signaler un problème ?",
    "url": "/questions/#q21"
   },
@@ -192,7 +192,7 @@
   {
    "id": "download:fr:6.0",
    "lang": "fr",
-   "text": "Dites-moi quel ordinateur vous avez, ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Une photo de l'écran aide beaucoup.\n\nLe signaler sur Discord, dans #bugs · Ou écrivez à\nbonjour@slateos.invalid",
+   "text": "Dites-moi quel ordinateur vous avez, ce que vous avez fait, ce que vous attendiez et ce qui s'est passé. Une photo de l'écran aide beaucoup.\n\nLe signaler sur Discord, dans #bugs · Ou écrivez à\nbonjour@slateinside.com",
    "title": "Signaler un problème",
    "url": "/telecharger/#bug-title"
   },
@@ -283,7 +283,7 @@
   {
    "id": "hardware:fr:3.0",
    "lang": "fr",
-   "text": "Je n'ai pas encore fait de mesures chronométrées contre Windows sur le même PC, ni mesuré le démarrage sur un vrai disque NVMe, l'autonomie sur batterie, ni un jeu sur chaque carte graphique AMD ou NVIDIA. Si vous avez essayé Slate sur votre PC, dites-moi comment ça s'est passé : bonjour@slateos.invalid.",
+   "text": "Je n'ai pas encore fait de mesures chronométrées contre Windows sur le même PC, ni mesuré le démarrage sur un vrai disque NVMe, l'autonomie sur batterie, ni un jeu sur chaque carte graphique AMD ou NVIDIA. Si vous avez essayé Slate sur votre PC, dites-moi comment ça s'est passé : bonjour@slateinside.com.",
    "title": "Ce que je n'ai pas essayé",
    "url": "/materiel/#untried"
   },
@@ -318,7 +318,7 @@
   {
    "id": "windows:fr:4.0",
    "lang": "fr",
-   "text": "Écrivez-moi son nom et sa version, ce que vous avez fait et ce qui s'est passé, à bonjour@slateos.invalid. La liste des programmes qu'on me signale, c'est ce qui décide de l'ordre dans lequel je règle les choses.",
+   "text": "Écrivez-moi son nom et sa version, ce que vous avez fait et ce qui s'est passé, à bonjour@slateinside.com. La liste des programmes qu'on me signale, c'est ce qui décide de l'ordre dans lequel je règle les choses.",
    "title": "Si un programme ne marche pas",
    "url": "/programmes-windows/#report"
   },
@@ -388,7 +388,7 @@
   {
    "id": "updates:fr:4.0",
    "lang": "fr",
-   "text": "Les paquets de Slate viennent de dl.slateos.invalid et de slate-inside.github.io/packages, deux copies identiques fichier par fichier, signées par la clé dont l'empreinte est 3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1. Firefox vient de Mozilla, et le reste du système des serveurs du système de base ; si le principal ne répond plus, Slate passe tout seul à deux autres.\n\nCe qui manque encore\n\nSans connexion, Slate Update dit qu'il n'a pas pu vérifier : il n'a pas joint les serveurs, rien n'est cassé.",
+   "text": "Les paquets de Slate viennent de dl.slateinside.com et de slate-inside.github.io/packages, deux copies identiques fichier par fichier, signées par la clé dont l'empreinte est 3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1. Firefox vient de Mozilla, et le reste du système des serveurs du système de base ; si le principal ne répond plus, Slate passe tout seul à deux autres.\n\nCe qui manque encore\n\nSans connexion, Slate Update dit qu'il n'a pas pu vérifier : il n'a pas joint les serveurs, rien n'est cassé.",
    "title": "D'où viennent les mises à jour",
    "url": "/mises-a-jour/#source"
   },
@@ -430,7 +430,7 @@
   {
    "id": "security:fr:5.0",
    "lang": "fr",
-   "text": "Slate Update interroge les deux copies des paquets de Slate, les serveurs du système de base, ceux de Mozilla pour Firefox, et le service des micrologiciels pour les mises à jour du BIOS et des appareils. Le Store interroge Flathub. Le système vérifie aussi qu'Internet répond, pour repérer un réseau d'hôtel qui demande de se connecter, et règle son heure sur un serveur de temps. Firefox ouvre slateos.invalid à son démarrage, sans publicité et sans bandeau « géré par votre organisation ».\n\nDeux choses ne partent que si vous les avez acceptées : votre position, quand une appli la demande et que vous dites oui, et des statistiques d'usage anonymes, une case décochée au départ sur la page Confidentialité de l'installateur.\n\nCette liste vient de ce que je sais du code. Je n'ai pas encore observé une installation neuve pendant une heure pour la vérifier adresse par adresse ; quand ce sera fait, le relevé sera sur cette page.\n\nCe site ne pose aucun témoin et ne charge rien d'un autre site ; sa politique de confidentialité dit ce qu'il garde.",
+   "text": "Slate Update interroge les deux copies des paquets de Slate, les serveurs du système de base, ceux de Mozilla pour Firefox, et le service des micrologiciels pour les mises à jour du BIOS et des appareils. Le Store interroge Flathub. Le système vérifie aussi qu'Internet répond, pour repérer un réseau d'hôtel qui demande de se connecter, et règle son heure sur un serveur de temps. Firefox ouvre slateinside.com à son démarrage, sans publicité et sans bandeau « géré par votre organisation ».\n\nDeux choses ne partent que si vous les avez acceptées : votre position, quand une appli la demande et que vous dites oui, et des statistiques d'usage anonymes, une case décochée au départ sur la page Confidentialité de l'installateur.\n\nCette liste vient de ce que je sais du code. Je n'ai pas encore observé une installation neuve pendant une heure pour la vérifier adresse par adresse ; quand ce sera fait, le relevé sera sur cette page.\n\nCe site ne pose aucun témoin et ne charge rien d'un autre site ; sa politique de confidentialité dit ce qu'il garde.",
    "title": "Ce que Slate envoie sur Internet",
    "url": "/securite/#network"
   },
@@ -451,7 +451,7 @@
   {
    "id": "oldpcs:fr:2.0",
    "lang": "fr",
-   "text": "Si vous avez un PC ancien, essayez la session d'essai depuis la clé : elle ne touche pas au disque. Puis dites-moi, sur Discord ou à bonjour@slateos.invalid, le modèle du PC, ce qui s'est passé, et le fichier slate-gpu.txt si l'écran est resté noir ou en basse résolution. C'est comme ça que cette page s'allongera.",
+   "text": "Si vous avez un PC ancien, essayez la session d'essai depuis la clé : elle ne touche pas au disque. Puis dites-moi, sur Discord ou à bonjour@slateinside.com, le modèle du PC, ce qui s'est passé, et le fichier slate-gpu.txt si l'écran est resté noir ou en basse résolution. C'est comme ça que cette page s'allongera.",
    "title": "Si vous essayez",
    "url": "/vieux-pc/#yours"
   },
@@ -738,7 +738,7 @@
   {
    "id": "faq:en:18",
    "lang": "en",
-   "text": "No, it's optional: Slate works the same without one. A Slate account, open since 1.0 on account.slateos.invalid, keeps a list of settings, your picture and your app library from one PC to another; never your passwords or your files. It is also how you enter Slate Community and unlock the Beta and Dev channels of Slate Insider.",
+   "text": "No, it's optional: Slate works the same without one. A Slate account, open since 1.0 on account.slateinside.com, keeps a list of settings, your picture and your app library from one PC to another; never your passwords or your files. It is also how you enter Slate Community and unlock the Beta and Dev channels of Slate Insider.",
    "title": "Do I need a Slate account?",
    "url": "/en/questions/#q19"
   },
@@ -752,7 +752,7 @@
   {
    "id": "faq:en:20",
    "lang": "en",
-   "text": "On the Discord server, in #bugs, or at bonjour@slateos.invalid: which PC you have, what you did, what you expected and what happened. A photo of the screen helps a lot.",
+   "text": "On the Discord server, in #bugs, or at bonjour@slateinside.com: which PC you have, what you did, what you expected and what happened. A photo of the screen helps a lot.",
    "title": "How do I report a problem?",
    "url": "/en/questions/#q21"
   },
@@ -801,7 +801,7 @@
   {
    "id": "download:en:6.0",
    "lang": "en",
-   "text": "Tell me what computer you have, what you did, what you expected and what happened. A photo of the screen helps a lot.\n\nReport it on Discord, in #bugs · Or write to\nbonjour@slateos.invalid",
+   "text": "Tell me what computer you have, what you did, what you expected and what happened. A photo of the screen helps a lot.\n\nReport it on Discord, in #bugs · Or write to\nbonjour@slateinside.com",
    "title": "Report a problem",
    "url": "/en/download/#bug-title"
   },
@@ -885,7 +885,7 @@
   {
    "id": "hardware:en:3.0",
    "lang": "en",
-   "text": "I still haven't run formal timed benchmarks against Windows on the same PC, or measured startup on a real NVMe disk, battery life, or games across every AMD and NVIDIA graphics card. If you tried Slate on your PC, tell me how it went: bonjour@slateos.invalid.",
+   "text": "I still haven't run formal timed benchmarks against Windows on the same PC, or measured startup on a real NVMe disk, battery life, or games across every AMD and NVIDIA graphics card. If you tried Slate on your PC, tell me how it went: bonjour@slateinside.com.",
    "title": "What I haven't tried",
    "url": "/en/hardware/#untried"
   },
@@ -920,7 +920,7 @@
   {
    "id": "windows:en:4.0",
    "lang": "en",
-   "text": "Send me its name and version, what you did and what happened, at bonjour@slateos.invalid. The list of programs people report is what sets the order I fix things in.",
+   "text": "Send me its name and version, what you did and what happened, at bonjour@slateinside.com. The list of programs people report is what sets the order I fix things in.",
    "title": "If a program doesn't work",
    "url": "/en/windows-programs/#report"
   },
@@ -990,7 +990,7 @@
   {
    "id": "updates:en:4.0",
    "lang": "en",
-   "text": "Slate's packages come from dl.slateos.invalid and slate-inside.github.io/packages, two copies identical file by file, signed by the key whose fingerprint is 3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1. Firefox comes from Mozilla, and the rest of the system from the base system's servers; if the main one stops answering, Slate moves to two others by itself.\n\nWhat is still missing\n\nWithout a connection, Slate Update says it could not check: it didn't reach the servers, nothing is broken.",
+   "text": "Slate's packages come from dl.slateinside.com and slate-inside.github.io/packages, two copies identical file by file, signed by the key whose fingerprint is 3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1. Firefox comes from Mozilla, and the rest of the system from the base system's servers; if the main one stops answering, Slate moves to two others by itself.\n\nWhat is still missing\n\nWithout a connection, Slate Update says it could not check: it didn't reach the servers, nothing is broken.",
    "title": "Where updates come from",
    "url": "/en/updates/#source"
   },
@@ -1032,7 +1032,7 @@
   {
    "id": "security:en:5.0",
    "lang": "en",
-   "text": "Slate Update asks the two copies of Slate's packages, the base system's servers, Mozilla's for Firefox, and the firmware service for BIOS and device updates. The Store asks Flathub. The system also checks that the Internet answers, to spot a hotel network that wants you to sign in, and sets its clock from a time server. Firefox opens slateos.invalid when it starts, with no ads and no “managed by your organization” banner.\n\nTwo things only go out if you agreed to them: your location, when an app asks for it and you say yes, and anonymous usage statistics, a box left unticked on the installer's Privacy page.\n\nThis list comes from what I know of the code. I haven't yet watched a fresh install for an hour to check it address by address; once that's done, the record will be on this page.\n\nThis website sets no cookies and loads nothing from another site; its privacy policy says what it keeps.",
+   "text": "Slate Update asks the two copies of Slate's packages, the base system's servers, Mozilla's for Firefox, and the firmware service for BIOS and device updates. The Store asks Flathub. The system also checks that the Internet answers, to spot a hotel network that wants you to sign in, and sets its clock from a time server. Firefox opens slateinside.com when it starts, with no ads and no “managed by your organization” banner.\n\nTwo things only go out if you agreed to them: your location, when an app asks for it and you say yes, and anonymous usage statistics, a box left unticked on the installer's Privacy page.\n\nThis list comes from what I know of the code. I haven't yet watched a fresh install for an hour to check it address by address; once that's done, the record will be on this page.\n\nThis website sets no cookies and loads nothing from another site; its privacy policy says what it keeps.",
    "title": "What Slate sends over the Internet",
    "url": "/en/security/#network"
   },
@@ -1053,7 +1053,7 @@
   {
    "id": "oldpcs:en:2.0",
    "lang": "en",
-   "text": "If you have an older PC, try the trial session from the stick: it doesn't touch the disk. Then tell me, on Discord or at bonjour@slateos.invalid, the PC's model, what happened, and the slate-gpu.txt file if the screen stayed black or in low resolution. That's how this page will grow.",
+   "text": "If you have an older PC, try the trial session from the stick: it doesn't touch the disk. Then tell me, on Discord or at bonjour@slateinside.com, the PC's model, what happened, and the slate-gpu.txt file if the screen stayed black or in low resolution. That's how this page will grow.",
    "title": "If you try it",
    "url": "/en/old-pcs/#yours"
   },
@@ -1221,7 +1221,7 @@
   {
    "id": "handbook:fr:01-installer:1",
    "lang": "fr",
-   "text": "Téléchargez l'image de Slate (le fichier `.iso`, environ 2,9 Go) sur\nslateos.invalid. Pour être sûr que le téléchargement est complet, sa taille\ndoit correspondre à celle de la page de téléchargement, et son SHA-256 à\ncelui qui y est indiqué.",
+   "text": "Téléchargez l'image de Slate (le fichier `.iso`, environ 2,9 Go) sur\nslateinside.com. Pour être sûr que le téléchargement est complet, sa taille\ndoit correspondre à celle de la page de téléchargement, et son SHA-256 à\ncelui qui y est indiqué.",
    "title": "Installer SlateOS › 1. Télécharger l'image",
    "url": null
   },
@@ -1340,7 +1340,7 @@
   {
    "id": "handbook:fr:05-securite:4",
    "lang": "fr",
-   "text": "Avec Secure Boot activé, un démarrage qui s'arrête sur\n`error: bad shim lock signature` / `you need to load the kernel first`\nveut dire que le firmware ne connaît pas la clé Slate : le noyau Slate est\nsigné, mais sa clé doit être enrôlée une fois (un MOK). Cela arrive\nquand Secure Boot était désactivé pendant la mise en place du noyau Slate\npuis est activé ensuite, ou quand les clés du firmware ont été\nréinitialisées.\n\n1. Redémarrez, ouvrez la configuration du firmware et **désactivez**\n Secure Boot.\n2. Démarrez Slate, ouvrez **Paramètres → Pilotes → Noyau Slate** et\n enrôlez la clé comme décrit plus haut (ou, dans un terminal :\n `sudo mokutil --import /usr/share/slate/kernel/slate-boot.der`, choisissez\n un mot de passe à usage unique, redémarrez, puis **Enroll MOK** et\n saisissez ce mot de passe).\n3. Redémarrez encore une fois, puis **réactivez** Secure Boot.\n\nDésormais Slate garde le noyau signé d'Ubuntu en secours tant que la clé\nn'est pas réellement enrôlée. La clé (partie publique) est aussi sur\nhttps://dl.slateos.invalid/keys/ ; le noyau et ses modules sont toujours\nsignés, rien n'a besoin d'être laissé non signé.",
+   "text": "Avec Secure Boot activé, un démarrage qui s'arrête sur\n`error: bad shim lock signature` / `you need to load the kernel first`\nveut dire que le firmware ne connaît pas la clé Slate : le noyau Slate est\nsigné, mais sa clé doit être enrôlée une fois (un MOK). Cela arrive\nquand Secure Boot était désactivé pendant la mise en place du noyau Slate\npuis est activé ensuite, ou quand les clés du firmware ont été\nréinitialisées.\n\n1. Redémarrez, ouvrez la configuration du firmware et **désactivez**\n Secure Boot.\n2. Démarrez Slate, ouvrez **Paramètres → Pilotes → Noyau Slate** et\n enrôlez la clé comme décrit plus haut (ou, dans un terminal :\n `sudo mokutil --import /usr/share/slate/kernel/slate-boot.der`, choisissez\n un mot de passe à usage unique, redémarrez, puis **Enroll MOK** et\n saisissez ce mot de passe).\n3. Redémarrez encore une fois, puis **réactivez** Secure Boot.\n\nDésormais Slate garde le noyau signé d'Ubuntu en secours tant que la clé\nn'est pas réellement enrôlée. La clé (partie publique) est aussi sur\nhttps://dl.slateinside.com/keys/ ; le noyau et ses modules sont toujours\nsignés, rien n'a besoin d'être laissé non signé.",
    "title": "Sécurité : chiffrement, clé de récupération, démarrage › « bad shim lock signature » au démarrage",
    "url": null
   },
@@ -1361,7 +1361,7 @@
   {
    "id": "handbook:fr:06-signaler-un-probleme:0",
    "lang": "fr",
-   "text": "C'est une version bêta : la chose la plus utile que vous puissiez en\nfaire, c'est dire ce qui a mal tourné. Deux portes, lues toutes les deux :\n\n- un ticket sur **https://github.com/Slate-Inside/releases/issues**\n- un courriel à **bonjour@slateos.invalid**",
+   "text": "C'est une version bêta : la chose la plus utile que vous puissiez en\nfaire, c'est dire ce qui a mal tourné. Deux portes, lues toutes les deux :\n\n- un ticket sur **https://github.com/Slate-Inside/releases/issues**\n- un courriel à **bonjour@slateinside.com**",
    "title": "Signaler un problème",
    "url": null
   },
@@ -2061,7 +2061,7 @@
   {
    "id": "handbook:en:01-installing:1",
    "lang": "en",
-   "text": "Download the Slate image (the `.iso` file, about 2.9 GB) from\nslateos.invalid. To be sure the download is complete, its size must match the\none on the download page, and its SHA-256 must match the one shown there.",
+   "text": "Download the Slate image (the `.iso` file, about 2.9 GB) from\nslateinside.com. To be sure the download is complete, its size must match the\none on the download page, and its SHA-256 must match the one shown there.",
    "title": "Installing SlateOS › 1. Download the image",
    "url": null
   },
@@ -2180,7 +2180,7 @@
   {
    "id": "handbook:en:05-security:4",
    "lang": "en",
-   "text": "With Secure Boot on, a startup that stops on `error: bad shim lock\nsignature` / `you need to load the kernel first` means the firmware does\nnot know the Slate key: the Slate kernel is signed, but its key has to be\nenrolled once (a MOK). It happens when Secure Boot was off while the\nSlate kernel was set up and is turned on afterwards, or when the firmware's\nkeys were reset.\n\n1. Restart, open the firmware setup and turn Secure Boot **off**.\n2. Start Slate, open **Settings → Drivers → Slate kernel** and enroll the\n key as described above (or, in a terminal:\n `sudo mokutil --import /usr/share/slate/kernel/slate-boot.der`, choose a\n one-time password, restart, then **Enroll MOK** and type that password).\n3. Restart once more, turn Secure Boot back **on**.\n\nFrom now on Slate keeps Ubuntu's signed kernel as a fallback until the key\nis really enrolled. The key (public part) is also at\nhttps://dl.slateos.invalid/keys/ ; the kernel and its modules are always\nsigned, so nothing needs to be left unsigned.",
+   "text": "With Secure Boot on, a startup that stops on `error: bad shim lock\nsignature` / `you need to load the kernel first` means the firmware does\nnot know the Slate key: the Slate kernel is signed, but its key has to be\nenrolled once (a MOK). It happens when Secure Boot was off while the\nSlate kernel was set up and is turned on afterwards, or when the firmware's\nkeys were reset.\n\n1. Restart, open the firmware setup and turn Secure Boot **off**.\n2. Start Slate, open **Settings → Drivers → Slate kernel** and enroll the\n key as described above (or, in a terminal:\n `sudo mokutil --import /usr/share/slate/kernel/slate-boot.der`, choose a\n one-time password, restart, then **Enroll MOK** and type that password).\n3. Restart once more, turn Secure Boot back **on**.\n\nFrom now on Slate keeps Ubuntu's signed kernel as a fallback until the key\nis really enrolled. The key (public part) is also at\nhttps://dl.slateinside.com/keys/ ; the kernel and its modules are always\nsigned, so nothing needs to be left unsigned.",
    "title": "Security: encryption, recovery key, startup › \"bad shim lock signature\" at startup",
    "url": null
   },
@@ -2201,7 +2201,7 @@
   {
    "id": "handbook:en:06-report-a-bug:0",
    "lang": "en",
-   "text": "This is a beta, so the most useful thing you can do with it is say what\nwent wrong. Two doors, both read:\n\n- an issue at **https://github.com/Slate-Inside/releases/issues**\n- an e-mail to **bonjour@slateos.invalid**",
+   "text": "This is a beta, so the most useful thing you can do with it is say what\nwent wrong. Two doors, both read:\n\n- an issue at **https://github.com/Slate-Inside/releases/issues**\n- an e-mail to **bonjour@slateinside.com**",
    "title": "Reporting a problem",
    "url": null
   },
@@ -2887,14 +2887,14 @@
   {
    "id": "notes:en:0",
    "lang": "en",
-   "text": "SlateOS 2.0 is out, December 11, 2026. It brings a newer Slate kernel,\nKDE Plasma as a third desktop, smoother games, Windows games on older\ngraphics chips, a volume display that stays out of the way, an on-screen\nkeyboard that works, and many fixes.\n\nFrançais : https://dl.slateos.invalid/iso/2.0/release-notes-2.0.fr.md",
+   "text": "SlateOS 2.0 is out, December 11, 2026. It brings a newer Slate kernel,\nKDE Plasma as a third desktop, smoother games, Windows games on older\ngraphics chips, a volume display that stays out of the way, an on-screen\nkeyboard that works, and many fixes.\n\nFrançais : https://dl.slateinside.com/iso/2.0/release-notes-2.0.fr.md",
    "title": "SlateOS 2.0",
    "url": "/en/download/"
   },
   {
    "id": "notes:en:1",
    "lang": "en",
-   "text": "- **Already on Slate 1.0?** You don't need the new download. Slate Update\n brings 2.0 by itself. To get it now, open Settings > Slate Update and click\n Check for updates, then restart when it asks. Nothing you installed is\n removed.\n- **New install:** download the image from https://slateos.invalid/en/download/,\n check it, and write it to a USB stick of 8 GB or more with Rufus (DD Image\n mode), balenaEtcher or Ventoy. Start the computer from the stick (often\n F12, F11, F8 or Esc at power on).",
+   "text": "- **Already on Slate 1.0?** You don't need the new download. Slate Update\n brings 2.0 by itself. To get it now, open Settings > Slate Update and click\n Check for updates, then restart when it asks. Nothing you installed is\n removed.\n- **New install:** download the image from https://slateinside.com/en/download/,\n check it, and write it to a USB stick of 8 GB or more with Rufus (DD Image\n mode), balenaEtcher or Ventoy. Start the computer from the stick (often\n F12, F11, F8 or Esc at power on).",
    "title": "SlateOS 2.0 › Update or install",
    "url": "/en/download/"
   },
@@ -2922,21 +2922,21 @@
   {
    "id": "notes:en:5",
    "lang": "en",
-   "text": "Tell us on Discord, https://www.slateos.invalid/discord, or write to\nbonjour@slateos.invalid. Say what computer you have, what you did, what you\nexpected and what happened. A photo of the screen helps.\n\nSlateOS is based on Ubuntu. It is not affiliated with or endorsed by\nCanonical Ltd.",
+   "text": "Tell us on Discord, https://www.slateinside.com/discord, or write to\nbonjour@slateinside.com. Say what computer you have, what you did, what you\nexpected and what happened. A photo of the screen helps.\n\nSlateOS is based on Ubuntu. It is not affiliated with or endorsed by\nCanonical Ltd.",
    "title": "SlateOS 2.0 › Report a problem",
    "url": "/en/download/"
   },
   {
    "id": "notes:fr:0",
    "lang": "fr",
-   "text": "SlateOS 2.0 est sortie le 11 décembre 2026. Elle apporte un noyau Slate\nplus récent, KDE Plasma comme troisième bureau, des jeux plus fluides, les\njeux Windows sur les puces graphiques anciennes, un affichage du volume qui\nne gêne plus, un clavier à l'écran qui fonctionne, et de nombreuses\ncorrections.\n\nEnglish: https://dl.slateos.invalid/iso/2.0/release-notes-2.0.md",
+   "text": "SlateOS 2.0 est sortie le 11 décembre 2026. Elle apporte un noyau Slate\nplus récent, KDE Plasma comme troisième bureau, des jeux plus fluides, les\njeux Windows sur les puces graphiques anciennes, un affichage du volume qui\nne gêne plus, un clavier à l'écran qui fonctionne, et de nombreuses\ncorrections.\n\nEnglish: https://dl.slateinside.com/iso/2.0/release-notes-2.0.md",
    "title": "SlateOS 2.0",
    "url": "/telecharger/"
   },
   {
    "id": "notes:fr:1",
    "lang": "fr",
-   "text": "- **Déjà sur Slate 1.0 ?** Pas besoin du nouveau téléchargement : Slate Update\n apporte la 2.0 tout seul. Pour l'avoir tout de suite, ouvrez Paramètres >\n Slate Update, cliquez sur Rechercher des mises à jour, puis redémarrez\n quand il le demande. Rien de ce que vous avez installé n'est retiré.\n- **Nouvelle installation :** téléchargez l'image sur\n https://slateos.invalid/fr/download/, vérifiez-la et écrivez-la sur une clé\n USB de 8 Go ou plus avec Rufus (mode DD Image), balenaEtcher ou Ventoy.\n Démarrez l'ordinateur sur la clé (souvent F12, F11, F8 ou Échap à\n l'allumage).",
+   "text": "- **Déjà sur Slate 1.0 ?** Pas besoin du nouveau téléchargement : Slate Update\n apporte la 2.0 tout seul. Pour l'avoir tout de suite, ouvrez Paramètres >\n Slate Update, cliquez sur Rechercher des mises à jour, puis redémarrez\n quand il le demande. Rien de ce que vous avez installé n'est retiré.\n- **Nouvelle installation :** téléchargez l'image sur\n https://slateinside.com/fr/download/, vérifiez-la et écrivez-la sur une clé\n USB de 8 Go ou plus avec Rufus (mode DD Image), balenaEtcher ou Ventoy.\n Démarrez l'ordinateur sur la clé (souvent F12, F11, F8 ou Échap à\n l'allumage).",
    "title": "SlateOS 2.0 › Mettre à jour ou installer",
    "url": "/telecharger/"
   },
@@ -2964,7 +2964,7 @@
   {
    "id": "notes:fr:5",
    "lang": "fr",
-   "text": "Dites-le-nous sur Discord, https://www.slateos.invalid/discord, ou écrivez à\nbonjour@slateos.invalid. Précisez votre ordinateur, ce que vous avez fait, ce\nque vous attendiez et ce qui s'est passé. Une photo de l'écran aide.\n\nSlateOS est basée sur Ubuntu. Elle n'est ni affiliée à Canonical Ltd. ni\napprouvée par elle.",
+   "text": "Dites-le-nous sur Discord, https://www.slateinside.com/discord, ou écrivez à\nbonjour@slateinside.com. Précisez votre ordinateur, ce que vous avez fait, ce\nque vous attendiez et ce qui s'est passé. Une photo de l'écran aide.\n\nSlateOS est basée sur Ubuntu. Elle n'est ni affiliée à Canonical Ltd. ni\napprouvée par elle.",
    "title": "SlateOS 2.0 › Signaler un problème",
    "url": "/telecharger/"
   },
@@ -3110,7 +3110,7 @@
   }
  ],
  "release": "SlateOS 2.0",
- "site": "https://slateos.invalid",
+ "site": "https://slateinside.com",
  "sources": {
   "2.0/release-notes-2.0.fr.md": "7d39f0886a9d7a86",
   "2.0/release-notes-2.0.md": "10c60b331cca5bee",

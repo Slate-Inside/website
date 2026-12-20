@@ -339,7 +339,7 @@ Everything you need to install, update, game, run Windows programs, and contribu
 
 ## Need a human?
 
-Join **[Slate Community](https://community.slateos.invalid)** and ask in \`#help\` (with Slate Assistant and community members), report issues in \`#bugs\`, or open a private ticket in \`#support\`.
+Join **[Slate Community](https://community.slateinside.com)** and ask in \`#help\` (with Slate Assistant and community members), report issues in \`#bugs\`, or open a private ticket in \`#support\`.
 `,
     fr: `# Documentation SlateOS
 
@@ -368,7 +368,7 @@ Tout ce qu'il faut pour installer, mettre à jour, jouer, lancer des programmes 
 
 ## Besoin d'aide ?
 
-Rejoignez **[Slate Community](https://community.slateos.invalid)** et posez votre question dans \`#help\`, signalez un bug dans \`#bugs\`, ou ouvrez un ticket privé dans \`#support\`.
+Rejoignez **[Slate Community](https://community.slateinside.com)** et posez votre question dans \`#help\`, signalez un bug dans \`#bugs\`, ou ouvrez un ticket privé dans \`#support\`.
 `,
   },
   hardware: {

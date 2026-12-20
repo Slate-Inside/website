@@ -203,7 +203,7 @@ class JoinFormTests(unittest.TestCase):
         env = Path(self.tmp) / "discord-oauth.env"
         env.write_text("DISCORD_CLIENT_ID=disc-id\nDISCORD_CLIENT_SECRET=disc-secret\n")
         cfg = make_config(self.tmp, discord_oauth_paths=(str(env),),
-                          oauth_base_url="https://slateos.invalid")
+                          oauth_base_url="https://slateinside.com")
         self.clock = Clock()
         self.app = server.App(cfg, Store(cfg.db_path), None, self.clock)
         self.app.join.background = False
@@ -211,7 +211,7 @@ class JoinFormTests(unittest.TestCase):
         self.app.moderator.ai = lambda a: ("approve", "fine")
 
     def request(self, method, path, body=None, headers=None):
-        hdrs = {"Host": "slateos.invalid", "Connection": "close"}
+        hdrs = {"Host": "slateinside.com", "Connection": "close"}
         hdrs.update(headers or {})
         raw = b""
         if body is not None:

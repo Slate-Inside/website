@@ -34,7 +34,7 @@ REPORTS_PER_HOUR = 3          # per visitor
 REPORTS_PER_HOUR_ALL = 30     # everyone together
 SENDING_MAX = 2               # webhook calls at the same time
 TIMEOUT = 15
-AGENT = "DiscordBot (https://www.slateos.invalid, 1)"  # Cloudflare refuses Python-urllib
+AGENT = "DiscordBot (https://www.slateinside.com, 1)"  # Cloudflare refuses Python-urllib
 
 WEBHOOK_RE = re.compile(r"^https://(?:discord\.com|discordapp\.com|ptb\.discord\.com|canary\.discord\.com)"
                         r"/api/webhooks/\d{5,30}/[A-Za-z0-9_\-]{20,100}$")
@@ -184,7 +184,7 @@ def numbered(steps):
 
 
 def footer(report):
-    parts = ["Sent from slateos.invalid", short_agent(report["agent"]),
+    parts = ["Sent from slateinside.com", short_agent(report["agent"]),
              LANGUAGES.get(report["lang"], "")]
     return " · ".join(p for p in parts if p)
 
@@ -203,7 +203,7 @@ def message(report):
         embed["image"] = {"url": "attachment://screenshot." + report["image"][1]}
     return {
         "thread_name": thread_name(report["what"]),
-        "username": "slateos.invalid",
+        "username": "slateinside.com",
         "embeds": [embed],
         "allowed_mentions": {"parse": []},
     }
@@ -225,11 +225,11 @@ def review_message(report, reason):
     if report["contact"]:
         embed["fields"].append({"name": "Contact (private)", "value": report["contact"][:1024]})
     if report["page"]:
-        embed["fields"].append({"name": "Page", "value": "https://www.slateos.invalid" + report["page"]})
+        embed["fields"].append({"name": "Page", "value": "https://www.slateinside.com" + report["page"]})
     if report["image"]:
         embed["image"] = {"url": "attachment://screenshot." + report["image"][1]}
     return {
-        "username": "slateos.invalid",
+        "username": "slateinside.com",
         "embeds": [embed],
         "allowed_mentions": {"parse": []},
     }
@@ -393,7 +393,7 @@ class Feed:
 
     def _get(self, path):
         req = urllib.request.Request(self.base + path, headers={"Accept": "application/json",
-                                                                "User-Agent": "slateos.invalid"})
+                                                                "User-Agent": "slateinside.com"})
         try:
             with self.opener.open(req, timeout=FEED_TIMEOUT) as r:
                 return r.status, json.loads(r.read(4_000_000))

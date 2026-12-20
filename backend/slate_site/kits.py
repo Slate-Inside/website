@@ -27,8 +27,8 @@ from .team_mail import DISCORD, _address, _html
 
 log = logging.getLogger(__name__)
 
-SENDER = "SlateOS Team <no-reply@slateos.invalid>"
-REPLY_TO = "contact@slateos.invalid"
+SENDER = "SlateOS Team <no-reply@slateinside.com>"
+REPLY_TO = "contact@slateinside.com"
 HANDBOOK = "https://github.com/Slate-Inside/handbook/blob/main/"
 LEVELS = ("probation", "member", "senior", "admin")
 SPECIALTIES = ("designer", "animator", "writer", "events", "support")
@@ -230,7 +230,7 @@ def email_message(role, level, member, sender=SENDER):
     msg["To"] = _address(member["email"])
     msg["Reply-To"] = REPLY_TO
     msg["Date"] = formatdate(localtime=False)
-    msg["Message-ID"] = make_msgid(domain="slateos.invalid")
+    msg["Message-ID"] = make_msgid(domain="slateinside.com")
     msg["Auto-Submitted"] = "auto-generated"
     text = [hello, ""]
     for tag, body in blocks:

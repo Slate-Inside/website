@@ -24,8 +24,8 @@ def test_links_are_normalised_and_deduplicated():
 
 
 @pytest.mark.parametrize("url", [
-    "https://slateos.invalid/download", "https://dl.slateos.invalid/x.iso",
-    "https://git.slateos.invalid/slate/iso", "https://github.com/Slate-Inside/iso",
+    "https://slateinside.com/download", "https://dl.slateinside.com/x.iso",
+    "https://git.slateinside.com/slate/iso", "https://github.com/Slate-Inside/iso",
     "https://www.youtube.com/watch?v=1", "https://youtu.be/1", "https://codeberg.org/a",
     "https://gitlab.com/a", "https://discord.com/channels/1/2",
 ])
@@ -34,7 +34,7 @@ def test_allowlisted_links_are_skipped(url):
 
 
 @pytest.mark.parametrize("url", [
-    "https://slateos.invalid.evil.example/login", "https://slateos.invalid@evil.example/",
+    "https://slateinside.com.evil.example/login", "https://slateinside.com@evil.example/",
     "https://notgithub.com/x", "https://cdn.discordapp.com/attachments/1/2/setup.exe",
     "https://discord.gift/free",
 ])
@@ -438,7 +438,7 @@ def test_bare_links_are_checked_too():
     assert ls.find_links("go to www.free-nitro.example now") == ["https://www.free-nitro.example/"]
     assert ls.find_links("claim at steam-gift.example/claim?id=1.") == [
         "https://steam-gift.example/claim?id=1"]
-    assert ls.find_links("edit config.py and run setup.sh, see slateos.invalid/download") == []
+    assert ls.find_links("edit config.py and run setup.sh, see slateinside.com/download") == []
 
 
 def test_bare_links_are_defanged():

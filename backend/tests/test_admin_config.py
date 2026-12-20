@@ -80,13 +80,13 @@ class ConfigTests(unittest.TestCase):
     def test_from_env(self):
         env = {
             "SLATE_SITE_DB": "/x/site.db",
-            "SLATE_SITE_URL": "https://slateos.invalid/",
+            "SLATE_SITE_URL": "https://slateinside.com/",
             "SLATE_SITE_PORT": "9000",
             "CREDENTIALS_DIRECTORY": "/run/creds",
         }
         cfg = Config.from_env(env)
         self.assertEqual(cfg.db_path, "/x/site.db")
-        self.assertEqual(cfg.site_url, "https://slateos.invalid")
+        self.assertEqual(cfg.site_url, "https://slateinside.com")
         self.assertEqual(cfg.listen_port, 9000)
         self.assertEqual(cfg.listen_host, "127.0.0.1")
         self.assertIn("/run/creds/smtp_smtp.env", cfg.smtp_env_paths)
@@ -103,7 +103,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_site_url_must_be_https(self):
         with self.assertRaises(ValueError):
-            Config.from_env({"SLATE_SITE_URL": "http://slateos.invalid"})
+            Config.from_env({"SLATE_SITE_URL": "http://slateinside.com"})
 
 
 if __name__ == "__main__":

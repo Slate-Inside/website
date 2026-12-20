@@ -16,8 +16,8 @@ import urllib.request
 from contextlib import closing
 from pathlib import Path
 
-PANEL = "https://www.slateos.invalid/api/staff/panel"
-SUBJECT = "mailto:no-reply@slateos.invalid"
+PANEL = "https://www.slateinside.com/api/staff/panel"
+SUBJECT = "mailto:no-reply@slateinside.com"
 # the services browsers use; nothing else may be called with a staff member's address
 SERVICES = re.compile(r"(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com"
                       r"|[a-z0-9-]+\.notify\.windows\.com|web\.push\.apple\.com"

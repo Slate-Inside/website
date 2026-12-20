@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Entry point of the slateos.invalid backend (run by slate-site.service)."""
+"""Entry point of the slateinside.com backend (run by slate-site.service)."""
 import sys
 
 from slate_site.server import main

@@ -256,9 +256,9 @@ def test_gateway_supplies_official_website_excerpts(discord_runtime):
     runtime.client.start = start
     asyncio.run(gateway.run())
     messages = runtime.session.post.call_args.kwargs["json"]["messages"]
-    assert "https://slateos.invalid/" in messages[0]["content"]
+    assert "https://slateinside.com/" in messages[0]["content"]
     assert "Official SlateOS website excerpts" in messages[0]["content"]
-    assert "https://slateos.invalidNone" not in messages[0]["content"]
+    assert "https://slateinside.comNone" not in messages[0]["content"]
 
 
 def link_watch(monkeypatch, results):
@@ -304,7 +304,7 @@ def test_link_check_ignores_allowlisted_links_and_bots(discord_runtime, monkeypa
     bot.author.bot = True
 
     async def start(token):
-        await runtime.client.on_message(message(content="Voir https://slateos.invalid/download"))
+        await runtime.client.on_message(message(content="Voir https://slateinside.com/download"))
         await runtime.client.on_message(bot)
         await asyncio.sleep(0)
 

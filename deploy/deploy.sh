@@ -1,5 +1,5 @@
 #!/bin/sh
-# Deploy slateos.invalid. Idempotent: run it again after any change.
+# Deploy slateinside.com. Idempotent: run it again after any change.
 #
 # The site lives on two servers:
 #   - the pages (site/) are served as files by the web server in front
@@ -70,7 +70,7 @@ if [ "$ONLY" != backend ]; then
 set -eu
 install -d -m 0755 -o root -g root /var/www/slate-site
 rsync -rlt --safe-links --delete --chown=root:root --chmod=D755,F644 /home/debian/$STAGE/site/ /var/www/slate-site/
-curl -fsS -o /dev/null -w 'pages %{http_code}\n' -H 'Host: slateos.invalid' http://127.0.0.1/
+curl -fsS -o /dev/null -w 'pages %{http_code}\n' -H 'Host: slateinside.com' http://127.0.0.1/
 REMOTE
 fi
 

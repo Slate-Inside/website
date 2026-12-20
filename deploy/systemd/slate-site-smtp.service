@@ -1,5 +1,5 @@
 [Unit]
-Description=Reload SMTP settings of the slateos.invalid backend
+Description=Reload SMTP settings of the slateinside.com backend
 
 [Service]
 Type=oneshot

@@ -139,7 +139,7 @@ JS = r"""
   var OWNER_ROLES = ['moderator', 'admin', 'team'];
   var PROBATION_ROLES = ['moderator'];
   var LEVELS = { '-1': 'Revoked', 0: 'Level 0', 1: 'Level 1', 2: 'Level 2', 3: 'Level 3' };
-  var NO_CONTACT = 'Cannot accept: this person has no Discord linked and no Slate Community account, so the team cannot reach them in chat. Ask them to connect Discord or sign in to community.slateos.invalid with their Slate account, then accept again.';
+  var NO_CONTACT = 'Cannot accept: this person has no Discord linked and no Slate Community account, so the team cannot reach them in chat. Ask them to connect Discord or sign in to community.slateinside.com with their Slate account, then accept again.';
   var ERRORS = {
     no_contact: NO_CONTACT,
     owner_only: 'Only the owner can do this.', cannot: 'Not possible right now.', role_full: 'Admin is full: nobody new can get it.',
@@ -938,7 +938,7 @@ JS = r"""
     act(r.reply ? 'Edit reply' : 'Reply', 'reply', { ok: r.reply ? 'Save reply' : 'Send reply',
       title: r.reply ? 'Edit the reply' : 'Reply to this review',
       text: r.reply ? 'The author is emailed again only if the box is ticked.'
-        : 'It shows on slateos.invalid as "Reply from the Slate team", and the author gets an email.',
+        : 'It shows on slateinside.com as "Reply from the Slate team", and the author gets an email.',
       fields: replyFields, body: function (v) { return { text: v.text, notify: !!v.notify }; },
       errors: { bad_request: 'The reply is empty or longer than 1000 characters.' },
       done: function (j) {
@@ -947,7 +947,7 @@ JS = r"""
     if (r.reply) act('Delete reply', 'unreply', { ok: 'Delete reply', danger: true,
       text: 'Remove the reply from the site? Nothing is emailed.' });
     if (r.state !== 'published') act('Publish', 'publish', { ok: 'Publish',
-      text: 'Show this review on slateos.invalid?' }, '');
+      text: 'Show this review on slateinside.com?' }, '');
     if (r.state !== 'rejected') act('Refuse', 'reject', { ok: 'Refuse',
       text: 'Hide this review from the site? Its author still sees it as refused.' });
     act('Delete', 'delete', { ok: 'Delete', danger: true,
@@ -966,7 +966,7 @@ JS = r"""
       var subj = input('text', thread ? subject : j.template.subject, { required: '', maxlength: '150' });
       var text = input('textarea', '', { required: '', maxlength: '5000', rows: '8' });
       ask(box, { title: (thread ? 'Reply to ' : 'Email ') + member, ok: 'Send', path: 'email/send',
-        text: 'Sent from bonjour@slateos.invalid. The address stays hidden. A greeting and a signature are added; the language sets them.',
+        text: 'Sent from bonjour@slateinside.com. The address stays hidden. A greeting and a signature are added; the language sets them.',
         fields: [{ name: 'lang', label: 'Language of the greeting', input: lang },
                  { name: 'subject', label: 'Subject', input: subj }, { name: 'text', label: 'Message', input: text }],
         body: function (v) { return { member: member, subject: v.subject, text: v.text, lang: v.lang, thread: thread }; },

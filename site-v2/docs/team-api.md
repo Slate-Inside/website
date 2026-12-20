@@ -1,6 +1,6 @@
 # Public team directory API
 
-The Team pages read the official public directory from `https://slateos.invalid/api/team/public`. The server-side endpoint is configured with `TEAM_API_URL` in `.env.example`; the application uses the official URL by default and permits an environment override for testing or future API changes. The endpoint value is never sent to the browser.
+The Team pages read the official public directory from `https://slateinside.com/api/team/public`. The server-side endpoint is configured with `TEAM_API_URL` in `.env.example`; the application uses the official URL by default and permits an environment override for testing or future API changes. The endpoint value is never sent to the browser.
 
 ## Response contract
 

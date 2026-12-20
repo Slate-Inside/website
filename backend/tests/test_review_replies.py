@@ -158,7 +158,7 @@ class ReplyHttpTests(unittest.TestCase):
         call = self.account.calls[0]
         self.assertEqual((call["account_id"], call["name"], call["text"]),
                          (self.review_account, "Ana", REPLY))
-        self.assertTrue(call["link"].startswith("https://slateos.invalid/"))
+        self.assertTrue(call["link"].startswith("https://slateinside.com/"))
         self.assertIn("reviews", call["link"])
         self.assertIn("review reply", self.log())
 

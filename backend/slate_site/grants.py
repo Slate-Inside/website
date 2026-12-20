@@ -28,7 +28,7 @@ log = logging.getLogger("slate-team-grants")
 
 API = "https://discord.com/api/v10"
 TOKEN_FILE = "/etc/slate-site/discord-bot-token"
-AGENT = "DiscordBot (https://www.slateos.invalid, 1.0)"
+AGENT = "DiscordBot (https://www.slateinside.com, 1.0)"
 MAX_TRIES = 2000          # about four days at one run every three minutes
 WELCOME = ("Welcome to the Slate Team! Your role is set. Everything about how the team works, "
            "your Trust Score and how your access grows with your pull requests is in the mail "
@@ -76,7 +76,7 @@ class Discord:
     def role(self, user, role_id, add):
         status, _ = self.call("PUT" if add else "DELETE",
                               "/guilds/%s/members/%s/roles/%s" % (self.guild, user, role_id),
-                              reason="Slate Team access (slateos.invalid staff panel)")
+                              reason="Slate Team access (slateinside.com staff panel)")
         return status
 
     def dm(self, user, text):
@@ -263,7 +263,7 @@ def _notice(conn, db_path, g, discord, clock):
         if not secret:
             _mark(conn, g["id"], "done", "no link token", clock)
             return "done"
-        url = "https://www.slateos.invalid/api/team/link-account?t=" + secret
+        url = "https://www.slateinside.com/api/team/link-account?t=" + secret
         ok = discord.dm(user, account_required_dm(member, url))
         team.forget_link_secret(g["discord"])
         _mark(conn, g["id"], "done", None if ok else "messages closed", clock)

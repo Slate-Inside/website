@@ -3,7 +3,7 @@
 Every link a member posts (or edits in) is checked AFTER the message is shown,
 so chat never waits:
 
-    1. allowlist (slateos.invalid, github.com, youtube.com...) -> skipped, no call;
+    1. allowlist (slateinside.com, github.com, youtube.com...) -> skipped, no call;
     2. cache of finished checks (24 h, by URL);
     3. VirusTotal LOOKUP of the URL only (never the message, never the author),
        4 a minute and 500 a day at most, waiting in a queue instead of dropping;
@@ -53,7 +53,7 @@ PER_MEMBER = 3                  # messages with links checked per member and min
 MAX_JOBS = 100                  # checks running or waiting, all members together
 
 ALLOWED = (
-    "slateos.invalid", "github.com", "codeberg.org", "gitlab.com", "discord.com",
+    "slateinside.com", "github.com", "codeberg.org", "gitlab.com", "discord.com",
     "youtube.com", "youtu.be", "wikipedia.org", "kernel.org", "debian.org", "ubuntu.com",
     "archlinux.org", "kde.org", "gnome.org", "winehq.org", "protondb.com", "flathub.org",
     "mozilla.org", "steampowered.com",

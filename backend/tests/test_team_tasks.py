@@ -126,7 +126,7 @@ class TaskTests(unittest.TestCase):
         tid = self.task()
         self.tasks.offer(tid, "owner")
         offer = self.tasks.offer_for_notice("task:%d" % self.tasks.offers(tid)[0]["id"])
-        self.assertTrue(offer["link"].startswith("https://www.slateos.invalid/api/team/task?t="))
+        self.assertTrue(offer["link"].startswith("https://www.slateinside.com/api/team/task?t="))
         self.tasks.forget_secret(offer["id"])
         with self.store._connect() as conn:
             self.assertIsNone(conn.execute("SELECT secret FROM task_offers WHERE id = ?",

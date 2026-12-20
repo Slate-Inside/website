@@ -1,5 +1,5 @@
 [Unit]
-Description=Slate Team: Slate account badges queued by slateos.invalid
+Description=Slate Team: Slate account badges queued by slateinside.com
 After=network-online.target slate-account-server.service
 
 [Service]

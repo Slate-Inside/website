@@ -2,7 +2,7 @@
 whole onboarding, so nobody writes it by hand), declined, and the one-time
 note to people already in the team.
 English, or French when the application was sent from a French page.
-Sent from contact@slateos.invalid through the same SMTP account as the site;
+Sent from contact@slateinside.com through the same SMTP account as the site;
 mailcow lets that account send as contact@ (sender ACL)."""
 
 import html
@@ -19,11 +19,11 @@ from .mailer import load_smtp_settings, send
 
 log = logging.getLogger(__name__)
 
-TEAM_SENDER = "SlateOS Team <contact@slateos.invalid>"
-REPLY_TO = "contact@slateos.invalid"
-DISCORD = "https://www.slateos.invalid/discord"
+TEAM_SENDER = "SlateOS Team <contact@slateinside.com>"
+REPLY_TO = "contact@slateinside.com"
+DISCORD = "https://www.slateinside.com/discord"
 GITHUB = "https://github.com/Slate-Inside"
-PANEL = "https://www.slateos.invalid/api/staff/panel"
+PANEL = "https://www.slateinside.com/api/staff/panel"
 
 ROLE_FR = {"beta": "Testeur bêta (bêta privée)", "public-beta": "Testeur de la bêta publique",
            "beta-dev": "Testeur bêta Dev", "moderator": "Modérateur Discord",
@@ -100,7 +100,7 @@ T = {
             "or create a new Slate Account:",
             "{link_url}",
             "If you don't have a Slate Account yet, you will also receive a direct invitation "
-            "email from bonjour@slateos.invalid. Questions? Reply to this email or ask on Discord.",
+            "email from bonjour@slateinside.com. Questions? Reply to this email or ask on Discord.",
         ],
     },
     "fr": {
@@ -181,7 +181,7 @@ T = {
             "jour automatiquement) ou pour créer un nouveau compte Slate :",
             "{link_url}",
             "Si vous n'avez pas encore de compte Slate, vous recevrez aussi un courriel "
-            "d'invitation direct de bonjour@slateos.invalid. Une question ? Répondez à ce courriel "
+            "d'invitation direct de bonjour@slateinside.com. Une question ? Répondez à ce courriel "
             "ou demandez sur Discord.",
         ],
     },
@@ -216,7 +216,7 @@ def access_text(roles, lang):
     return ", ".join(words) or {"en": "none yet", "fr": "aucun pour l'instant"}[lang]
 
 
-def build(kind, app, sender=TEAM_SENDER, score=None, member=None, site_url="https://www.slateos.invalid",
+def build(kind, app, sender=TEAM_SENDER, score=None, member=None, site_url="https://www.slateinside.com",
           secret=None, days=None):
     """The EmailMessage for one application (a row of applications)."""
     lang = "fr" if app.get("lang") == "fr" else "en"
@@ -246,7 +246,7 @@ def build(kind, app, sender=TEAM_SENDER, score=None, member=None, site_url="http
     msg["To"] = _address(app["email"])
     msg["Reply-To"] = REPLY_TO
     msg["Date"] = formatdate(localtime=False)
-    msg["Message-ID"] = make_msgid(domain="slateos.invalid")
+    msg["Message-ID"] = make_msgid(domain="slateinside.com")
     msg["Auto-Submitted"] = "auto-generated"
     text = [hello, ""]
     for tag, body in blocks:
@@ -301,7 +301,7 @@ GITHUB_ASK = ("Hi {name}! Slate developers now work on GitHub first. Please repl
 GITHUB_DEADLINE = (" Developers and translators: if we don't have your GitHub username within 48 hours, "
                    "your role is removed and you will need to apply again.")
 GITHUB_UNRANKED = ("We didn't get your GitHub username within 48 hours, so your Slate Team role was "
-                   "removed. You can apply again any time: https://slateos.invalid/en/join/")
+                   "removed. You can apply again any time: https://slateinside.com/en/join/")
 
 
 def needs_github(member):
@@ -385,7 +385,7 @@ class Sender:
                 member = self.team.member(app["discord"]) or {}
                 try:
                     msg = build(job["kind"], app, self.sender, member.get("score"), member,
-                                site_url=getattr(self.config, "site_url", "https://www.slateos.invalid"),
+                                site_url=getattr(self.config, "site_url", "https://www.slateinside.com"),
                                 secret=job.get("secret"))
                     send(settings, msg, app["email"], self.config.smtp_tls_name,
                          self.config.smtp_cafile)

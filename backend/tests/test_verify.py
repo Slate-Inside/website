@@ -328,7 +328,7 @@ class ChallengeTests(Base):
         ref = self.make(lang="fr")
         c = self.v.challenge(ref)
         msg = self.v.challenge_email(ref)
-        self.assertIn("no-reply@slateos.invalid", msg["From"])
+        self.assertIn("no-reply@slateinside.com", msg["From"])
         body = msg.get_body(("plain",)).get_content()
         self.assertIn(c["code"], body)
         self.assertIn("_slate-verify", body)

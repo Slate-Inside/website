@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 DEFAULT_SMTP_ENV = "/etc/slate-site/smtp.env"
 DEFAULT_TLS_NAME = "mail.example.org"
-DEFAULT_SENDER = "SlateOS <bonjour@slateos.invalid>"
+DEFAULT_SENDER = "SlateOS <bonjour@slateinside.com>"
 DEFAULT_BUG_WEBHOOK = "/etc/slate-site/bug-webhook"
 DEFAULT_BUG_REVIEW_WEBHOOK = "/etc/slate-site/bug-review-webhook"
 # the Discord webhook of the private staff channel told about each application
@@ -33,7 +33,7 @@ class SmtpSettings:
 @dataclass(frozen=True)
 class Config:
     db_path: str
-    site_url: str = "https://www.slateos.invalid"
+    site_url: str = "https://www.slateinside.com"
     listen_host: str = "127.0.0.1"
     listen_port: int = 8081
     smtp_env_paths: tuple = (DEFAULT_SMTP_ENV,)
@@ -92,7 +92,7 @@ class Config:
     # without it "has a Slate Community account" is unknown, so counts as no.
     community_accounts_path: str = ""
     # Slate Community profile link; {id} is the Slate account id
-    community_profile_url: str = "https://community.slateos.invalid/#/user/{id}"
+    community_profile_url: str = "https://community.slateinside.com/#/user/{id}"
     # "Join the team" needs a linked Slate account: "auto" = when SiteAuth is
     # configured (site-ticket.pub present), "1" = always, "0" = never
     join_require_account: str = "auto"
@@ -103,7 +103,7 @@ class Config:
         state = env.get("STATE_DIRECTORY", "/var/lib/slate-site").split(":")[0]
         db = env.get("SLATE_SITE_DB") or os.path.join(state, "site.db")
 
-        url = env.get("SLATE_SITE_URL", "https://www.slateos.invalid").rstrip("/")
+        url = env.get("SLATE_SITE_URL", "https://www.slateinside.com").rstrip("/")
         if not url.startswith("https://"):
             raise ValueError("SLATE_SITE_URL must be https")
 
@@ -173,14 +173,14 @@ class Config:
             ip_hmac_key_paths=tuple(ip_hmac_paths),
             latest_slate_version=(env.get("SLATE_LATEST_OS_VERSION") or "").strip() or None,
             discord_invite=env.get("SLATE_DISCORD_INVITE", DEFAULT_DISCORD_INVITE) or None,
-            community_stats_url=env.get("SLATE_COMMUNITY_STATS_URL", "https://community.slateos.invalid/api/stats") or None,
+            community_stats_url=env.get("SLATE_COMMUNITY_STATS_URL", "https://community.slateinside.com/api/stats") or None,
             discord_oauth_paths=tuple(discord_oauth_paths),
             github_oauth_paths=tuple(github_oauth_paths),
             oauth_base_url=oauth_base,
             join_require_discord=(env.get("SLATE_JOIN_REQUIRE_DISCORD") or "0").strip().lower(),
             community_accounts_path=(env.get("SLATE_COMMUNITY_ACCOUNTS_FILE") or "").strip(),
             community_profile_url=(env.get("SLATE_COMMUNITY_PROFILE_URL")
-                                   or "https://community.slateos.invalid/#/user/{id}").strip(),
+                                   or "https://community.slateinside.com/#/user/{id}").strip(),
             join_require_account=(env.get("SLATE_JOIN_REQUIRE_ACCOUNT") or "auto").strip().lower(),
         )
 

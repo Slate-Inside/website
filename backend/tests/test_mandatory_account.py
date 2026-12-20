@@ -105,8 +105,8 @@ class BaseHTTPTest(unittest.TestCase):
             discord_oauth_paths=(str(disc_env),),
             team_internal_token_paths=(str(tok_path),),
             ip_hmac_key_paths=(str(hmac_path),),
-            oauth_base_url="https://www.slateos.invalid",
-            site_url="https://www.slateos.invalid",
+            oauth_base_url="https://www.slateinside.com",
+            site_url="https://www.slateinside.com",
             latest_slate_version="1.0.26",
             trusted_proxies=("127.0.0.1",),
             team_internal_ips=("127.0.0.1", "192.168.8.219"),
@@ -120,7 +120,7 @@ class BaseHTTPTest(unittest.TestCase):
         self.app.account_internal = self.internal_accounts
 
     def request(self, method, path, body=None, headers=None, form=None, ip="203.0.113.10"):
-        hdrs = {"Host": "www.slateos.invalid", "Connection": "close", "X-Real-IP": ip}
+        hdrs = {"Host": "www.slateinside.com", "Connection": "close", "X-Real-IP": ip}
         hdrs.update(headers or {})
         raw = b""
         if body is not None:
@@ -614,7 +614,7 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
         smtp_env = Path(self.tmp) / "smtp.env"
         smtp_env.write_text("SMTP_HOST=127.0.0.1\nSMTP_PORT=25\nSMTP_USER=u\nSMTP_PASSWORD=p\n")
         cfg_mail = make_config(self.tmp, smtp_env_paths=(str(smtp_env),),
-                               site_url="https://www.slateos.invalid")
+                               site_url="https://www.slateinside.com")
         sent = []
         import unittest.mock
         with unittest.mock.patch.object(team_mail, "send", side_effect=lambda s, msg, to, *a: sent.append(to)):
@@ -668,7 +668,7 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
         smtp_env = Path(self.tmp) / "smtp.env"
         smtp_env.write_text("SMTP_HOST=127.0.0.1\nSMTP_PORT=25\nSMTP_USER=u\nSMTP_PASSWORD=p\n")
         cfg_mail = make_config(self.tmp, smtp_env_paths=(str(smtp_env),),
-                               site_url="https://www.slateos.invalid")
+                               site_url="https://www.slateinside.com")
         sent_msgs = []
         import unittest.mock
         with unittest.mock.patch.object(team_mail, "send", side_effect=lambda s, msg, to, *a: sent_msgs.append((to, msg))):

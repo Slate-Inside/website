@@ -6,7 +6,7 @@ export function proxy(request: NextRequest) {
   const nonce = Buffer.from(bytes).toString("base64");
   const csp =
     `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'; ` +
-    "style-src 'self' 'unsafe-inline'; img-src 'self' https://slateos.invalid blob: data:; " +
+    "style-src 'self' 'unsafe-inline'; img-src 'self' https://slateinside.com blob: data:; " +
     "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
 
   const requestHeaders = new Headers(request.headers);

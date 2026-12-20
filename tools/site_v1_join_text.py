@@ -102,13 +102,13 @@ JOIN = {
          L("Si c'est oui, vous recevez le rôle sur notre serveur Discord, avec son salon privé, "
            "si vous avez connecté Discord ; sinon tout vous arrive par courriel et sur une page "
            "privée du site, et Slate Community est votre salon. Pour être accepté, il faut Discord "
-           "ou un compte Slate Community (connexion à community.slateos.invalid avec votre compte "
+           "ou un compte Slate Community (connexion à community.slateinside.com avec votre compte "
            "Slate). Pour la bêta privée et la bêta Dev, l'équipe ajoute aussi le badge à votre compte "
            "Slate : il débloque le canal dans Paramètres › Slate Update › Slate Insider.",
            "If it's a yes, you get the role on our Discord server, with its private channel, "
            "if you connected Discord; otherwise everything reaches you by email and on a private "
            "page of the site, and Slate Community is your chat. To be accepted you need Discord or "
-           "a Slate Community account (sign in to community.slateos.invalid with your Slate account). "
+           "a Slate Community account (sign in to community.slateinside.com with your Slate account). "
            "For the private beta and the Dev beta, the team also adds the badge to your Slate "
            "account: it unlocks the channel in Settings › Slate Update › Slate Insider.")),
         (L("Vous partez quand vous voulez", "You leave whenever you like"),
@@ -531,9 +531,9 @@ FORM = {
     "sending": L("Envoi…", "Sending…"),
     "done": L("Candidature envoyée", "Application sent"),
     "failed": L("L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou écrivez à "
-                "bonjour@slateos.invalid.",
+                "bonjour@slateinside.com.",
                 "Sending failed. Check your connection and try again, or write to "
-                "bonjour@slateos.invalid."),
+                "bonjour@slateinside.com."),
     "reference": L("Référence", "Reference"),
 }
 
@@ -667,10 +667,10 @@ RULES = {
           "If something bothers you, mention a moderator or open a ticket on the server."),
     ],
     "appeal_title": L("Contester une décision", "Appealing a decision"),
-    "appeal": L("Écrivez à <a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> "
+    "appeal": L("Écrivez à <a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a> "
                 "en disant ce qui s'est passé. Une autre personne de l'équipe que celle qui a "
                 "décidé relit la décision quand c'est possible.",
-                "Write to <a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> "
+                "Write to <a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a> "
                 "and say what happened. Someone on the team other than the person who decided "
                 "reviews the decision whenever possible."),
 }

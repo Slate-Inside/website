@@ -1,6 +1,6 @@
 """What a search engine reads on the V1 site: the sitemap (every page in both
 languages, with its hreflang pair), robots.txt, the IndexNow key file and the
-schema.org data of each page. Every address is on https://www.slateos.invalid
+schema.org data of each page. Every address is on https://www.slateinside.com
 (build_pages.URL); the bare name redirects to it at the server.
 
 A data block, not a script: the CSP does not apply to it and nothing runs."""
@@ -49,7 +49,7 @@ def ldjson(site, lang, key, title):
     url, b = site.b.URL, site.b
     org = {"@type": "Organization", "@id": url + "/#organization", "name": "SlateOS",
            "url": url + "/", "logo": url + "/assets/slate-mark.svg",
-           "email": "bonjour@slateos.invalid",
+           "email": "bonjour@slateinside.com",
            "sameAs": ["https://github.com/Slate-Inside", "https://codeberg.org/Slate-Inside",
                       "https://gitlab.com/slate-inside", b.DISCORD]}
     if key == "home":

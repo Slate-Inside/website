@@ -16,11 +16,11 @@ FACTS = os.path.join(WEBSITE, "backend", "slate_site", "support_facts.md")
 SITE = os.path.join(WEBSITE, "site")
 SETTINGS = os.path.normpath(os.path.join(WEBSITE, "..", "settings"))
 
-# A path such as /en/download/, slateos.invalid/fr/feuille-de-route/ or, on the
+# A path such as /en/download/, slateinside.com/fr/feuille-de-route/ or, on the
 # V1 site where French is at the root, /telecharger/ -- one or more lowercase
 # segments, each closed by a slash
 # (not a file path such as /root/tools/x.py: nothing may follow the slash)
-PATH = re.compile(r"(?<![\w./-])(?:slateos\.invalid)?(/(?:[a-z0-9-]+/)+)(?![\w-]|\.\w)")
+PATH = re.compile(r"(?<![\w./-])(?:slateinside\.com)?(/(?:[a-z0-9-]+/)+)(?![\w-]|\.\w)")
 
 # Words the assistants must never write. "Wine" is the name the owner wants
 # hidden everywhere (say "Windows programs support").
@@ -140,7 +140,7 @@ class FactsTests(unittest.TestCase):
 
     def test_the_checks_can_fail(self):
         self.assertTrue(FORBIDDEN.search("runs through Wine"))
-        self.assertEqual(PATH.findall("see slateos.invalid/en/bugs/ or /fr/x/"), ["/en/bugs/", "/fr/x/"])
+        self.assertEqual(PATH.findall("see slateinside.com/en/bugs/ or /fr/x/"), ["/en/bugs/", "/fr/x/"])
         self.assertFalse(os.path.isfile(os.path.join(SITE, "en", "bugs", "index.html")))
 
 

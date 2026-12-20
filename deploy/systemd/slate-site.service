@@ -1,5 +1,5 @@
 [Unit]
-Description=slateos.invalid signup backend
+Description=slateinside.com signup backend
 Documentation=file:///opt/slate-site/README.md
 After=network.target
 
@@ -13,7 +13,7 @@ StateDirectoryMode=0700
 # smtp_<file>; a missing smtp.env is fine, mail waits in the queue, and a
 # missing bug-webhook only turns the "Report a bug" form off
 LoadCredential=smtp:/etc/slate-site
-Environment=SLATE_SITE_URL=https://www.slateos.invalid
+Environment=SLATE_SITE_URL=https://www.slateinside.com
 Environment=SMTP_TLS_NAME=@MAIL_TLS_NAME@
 # the help bubble: the language model, on our own network
 Environment=SLATE_SUPPORT_OLLAMA_URL=http://@LLM_IP@:11434

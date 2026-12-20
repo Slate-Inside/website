@@ -20,7 +20,7 @@ from slate_site.store import Store
 from helpers import Clock, TempDir, make_config
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 64
-ORIGIN = {"Origin": "https://slateos.invalid"}
+ORIGIN = {"Origin": "https://slateinside.com"}
 
 
 def b64(raw):
@@ -342,10 +342,10 @@ class MailTests(Base):
             self.assertEqual(msg["Subject"], subject)
             text = msg.get_body(("plain",)).get_content()
             self.assertIn(hello, text)
-            self.assertIn(word + ": https://www.slateos.invalid/api/team/me", text)
+            self.assertIn(word + ": https://www.slateinside.com/api/team/me", text)
             self.assertIn("5 points", text)
             self.assertEqual(msg["To"], "%s@example.org" % name.replace(".", ""))
-            self.assertIn('href="https://www.slateos.invalid/api/team/me"', msg.get_body(("html",)).get_content())
+            self.assertIn('href="https://www.slateinside.com/api/team/me"', msg.get_body(("html",)).get_content())
 
     def test_no_mail_once_the_offer_is_taken(self):
         tid = self.make_task()

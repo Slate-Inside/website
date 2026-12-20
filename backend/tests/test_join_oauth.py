@@ -43,7 +43,7 @@ class JoinOAuthTests(unittest.TestCase):
             self.tmp,
             discord_oauth_paths=(str(discord_env),),
             github_oauth_paths=(str(github_env),),
-            oauth_base_url="https://slateos.invalid",
+            oauth_base_url="https://slateinside.com",
         )
         self.clock = Clock()
         self.app = server.App(config, Store(config.db_path), None, self.clock)
@@ -52,7 +52,7 @@ class JoinOAuthTests(unittest.TestCase):
         self.app.join.background = False
 
     def request(self, method, path, body=None, headers=None):
-        hdrs = {"Host": "slateos.invalid", "Connection": "close"}
+        hdrs = {"Host": "slateinside.com", "Connection": "close"}
         if headers:
             hdrs.update(headers)
         raw_body = b""
@@ -74,7 +74,7 @@ class JoinOAuthTests(unittest.TestCase):
             return response.status, dict(response.getheaders()), response.read()
 
     def test_unconfigured_providers_return_503_and_false_status(self):
-        cfg = make_config(self.tmp, oauth_base_url="https://slateos.invalid")
+        cfg = make_config(self.tmp, oauth_base_url="https://slateinside.com")
         self.app = server.App(cfg, Store(cfg.db_path), None, self.clock)
         status, _, body = self.request("GET", "/api/oauth/status")
         self.assertEqual(status, 200)
@@ -95,7 +95,7 @@ class JoinOAuthTests(unittest.TestCase):
         self.assertIn("HttpOnly", headers["Set-Cookie"])
         self.assertIn("SameSite=Lax", headers["Set-Cookie"])
         # the form is on www and the callback on the bare domain: one cookie for both
-        self.assertIn("Domain=slateos.invalid", headers["Set-Cookie"])
+        self.assertIn("Domain=slateinside.com", headers["Set-Cookie"])
         loc = urllib.parse.urlsplit(headers["Location"])
         qs = urllib.parse.parse_qs(loc.query)
         self.assertEqual(loc.hostname, "discord.com")

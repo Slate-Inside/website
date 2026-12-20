@@ -26,7 +26,7 @@ import site_v1_text as V  # noqa: E402
 B = builder()
 LIVE = B.V1_LIVE
 ROOT = os.path.join(REPO, "site") if LIVE else os.path.join(REPO, "site-v1")
-MIRRORS = ("https://dl.slateos.invalid/", "https://github.com/Slate-Inside/")
+MIRRORS = ("https://dl.slateinside.com/", "https://github.com/Slate-Inside/")
 
 # Windows may be named: the site is for people who come from it. The other
 # names stay out of what a reader sees. AI / IA are matched in capitals only:
@@ -71,7 +71,7 @@ HELD = ("/telecharger/", "/en/download/")
 # the source page links to every copy of the code
 SOURCE = {rel_of(V.PAGES["source"]["path"][l]) for l in ("fr", "en")}
 SOURCE_HOSTS = ("https://github.com/Slate-Inside/", "https://codeberg.org/Slate-Inside/",
-                "https://gitlab.com/slate-inside/", "https://dl.slateos.invalid/git/",
+                "https://gitlab.com/slate-inside/", "https://dl.slateinside.com/git/",
                 "https://github.com/Slate-Inside/")
 COMMUNITY = {rel_of(V.PAGES["community"]["path"][l]) for l in ("fr", "en")}
 # the licenses must name the parts they license (and the trademark notice);
@@ -388,11 +388,11 @@ class LaunchTests(unittest.TestCase):
         for rel in PAGES:
             text = read(rel)
             with self.subTest(page=rel):
-                self.assertNotRegex(text, r"https://slateos\.invalid")
+                self.assertNotRegex(text, r"https://slateinside\.com")
                 if rel != "404.html":
-                    self.assertRegex(text, r'<link rel="canonical" href="https://www\.slateos\.invalid/')
-                    self.assertRegex(text, r'hreflang="x-default" href="https://www\.slateos\.invalid')
-        self.assertEqual(B.URL, "https://www.slateos.invalid")
+                    self.assertRegex(text, r'<link rel="canonical" href="https://www\.slateinside\.com/')
+                    self.assertRegex(text, r'hreflang="x-default" href="https://www\.slateinside\.com')
+        self.assertEqual(B.URL, "https://www.slateinside.com")
 
     def test_the_sitemap_lists_every_page_with_its_pair(self):
         import xml.etree.ElementTree as ET
@@ -412,7 +412,7 @@ class LaunchTests(unittest.TestCase):
         import indexnow
         payload = indexnow.payload([B.URL + "/"])
         self.assertEqual(payload["keyLocation"], f"{B.URL}/{B.INDEXNOW_KEY}.txt")
-        self.assertEqual(payload["host"], "www.slateos.invalid")
+        self.assertEqual(payload["host"], "www.slateinside.com")
 
     def test_the_structured_data_is_valid_and_on_www(self):
         import json
@@ -425,7 +425,7 @@ class LaunchTests(unittest.TestCase):
                 self.assertEqual(len(blocks), 1)
                 data = json.loads(blocks[0])
                 self.assertEqual(data["@context"], "https://schema.org")
-                self.assertNotIn("https://slateos.invalid", blocks[0])
+                self.assertNotIn("https://slateinside.com", blocks[0])
         home = json.loads(re.search(r'ld\+json">\n(.*?)\n</script>',
                                     read("index.html"), re.S).group(1))
         app = [x for x in home["@graph"] if x["@type"] == "SoftwareApplication"][0]

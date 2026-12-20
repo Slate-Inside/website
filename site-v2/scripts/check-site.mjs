@@ -13,13 +13,13 @@ for (const [path, lang, heading] of [["/", "fr", "SlateOS, pour retrouver vos ha
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1, "One primary heading");
   const renderedHeading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "").trim();
   assert.equal(renderedHeading, heading);
-  assert.ok(html.includes(`https://www.slateos.invalid${path}`));
+  assert.ok(html.includes(`https://www.slateinside.com${path}`));
   assert.ok(html.includes('hrefLang="fr"') && html.includes('hrefLang="en"'));
   assert.ok(html.includes(`desktop-${lang}-1600.webp`), `Real desktop screenshot in the hero: ${path}`);
   assert.ok(html.includes('id="fit"'), `Honest "Is Slate for you?" section: ${path}`);
   assert.ok(html.includes(`id="${lang === "fr" ? "avis" : "reviews"}"`), `Reviews section on the home page: ${path}`);
   assert.ok(html.includes('href="#main"'));
-  assert.ok(html.includes('href="https://www.slateos.invalid/discord"'), `Discord link: ${path}`);
+  assert.ok(html.includes('href="https://www.slateinside.com/discord"'), `Discord link: ${path}`);
   assert.ok(html.includes('class="discord-card"'), `Discord card on the home page: ${path}`);
   assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   assert.notEqual(response.headers.get("x-robots-tag"), "noindex");

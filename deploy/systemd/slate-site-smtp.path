@@ -1,5 +1,5 @@
 [Unit]
-Description=Restart the slateos.invalid backend when its SMTP settings change
+Description=Restart the slateinside.com backend when its SMTP settings change
 
 [Path]
 PathChanged=/etc/slate-site/smtp.env

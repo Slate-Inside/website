@@ -1,5 +1,5 @@
 #!/bin/sh
-# Launch-list admin for slateos.invalid. Runs the command as the service's
+# Launch-list admin for slateinside.com. Runs the command as the service's
 # own (dynamic) user so the database never ends up owned by root.
 #   slate-site-admin count | list | export | delete ADDRESS | purge
 set -eu

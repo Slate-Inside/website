@@ -1,5 +1,5 @@
 """The staff panel's Email section: staff write to team members from
-bonjour@slateos.invalid and read their replies, with the rules below.
+bonjour@slateinside.com and read their replies, with the rules below.
 
     Slate Team (panel names "staff:<name>", and the admin token's names)
         write to any member, read every conversation, read the full log
@@ -34,7 +34,7 @@ from .mailer import _parse_env, load_smtp_settings, send as smtp_send_message
 
 log = logging.getLogger(__name__)
 
-STAFF_SENDER = "SlateOS <bonjour@slateos.invalid>"
+STAFF_SENDER = "SlateOS <bonjour@slateinside.com>"
 SUBJECT_MAX = 150
 TEXT_MAX = 5000
 BODY_MAX = 8000
@@ -330,9 +330,9 @@ class StaffMail:
         tpl = self.template(who, m["discord"], lang)
         prior = self._chain(thread["id"]) if thread else []
         msg = EmailMessage()
-        msg["From"], msg["To"], msg["Reply-To"] = STAFF_SENDER, m["email"], "bonjour@slateos.invalid"
+        msg["From"], msg["To"], msg["Reply-To"] = STAFF_SENDER, m["email"], "bonjour@slateinside.com"
         msg["Subject"] = ("Re: " + subject) if prior and not subject.lower().startswith("re:") else subject
-        msg["Message-ID"] = mid = make_msgid(domain="slateos.invalid")
+        msg["Message-ID"] = mid = make_msgid(domain="slateinside.com")
         if prior:
             msg["In-Reply-To"] = prior[-1]
             msg["References"] = " ".join(prior[-10:])

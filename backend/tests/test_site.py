@@ -134,13 +134,13 @@ PAGES = ["index.html", "fr/index.html", "en/index.html", "fr/confidentialite/ind
          "fr/licences/index.html", "en/licenses/index.html"]
 # no roadmap page any more (test_roadmap checks it is gone)
 ROADMAP_PAGES = ()
-# the bare slateos.invalid: no language, only the way on to /fr/ or /en/
+# the bare slateinside.com: no language, only the way on to /fr/ or /en/
 CHOOSER = "index.html"
 LICENSE_PAGES = {"fr/licences/index.html": "fr", "en/licenses/index.html": "en"}
 DOWNLOAD_PAGES = ("fr/telecharger/index.html", "en/download/index.html")
 DOWNLOAD_LANG = {"fr/telecharger/index.html": "fr", "en/download/index.html": "en"}
 # the download pages link to the files, which live on the mirrors
-MIRRORS = ("https://dl.slateos.invalid/", "https://github.com/Slate-Inside/")
+MIRRORS = ("https://dl.slateinside.com/", "https://github.com/Slate-Inside/")
 # the only outside link allowed on every page: the community server invite
 DISCORD = builder().DISCORD
 FORBIDDEN = re.compile(
@@ -354,9 +354,9 @@ class SiteTests(unittest.TestCase):
         for kind in pages.MESSAGES:
             texts["page:" + kind] = " ".join(parse(pages.render(kind, None)).text)
         for lang in ("fr", "en"):
-            msg = emails.build_confirmation("a@x.ca", lang, "https://www.slateos.invalid/c",
-                                            "https://www.slateos.invalid/u",
-                                            "SlateOS <bonjour@slateos.invalid>")
+            msg = emails.build_confirmation("a@x.ca", lang, "https://www.slateinside.com/c",
+                                            "https://www.slateinside.com/u",
+                                            "SlateOS <bonjour@slateinside.com>")
             texts["mail:" + lang] = (msg["Subject"] + msg.get_body(("plain",)).get_content())
         texts["app.js"] = " ".join(re.findall(r'"([^"]*)"', read("assets/app.js")))
         for name, text in texts.items():

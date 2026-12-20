@@ -1,4 +1,4 @@
-// slateos.invalid, V1 pages: the "Join the team" form and the live numbers of
+// slateinside.com, V1 pages: the "Join the team" form and the live numbers of
 // the Community page. Both talk to our own server only (/api/join,
 // /api/community); nothing is loaded from elsewhere. Without this script the
 // form still works (a plain POST answered by a page) and the Community page
@@ -125,7 +125,7 @@
       .catch(function () { /* the button still works */ });
   }
 
-  // the Slate account: auto-detects from email and links via account.slateos.invalid
+  // the Slate account: auto-detects from email and links via account.slateinside.com
   function setupSlateAccount(form) {
     var box = form.querySelector("[data-account-link]");
     if (!box) return null;

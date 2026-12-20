@@ -134,7 +134,7 @@ UI = {
         "limits": "Ce qui manque encore",
         "shot_todo": "Capture à prendre",
         "shot_note": "Emplacement réservé : la capture sera prise sur la version {v}.",
-        "mail": "bonjour@slateos.invalid",
+        "mail": "bonjour@slateinside.com",
         "rights": "© 2026 SlateOS",
         "measured": "Mesuré le {date}, version {version}, {machine}.",
         "col_measure": "Mesure", "col_value": "Valeur", "col_where": "Machine et date",
@@ -152,7 +152,7 @@ UI = {
         "limits": "What is still missing",
         "shot_todo": "Screenshot to take",
         "shot_note": "Placeholder: this screenshot will be taken on version {v}.",
-        "mail": "bonjour@slateos.invalid",
+        "mail": "bonjour@slateinside.com",
         "rights": "© 2026 SlateOS",
         "measured": "Measured on {date}, version {version}, {machine}.",
         "col_measure": "Measure", "col_value": "Value", "col_where": "Machine and date",
@@ -696,11 +696,11 @@ WINDOWS = {
           "version."),
         H("report", "Si un programme ne marche pas", "If a program doesn't work"),
         P("Écrivez-moi son nom et sa version, ce que vous avez fait et ce qui s'est passé, à "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. La liste des "
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>. La liste des "
           "programmes qu'on me signale, c'est ce qui décide de l'ordre dans lequel je règle les "
           "choses.",
           "Send me its name and version, what you did and what happened, at "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>. The list of "
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>. The list of "
           "programs people report is what sets the order I fix things in."),
     ],
 }
@@ -794,13 +794,13 @@ UPDATES = {
                  "démarrage.",
                  "You can't yet start from an earlier state through the startup menu.")),
         H("source", "D'où viennent les mises à jour", "Where updates come from"),
-        P("Les paquets de Slate viennent de <code>dl.slateos.invalid</code> et de "
+        P("Les paquets de Slate viennent de <code>dl.slateinside.com</code> et de "
           "<code>slate-inside.github.io/packages</code>, deux copies identiques fichier par "
           "fichier, signées par la clé dont l'empreinte est "
           "<code>3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1</code>. Firefox vient de "
           "Mozilla, et le reste du système des serveurs du système de base ; si le principal ne "
           "répond plus, Slate passe tout seul à deux autres.",
-          "Slate's packages come from <code>dl.slateos.invalid</code> and "
+          "Slate's packages come from <code>dl.slateinside.com</code> and "
           "<code>slate-inside.github.io/packages</code>, two copies identical file by file, signed "
           "by the key whose fingerprint is "
           "<code>3A9B 618D E52B 2BBF A09F 044B BFA3 AB67 9829 BDB1</code>. Firefox comes from "
@@ -916,13 +916,13 @@ SECURITY = {
           "base, ceux de Mozilla pour Firefox, et le service des micrologiciels pour les mises "
           "à jour du BIOS et des appareils. Le Store interroge Flathub. Le système vérifie "
           "aussi qu'Internet répond, pour repérer un réseau d'hôtel qui demande de se "
-          "connecter, et règle son heure sur un serveur de temps. Firefox ouvre slateos.invalid "
+          "connecter, et règle son heure sur un serveur de temps. Firefox ouvre slateinside.com "
           "à son démarrage, sans publicité et sans bandeau « géré par votre organisation ».",
           "Slate Update asks the two copies of Slate's packages, the base system's servers, "
           "Mozilla's for Firefox, and the firmware service for BIOS and device updates. The "
           "Store asks Flathub. The system also checks that the Internet answers, to spot a "
           "hotel network that wants you to sign in, and sets its clock from a time server. "
-          "Firefox opens slateos.invalid when it starts, with no ads and no “managed by your "
+          "Firefox opens slateinside.com when it starts, with no ads and no “managed by your "
           "organization” banner."),
         P("Deux choses ne partent que si vous les avez acceptées : votre position, quand une "
           "appli la demande et que vous dites oui, et des statistiques d'usage anonymes, une "
@@ -1038,11 +1038,11 @@ HARDWARE = {
           "mesuré le démarrage sur un vrai disque NVMe, l'autonomie sur batterie, ni un jeu sur "
           "chaque carte graphique AMD ou NVIDIA. Si vous avez essayé Slate sur votre PC, dites-moi "
           "comment ça s'est passé : "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>.",
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>.",
           "I still haven't run formal timed benchmarks against Windows on the same PC, or "
           "measured startup on a real NVMe disk, battery life, or games across every AMD and "
           "NVIDIA graphics card. If you tried Slate on your PC, tell me how it went: "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>."),
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>."),
     ],
 }
 
@@ -1419,12 +1419,12 @@ QUESTIONS = {
                "browser.")),
             (L("Faut-il un compte Slate ?", "Do I need a Slate account?"),
              L("Non, il est facultatif : Slate marche pareil sans. Un compte Slate, ouvert depuis "
-               "la 1.0 sur account.slateos.invalid, garde une liste de réglages, votre photo et "
+               "la 1.0 sur account.slateinside.com, garde une liste de réglages, votre photo et "
                "votre bibliothèque d'applications d'un PC à l'autre ; jamais vos mots de passe ni "
                "vos fichiers. Il sert aussi à entrer dans Slate Community et à débloquer les "
                "canaux Bêta et Dev de <a href=\"{p:insider}\">Slate Insider</a>.",
                "No, it's optional: Slate works the same without one. A Slate account, open since "
-               "1.0 on account.slateos.invalid, keeps a list of settings, your picture and your app "
+               "1.0 on account.slateinside.com, keeps a list of settings, your picture and your app "
                "library from one PC to another; never your passwords or your files. It is also "
                "how you enter Slate Community and unlock the Beta and Dev channels of "
                "<a href=\"{p:insider}\">Slate Insider</a>.")),
@@ -1435,11 +1435,11 @@ QUESTIONS = {
                "<a href=\"{p:about}\">About</a> page.")),
             (L("Comment signaler un problème ?", "How do I report a problem?"),
              L("Sur le serveur Discord, dans #bugs, ou à "
-               "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> : "
+               "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a> : "
                "quel PC vous avez, ce que vous avez fait, ce que vous attendiez et ce qui s'est "
                "passé. Une photo de l'écran aide beaucoup.",
                "On the Discord server, in #bugs, or at "
-               "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>: "
+               "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>: "
                "which PC you have, what you did, what you expected and what happened. A photo of "
                "the screen helps a lot.")),
         ]),
@@ -1504,8 +1504,8 @@ RELEASES = {
                "the disk again before writing. A French session finally gets French folder "
                "names. A minimized window keeps its taskbar button.")),
             ("2026-10-31", L("Le site", "The website"),
-             L("slateos.invalid ouvre, avec une page « bientôt » et une liste d'inscription.",
-               "slateos.invalid opens, with a “coming soon” page and a signup list.")),
+             L("slateinside.com ouvre, avec une page « bientôt » et une liste d'inscription.",
+               "slateinside.com opens, with a “coming soon” page and a signup list.")),
             ("2026-10-30", L("0.1", "0.1"),
              L("La première image de travail, jamais publiée : de quoi installer, démarrer et "
                "commencer à mesurer.",
@@ -1566,10 +1566,10 @@ ABOUT = {
           "handbook is under CC BY-SA 4.0. You may use, copy and change it under those "
           "licenses."),
         P("Pour le code source d'un paquet de Slate, écrivez à "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> en nommant le "
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a> en nommant le "
           "paquet et sa version : je vous l'envoie.",
           "For the source code of a Slate package, write to "
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a> naming the package "
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a> naming the package "
           "and its version: I'll send it to you."),
         H("marks", "Les marques", "Trademarks"),
         P("SlateOS n'est ni affilié à Canonical Ltd. ni approuvé par elle. Windows est une "
@@ -1577,9 +1577,9 @@ ABOUT = {
           "SlateOS is not affiliated with Canonical Ltd. or endorsed by it. Windows is a "
           "trademark of Microsoft Corporation; Slate has no tie to that company."),
         H("contact", "Me joindre", "Getting in touch"),
-        P("<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, pour un problème, "
+        P("<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>, pour un problème, "
           "un programme qui ne marche pas, ou une question. Je lis tout.",
-          "<a href=\"mailto:bonjour@slateos.invalid\">bonjour@slateos.invalid</a>, for a problem, a "
+          "<a href=\"mailto:bonjour@slateinside.com\">bonjour@slateinside.com</a>, for a problem, a "
           "program that doesn't run, or a question. I read everything."),
     ],
 }
@@ -1587,15 +1587,15 @@ ABOUT = {
 # The site privacy page and the page not found carry their own description:
 # the coming-soon one invites a signup the V1 site does not have.
 PRIVACY_DESCRIPTION = L(
-    "Ce que slateos.invalid garde quand vous vous inscrivez à sa liste, combien de temps, et "
+    "Ce que slateinside.com garde quand vous vous inscrivez à sa liste, combien de temps, et "
     "comment tout faire effacer.",
-    "What slateos.invalid keeps when you sign up to its list, for how long, and how to have it "
+    "What slateinside.com keeps when you sign up to its list, for how long, and how to have it "
     "all deleted.")
 
 NOT_FOUND = {
     "title": "Page introuvable · Page not found",
-    "description": "Cette adresse n'existe pas sur slateos.invalid. "
-                   "This address does not exist on slateos.invalid.",
+    "description": "Cette adresse n'existe pas sur slateinside.com. "
+                   "This address does not exist on slateinside.com.",
     "h1": L("Page introuvable", "Page not found"),
     "text": L("Cette adresse n'existe pas sur le site. Ces pages-là existent :",
               "This address does not exist on the site. These pages do:"),

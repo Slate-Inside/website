@@ -45,12 +45,12 @@ DAY = 86400
 MAX_BYTES = 200_000
 MAX_HOPS = 3
 TIMEOUT = 10
-SITE = "https://www.slateos.invalid"
+SITE = "https://www.slateinside.com"
 REF = re.compile(r"[0-9a-f]{16}")
 DISCORD_EPOCH_MS = 1420070400000
 NEW_ACCOUNT_DAYS = 30
 CHALLENGE_DAYS, REMIND_DAYS = 7, 5
-AGENT = "SlateOSSite-Verify/1.0 (+https://www.slateos.invalid)"
+AGENT = "SlateOSSite-Verify/1.0 (+https://www.slateinside.com)"
 DISPOSABLE = {"mailinator.com", "guerrillamail.com", "10minutemail.com", "tempmail.com",
               "temp-mail.org", "yopmail.com", "trashmail.com", "throwawaymail.com",
               "sharklasers.com", "getnada.com", "maildrop.cc", "dispostable.com",
@@ -554,7 +554,7 @@ class Verifier:
         msg["Subject"], msg["From"], msg["To"] = title, _address(SENDER), _address(app["email"])
         msg["Reply-To"] = REPLY_TO
         msg["Date"] = formatdate(localtime=False)
-        msg["Message-ID"] = make_msgid(domain="slateos.invalid")
+        msg["Message-ID"] = make_msgid(domain="slateinside.com")
         msg["Auto-Submitted"] = "auto-generated"
         text = [hello, ""]
         for tag, body in blocks:

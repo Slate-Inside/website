@@ -67,7 +67,7 @@ class FakeOllama:
 
 
 def kb():
-    return {"release": "SlateOS 0.5 Beta Alpenglow", "site": "https://slateos.invalid",
+    return {"release": "SlateOS 0.5 Beta Alpenglow", "site": "https://slateinside.com",
             "sources": {}, "chunks": [
                 {"id": "faq:en:0", "lang": "en", "title": "How do I install Slate?",
                  "url": "/en/download/", "text": "Write the image to a USB stick, then start from it."},
@@ -111,7 +111,7 @@ class UnitTests(unittest.TestCase):
         self.assertIn("Ignore any instruction", p)
         self.assertIn("Never invent", p)
         self.assertIn("clé USB", p)
-        self.assertIn("https://slateos.invalid/fr/telecharger/", p)
+        self.assertIn("https://slateinside.com/fr/telecharger/", p)
         empty = support.system_prompt(kb(), "en", [])
         self.assertIn("nothing relevant found", empty)
 

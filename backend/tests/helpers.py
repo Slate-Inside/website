@@ -28,7 +28,7 @@ class Clock:
 def make_config(tmp, **over):
     base = dict(
         db_path=os.path.join(tmp, "site.db"),
-        site_url="https://www.slateos.invalid",
+        site_url="https://www.slateinside.com",
         listen_host="127.0.0.1",
         listen_port=0,
         smtp_env_paths=(os.path.join(tmp, "smtp.env"),),
@@ -40,8 +40,8 @@ def make_config(tmp, **over):
     return Config(**base)
 
 
-def write_smtp_env(path, host="127.0.0.1", port=2525, user="bonjour@slateos.invalid",
-                   password="s3cret-pass", sender="SlateOS <bonjour@slateos.invalid>"):
+def write_smtp_env(path, host="127.0.0.1", port=2525, user="bonjour@slateinside.com",
+                   password="s3cret-pass", sender="SlateOS <bonjour@slateinside.com>"):
     with open(path, "w", encoding="utf-8") as f:
         f.write("# test\n")
         f.write(f"SMTP_HOST={host}\nSMTP_PORT={port}\nSMTP_USER={user}\n")

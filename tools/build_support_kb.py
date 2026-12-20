@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds what the help bubble on slateos.invalid may answer from.
+"""Builds what the help bubble on slateinside.com may answer from.
 
 Only real sources go in: the handbook, the questions and the download page
 of the site as a visitor reads them, the release notes of the published
@@ -316,7 +316,7 @@ def build():
                 hashlib.sha256(f.read()).hexdigest()[:16]
     with open(RELEASE, encoding="utf-8") as f:
         title = json.load(f)["title"]
-    return {"release": title, "site": "https://slateos.invalid", "sources": sources,
+    return {"release": title, "site": "https://slateinside.com", "sources": sources,
             "chunks": chunks}
 
 

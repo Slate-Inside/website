@@ -18,8 +18,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const doc = getDocBySlug("fr", slug);
   if (!doc) return { title: "Documentation — SlateOS" };
-  const frUrl = `https://www.slateos.invalid${getDocHref("fr", doc.slug)}`;
-  const enUrl = `https://www.slateos.invalid${getDocHref("en", doc.twinSlug)}`;
+  const frUrl = `https://www.slateinside.com${getDocHref("fr", doc.slug)}`;
+  const enUrl = `https://www.slateinside.com${getDocHref("en", doc.twinSlug)}`;
   return {
     title: `${doc.title} — Documentation SlateOS`,
     description: doc.description,

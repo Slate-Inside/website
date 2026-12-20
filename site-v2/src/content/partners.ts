@@ -14,7 +14,7 @@ export const securityEdition = {
   logo: "/assets/slate-security-256.webp",
 };
 
-export const partnerContact = "bonjour@slateos.invalid";
+export const partnerContact = "bonjour@slateinside.com";
 
 type PartnersMessages = {
   title: string;

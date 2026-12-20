@@ -14,10 +14,10 @@ UPDATED = {"fr": "12 décembre 2026", "en": "December 12, 2026"}
 VERSION = "4.1"
 DRAFT = {
     "fr": "Version préparée pour la V1 du site. Elle s'appliquera à sa mise en ligne ; "
-          "d'ici là, la version 3.0 publiée sur slateos.invalid reste celle qui vaut. Ces pages sont "
+          "d'ici là, la version 3.0 publiée sur slateinside.com reste celle qui vaut. Ces pages sont "
           "rédigées par l'équipe Slate en mots simples ; elles n'ont pas été relues par un avocat.",
     "en": "Version prepared for the V1 site. It will apply when that site goes online; until "
-          "then, version 3.0 published on slateos.invalid is the one in force. These pages are written "
+          "then, version 3.0 published on slateinside.com is the one in force. These pages are written "
           "by the Slate team in plain words; they were not reviewed by a lawyer.",
 }
 
@@ -61,11 +61,11 @@ def _insert(sections, after, *new):
 LINK_CHECK = S(
     "link-check", "La vérification des liens sur Discord", "Link check on Discord",
     P("Sur le serveur Discord de SlateOS, Slate Assistant vérifie chaque lien qu'un membre "
-      "publie ou ajoute en modifiant un message, sauf les sites connus et sûrs (slateos.invalid, "
+      "publie ou ajoute en modifiant un message, sauf les sites connus et sûrs (slateinside.com, "
       "GitHub, YouTube, etc.). Le message s'affiche tout de suite ; la vérification se fait "
       "après. Elle se fait en deux temps :",
       "On the SlateOS Discord server, Slate Assistant checks every link a member posts or "
-      "adds by editing a message, except well-known safe sites (slateos.invalid, GitHub, "
+      "adds by editing a message, except well-known safe sites (slateinside.com, GitHub, "
       "YouTube, etc.). The message shows at once; the check happens afterwards. It has two "
       "steps:"),
     L(("<strong>VirusTotal</strong> (Google) : seule l'<strong>adresse du lien</strong> lui est "
@@ -245,14 +245,14 @@ APPLICATIONS = S(
     P("Ce qui n'est jamais fait : chercher votre nom sur le web ou les réseaux sociaux, "
       "consulter un site de recherche de personnes ou un courtier en données, ou regarder quoi "
       "que ce soit de votre vie privée. Si un lien ne montre pas votre nom, nous pouvons vous "
-      "écrire (depuis no-reply@slateos.invalid) pour vous demander de placer un code à usage "
+      "écrire (depuis no-reply@slateinside.com) pour vous demander de placer un code à usage "
       "unique sur ce site, dans un enregistrement DNS ou dans votre profil GitHub : il est "
       "valable sept jours. Les résultats sont gardés avec la candidature et effacés avec elle. "
       "Vous pouvez retirer votre accord à tout moment en écrivant à {contact}, comme la loi "
       "québécoise 25 et la LPRPDE le prévoient.",
       "What is never done: searching your name on the web or social networks, using a "
       "people-search site or a data broker, or looking at anything about your private life. If "
-      "a link does not show your name, we may write to you (from no-reply@slateos.invalid) and "
+      "a link does not show your name, we may write to you (from no-reply@slateinside.com) and "
       "ask you to put a one-time code on that site, in a DNS record or in your GitHub profile: "
       "it is valid for seven days. The results are kept with the application and deleted with "
       "it. You can withdraw your consent at any time by writing to {contact}, as Quebec's Law "
@@ -334,11 +334,11 @@ BETA_CHANNELS = S(
 
 SLATE_COMMUNITY = S(
     "slate-community", "Slate Community (bêta)", "Slate Community (beta)",
-    P("Slate Community est le clavardage de Slate, sur community.slateos.invalid et dans Slate "
+    P("Slate Community est le clavardage de Slate, sur community.slateinside.com et dans Slate "
       "Linux. Elle est ouverte en bêta depuis SlateOS 1.0. Vous y entrez avec votre compte "
       "Slate, qui ne lui transmet jamais votre mot de passe. Elle tourne sur mon serveur, au "
       "Québec, et garde :",
-      "Slate Community is Slate's own chat, on community.slateos.invalid and in SlateOS. It "
+      "Slate Community is Slate's own chat, on community.slateinside.com and in SlateOS. It "
       "has been open as a beta since SlateOS 1.0. You enter it with your Slate account, "
       "which never passes it your password. It runs on my server, in Québec, and keeps:"),
     L(("votre profil : l'identifiant de votre compte, votre nom, votre rôle et vos badges, "
@@ -385,15 +385,15 @@ def _deep(o, old, new):
     return o
 
 
-# Slate accounts, open since 1.0 (account.slateos.invalid); written from the
+# Slate accounts, open since 1.0 (account.slateinside.com); written from the
 # account server's code and its docs/privacy.md, like the coming-soon text.
 ACCOUNTS = S(
     "accounts", "Les comptes Slate", "Slate accounts",
-    P("Les comptes Slate sont ouverts depuis SlateOS 1.0, sur account.slateos.invalid et dans "
+    P("Les comptes Slate sont ouverts depuis SlateOS 1.0, sur account.slateinside.com et dans "
       "Paramètres › Comptes. Un compte est facultatif : Slate fonctionne pareil sans, et rien "
       "dans le système n'en exige un. Ce qui suit décrit ce que le compte garde, d'après le "
       "code du serveur des comptes, qui tourne sur mon serveur, au Québec.",
-      "Slate accounts have been open since SlateOS 1.0, on account.slateos.invalid and in "
+      "Slate accounts have been open since SlateOS 1.0, on account.slateinside.com and in "
       "Settings › Accounts. An account is optional: Slate works the same without one, and "
       "nothing in the system needs one. What follows describes what an account keeps, from "
       "the code of the account server, which runs on my server, in Québec."),
@@ -420,10 +420,10 @@ ACCOUNTS = S(
        "The accounts site sets one session cookie, 14 days at most, and, if you pick a "
        "language, one cookie that remembers it for a year; no other."),
       ("Vous pouvez tout exporter en un fichier et supprimer le compte en une fois, avec votre "
-       "mot de passe, sur account.slateos.invalid. La base est l'exécution du service que vous "
+       "mot de passe, sur account.slateinside.com. La base est l'exécution du service que vous "
        "demandez.",
        "You can export everything as one file and delete the account in one go, with your "
-       "password, on account.slateos.invalid. The basis is performing the service you ask "
+       "password, on account.slateinside.com. The basis is performing the service you ask "
        "for.")),
     P("Combien de temps les sauvegardes du serveur gardent un compte supprimé sera ajouté à "
       "cette section et daté dans l'historique plus bas.",
@@ -777,11 +777,11 @@ BETA_TERMS_SUMMARY = [
 
 COOKIES = [
     S("none", "Ce que le site pose aujourd'hui", "What the site sets today",
-      P("slateos.invalid n'utilise <strong>aucun témoin (cookie)</strong>, aucun pixel, aucun "
+      P("slateinside.com n'utilise <strong>aucun témoin (cookie)</strong>, aucun pixel, aucun "
         "script, aucune police d'un tiers, et ne mesure pas son audience, sauf si vous vous "
         "connectez avec votre compte Slate pour laisser un avis (voir plus bas). Il n'y a donc "
         "rien à accepter ni à refuser : aucune bannière de consentement n'est nécessaire.",
-        "slateos.invalid uses <strong>no cookies</strong>, no pixels, and no third-party scripts "
+        "slateinside.com uses <strong>no cookies</strong>, no pixels, and no third-party scripts "
         "or fonts, and does not measure its audience, unless you sign in with your Slate account "
         "to leave a review (see below). There is nothing to accept or refuse: no consent banner "
         "is needed.")),
@@ -834,16 +834,16 @@ COOKIES = [
         "never runs. Discord, GitHub, Codeberg and GitLab, where some links lead, have their "
         "own cookies and rules: they only apply once you are there.")),
     S("accounts", "Le site des comptes et Slate Community", "The accounts site and Slate Community",
-      P("Le site des comptes Slate (account.slateos.invalid) pose un témoin de session, qui vous "
+      P("Le site des comptes Slate (account.slateinside.com) pose un témoin de session, qui vous "
         "garde connecté 14 jours au plus, et, si vous choisissez une langue, un témoin qui la "
         "retient un an ; aucun autre.",
-        "The Slate accounts site (account.slateos.invalid) sets one session cookie, which keeps "
+        "The Slate accounts site (account.slateinside.com) sets one session cookie, which keeps "
         "you signed in for 14 days at most, and, if you pick a language, one cookie that "
         "remembers it for a year; no other."),
-      P("Slate Community (community.slateos.invalid) pose un témoin de session, 30 jours au plus, "
+      P("Slate Community (community.slateinside.com) pose un témoin de session, 30 jours au plus, "
         "et, le temps de vous connecter avec votre compte Slate, un témoin de vérification de "
         "10 minutes ; aucun autre.",
-        "Slate Community (community.slateos.invalid) sets one session cookie, 30 days at most, "
+        "Slate Community (community.slateinside.com) sets one session cookie, 30 days at most, "
         "and, while you sign in with your Slate account, one check cookie that lasts 10 "
         "minutes; no other."),
       P("Le panneau de l'équipe garde le jeton de la personne connectée dans le stockage de "

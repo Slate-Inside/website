@@ -259,7 +259,7 @@ class TeamTests(unittest.TestCase):
         out, msgs = self.send_all()
         self.assertEqual(out["sent"], 2)
         self.assertEqual(msgs[1]["Subject"], "Bienvenue dans la Slate Team")
-        self.assertIn("contact@slateos.invalid", msgs[1]["From"])
+        self.assertIn("contact@slateinside.com", msgs[1]["From"])
         self.assertIn("pull request", msgs[1].get_body(("plain",)).get_content())
         self.assertEqual(self.team.mail_due(), [])
 

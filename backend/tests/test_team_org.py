@@ -195,7 +195,7 @@ class LevelAndKitTests(Base):
     def test_email_is_from_no_reply_in_the_language_of_the_member(self):
         m = {"discord": "Ana", "email": "ana@example.org", "lang": "fr"}
         msg = kits.email_message("developer", "member", m)
-        self.assertIn("no-reply@slateos.invalid", msg["From"])
+        self.assertIn("no-reply@slateinside.com", msg["From"])
         self.assertEqual(msg["To"], "ana@example.org")
         self.assertEqual(msg["Content-Language"], "fr")
         body = msg.get_body(("plain",)).get_content()
@@ -254,7 +254,7 @@ class ExistingMembersTests(Base):
         out = self.kits.announce_existing(send=False)
         self.assertEqual(sorted(o["discord"] for o in out), ["dev.one", "fr.one"])
         fr = [o for o in out if o["discord"] == "fr.one"][0]
-        self.assertIn("no-reply@slateos.invalid", fr["from"])
+        self.assertIn("no-reply@slateinside.com", fr["from"])
         self.assertIn("/fr/", fr["text"])
         self.assertEqual(self.rows("SELECT * FROM kit_mail"), [])
 
@@ -551,7 +551,7 @@ class TaskReadingTests(unittest.TestCase):
 
     def offer(self):
         return {"title": "A long task", "details": self.LONG, "points": 5, "skill": "developer",
-                "link": "https://www.slateos.invalid/api/team/task?t=x"}
+                "link": "https://www.slateinside.com/api/team/task?t=x"}
 
     def test_the_page_shows_everything_and_locks_accept_until_read(self):
         from slate_site import pages
