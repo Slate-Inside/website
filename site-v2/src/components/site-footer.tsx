@@ -1,7 +1,8 @@
 import { messages } from "@/content/messages";
 import { externalLinks, pageHref, type Locale } from "@/lib/locales";
 import { MessagesSquare } from "lucide-react";
-import { Brand, DiscordIcon, GithubIcon, TiktokIcon, YoutubeIcon } from "./ui";
+import { Brand, DiscordIcon, GithubIcon } from "./ui";
+import { COMMUNITY_OPEN, SERVER_FEATURES } from "@/lib/features";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = messages[locale];
@@ -17,10 +18,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <div className="footer-social">
               {[
                 { href: externalLinks.github, label: "GitHub", icon: <GithubIcon size={19} /> },
-                { href: externalLinks.community, label: "Slate Community", icon: <MessagesSquare size={19} aria-hidden="true" />, sameTab: true },
+                ...(COMMUNITY_OPEN ? [{ href: externalLinks.community, label: "Slate Community", icon: <MessagesSquare size={19} aria-hidden="true" />, sameTab: true }] : []),
                 { href: externalLinks.discord, label: "Discord", icon: <DiscordIcon size={19} /> },
-                { href: externalLinks.youtube, label: "YouTube", icon: <YoutubeIcon size={19} /> },
-                { href: externalLinks.tiktok, label: "TikTok", icon: <TiktokIcon size={18} /> },
+                // SlateOS has no YouTube or TikTok channel yet: add them back once it does
               ].map((link) => (
                 <a
                   key={link.label}
@@ -42,7 +42,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <nav key={group.title} aria-label={group.title}>
               <h2>{group.title}</h2>
               <ul>
-                {group.links.map((link) => (
+                {group.links.filter((link) => SERVER_FEATURES || link.page !== "reviews").map((link) => (
                   <li key={link.page}>
                     <a href={pageHref(link.page, locale)}>{link.label}</a>
                   </li>
