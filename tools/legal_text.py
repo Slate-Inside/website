@@ -1350,11 +1350,10 @@ SLATE_PENDING_SUMMARY = [
     ("Cette page sera publiée par l'équipe de SlateOS.",
      "This page will be published by the SlateOS team."),
 ]
-PAGES["privacy"] = slate_pending("Sa politique de confidentialité", "Its privacy policy")
-PAGES["terms"] = slate_pending("Ses conditions d'utilisation", "Its terms of use")
-PAGES["notice"] = slate_pending("Sa page de mentions légales", "Its legal notice")
-for _k in ("privacy", "terms", "notice"):
-    SUMMARIES[_k] = SLATE_PENDING_SUMMARY
+import legal_slate as _slate  # noqa: E402  (SlateOS's own pages)
+PAGES["privacy"], SUMMARIES["privacy"] = _slate.PRIVACY, _slate.PRIVACY_SUMMARY
+PAGES["terms"], SUMMARIES["terms"] = _slate.TERMS, _slate.TERMS_SUMMARY
+PAGES["notice"], SUMMARIES["notice"] = _slate.NOTICE, _slate.NOTICE_SUMMARY
 LICENSES.insert(0, S(
     "fork", "SlateOS, fork de Raye Linux", "SlateOS, a fork of Raye Linux",
     P("SlateOS est construit à partir du code source de Raye Linux 2.0 "

@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..")
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import site_v1_text as V  # noqa: E402
+from legal_slate import VERSION as LV_VERSION  # noqa: E402
 
 B = builder()
 LIVE = B.V1_LIVE
@@ -583,7 +584,7 @@ class PeopleAndLegalTests(unittest.TestCase):
                 text = read(rel_of(V.PAGES[key]["path"][lang]))
                 with self.subTest(page=key, lang=lang):
                     self.assertIn('class="legal-draft"', text)
-                    self.assertRegex(text, r"(version|Version) 4\.1")
+                    self.assertRegex(text, r"(version|Version) " + re.escape(LV_VERSION))
 
     def test_the_privacy_page_covers_what_the_v1_keeps(self):
         for lang, words in (("en", ("Law 25", "GDPR", "Discord account", "its id", "180 days",

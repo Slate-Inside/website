@@ -77,28 +77,130 @@
 <h1>Politique de confidentialité</h1>
 </header>
 <div class="article prose-v1 legal-v1">
-<p class="updated">Dernière mise à jour : 12 décembre 2026 · version 4.1</p>
+<p class="updated">Dernière mise à jour : 20 décembre 2026 · version 1.0</p>
 
-<p class="legal-draft">Version préparée pour la V1 du site. Elle s'appliquera à sa mise en ligne ; d'ici là, la version 3.0 publiée sur slateinside.com reste celle qui vaut. Ces pages sont rédigées par l'équipe Slate en mots simples ; elles n'ont pas été relues par un avocat.</p>
+<p class="legal-draft">Ces pages sont rédigées en mots simples par l'équipe SlateOS ; elles n'ont pas été relues par un avocat. La version anglaise fait foi en cas de différence.</p>
 
 <aside class="legal-summary" aria-labelledby="summary-title">
 <p class="legal-summary-title" id="summary-title">En bref</p>
 <ul>
-<li>Cette page sera publiée par l'équipe de SlateOS.</li>
+<li>SlateOS recueille le moins possible. Le système n'envoie aucune télémétrie.</li>
+<li>Le site n'utilise ni témoins (cookies), ni mesure d'audience, ni pistage.</li>
+<li>Le compte Slate est facultatif. Si vous en créez un, nous gardons ce qu'il faut pour qu'il fonctionne, et vous pouvez tout télécharger ou tout supprimer vous-même.</li>
+<li>Nous ne vendons jamais vos données et ne les utilisons jamais pour la publicité.</li>
 </ul>
 </aside>
 
 <nav class="toc" aria-labelledby="toc-title">
 <p class="toc-title" id="toc-title">Sommaire</p>
 <ol>
-<li><a href="#pending">Page en cours de rédaction</a></li>
+<li><a href="#who">Qui sommes-nous</a></li>
+<li><a href="#system">Le système SlateOS</a></li>
+<li><a href="#website">Le site (slateinside.com)</a></li>
+<li><a href="#accounts">Les comptes Slate (account.slateinside.com)</a></li>
+<li><a href="#email">Courriel</a></li>
+<li><a href="#sharing">Avec qui nous partageons des données</a></li>
+<li><a href="#retention">Combien de temps nous gardons les données</a></li>
+<li><a href="#rights">Vos droits et vos choix</a></li>
+<li><a href="#security">Sécurité</a></li>
+<li><a href="#children">Enfants</a></li>
+<li><a href="#changes">Changements</a></li>
 </ol>
 </nav>
 
-<section id="pending" tabindex="-1">
-<h2>Page en cours de rédaction</h2>
-<p>SlateOS est un fork libre de Raye Linux 2.0. Sa politique de confidentialité n'est pas encore rédigée. Le texte de Raye Linux décrivait son propre éditeur, ses serveurs et le droit qui s'appliquait à lui : il ne s'applique pas à SlateOS et n'est pas repris ici.</p>
-<p>Pour toute question en attendant : <a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a>.</p>
+<section id="who" tabindex="-1">
+<h2>Qui sommes-nous</h2>
+<p>SlateOS est un système d'exploitation libre et gratuit, fait par l'équipe SlateOS (« nous »). Cette politique couvre le système SlateOS, le site slateinside.com, les téléchargements sur dl.slateinside.com, les comptes Slate sur account.slateinside.com et les courriels qu'on nous envoie. Questions ou demandes sur vos données : <a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a>.</p>
+</section>
+
+<section id="system" tabindex="-1">
+<h2>Le système SlateOS</h2>
+<p>SlateOS ne recueille ni statistiques d'utilisation, ni rapports de plantage, ni aucune autre télémétrie. Il ne se connecte à Internet que pour des choses que vous le voyez faire :</p>
+<ul>
+<li><strong>Mises à jour et applications.</strong> Pour chercher et télécharger les mises à jour, SlateOS se connecte à nos serveurs de téléchargement (dl.slateinside.com et un miroir sur GitHub) et aux serveurs de paquets des projets sur lesquels il repose (SlateOS est basé sur Ubuntu 26.04 LTS). Comme tout serveur web, ils voient votre adresse IP et les fichiers demandés.</li>
+<li><strong>Votre compte Slate</strong>, seulement si vous vous y connectez (voir plus bas).</li>
+<li><strong>Les rapports de bogue</strong>, seulement si vous choisissez d'en envoyer un. Il contient ce que vous écrivez et les détails que vous choisissez de joindre.</li>
+</ul>
+</section>
+
+<section id="website" tabindex="-1">
+<h2>Le site (slateinside.com)</h2>
+<ul>
+<li>Le site ne dépose <strong>aucun témoin (cookie)</strong> et n'utilise <strong>aucune mesure d'audience ni aucun pistage</strong>.</li>
+<li>Il retient votre choix de langue dans le stockage local de votre navigateur. Ce choix ne quitte jamais votre appareil ; voyez la page Témoins.</li>
+<li>Le site est hébergé par GitHub Pages et son domaine passe par Cloudflare. Ces entreprises traitent des informations techniques courantes, comme votre adresse IP, pour afficher les pages et les protéger des abus, selon leurs propres politiques.</li>
+</ul>
+</section>
+
+<section id="accounts" tabindex="-1">
+<h2>Les comptes Slate (account.slateinside.com)</h2>
+<p>Le compte est facultatif : SlateOS fonctionne entièrement sans. Si vous en créez un, nous gardons :</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Quoi</th><th scope="col">Pourquoi</th></tr></thead>
+<tbody>
+<tr><td>Adresse courriel</td><td>Pour vous connecter, confirmer votre adresse et réinitialiser votre mot de passe.</td></tr>
+<tr><td>Mot de passe</td><td>Gardé seulement sous forme d'empreinte Argon2 à sens unique. Nous ne pouvons ni voir ni retrouver votre mot de passe.</td></tr>
+<tr><td>Nom affiché, photo de profil, nom public facultatif</td><td>Montrés là où vous le choisissez ; un profil reste privé tant que vous ne le rendez pas public.</td></tr>
+<tr><td>Validation en deux étapes et clés d'accès</td><td>Pour protéger votre connexion. Les secrets de validation sont chiffrés.</td></tr>
+<tr><td>Appareils connectés (nom, modèle, version de SlateOS, dernière activité)</td><td>Pour que vous puissiez voir et retirer vos appareils.</td></tr>
+<tr><td>Réglages synchronisés et bibliothèque du Store</td><td>Pour que vos préférences et vos applications vous suivent sur une nouvelle installation.</td></tr>
+<tr><td>Sessions et traces de sécurité</td><td>Pour garder votre session ouverte et bloquer les essais répétés de mot de passe ou de code.</td></tr>
+<tr><td>Rôle, badges et suspensions</td><td>Pour faire fonctionner le service et appliquer les <a href="/conditions/">conditions d'utilisation</a>.</td></tr>
+</tbody>
+</table></div>
+<p>Le site des comptes utilise un petit témoin qui garde votre session ouverte. Il est nécessaire au fonctionnement du site et ne sert pas au pistage. Les courriels du compte (codes de confirmation, réinitialisations) partent de no-reply@slateinside.com par le service d'envoi Brevo.</p>
+<p>Le service des comptes tourne sur un ordinateur géré par l'équipe SlateOS et on y accède par Cloudflare, qui transporte la connexion chiffrée.</p>
+</section>
+
+<section id="email" tabindex="-1">
+<h2>Courriel</h2>
+<p>Les courriels envoyés à bonjour@slateinside.com sont transférés par Cloudflare vers notre boîte, hébergée par Google (Gmail). Nous les gardons le temps de vous répondre et les supprimons sur demande.</p>
+</section>
+
+<section id="sharing" tabindex="-1">
+<h2>Avec qui nous partageons des données</h2>
+<p>Nous ne vendons, ne louons et n'échangeons aucune donnée personnelle, et ne l'utilisons pas pour la publicité. Nous faisons seulement appel à ces prestataires, qui traitent des données pour notre compte afin de faire fonctionner SlateOS :</p>
+<ul>
+<li><strong>Cloudflare</strong> : nom de domaine, protection du site, transfert des courriels, stockage des téléchargements et connexion au service des comptes.</li>
+<li><strong>GitHub</strong> : hébergement du site, code source et miroir de téléchargement.</li>
+<li><strong>Google</strong> : notre boîte de courriel.</li>
+<li><strong>Brevo</strong> : l'envoi des courriels du compte.</li>
+</ul>
+<p>Nous pouvons communiquer des informations si la loi l'exige, ou pour protéger quelqu'un d'un danger grave.</p>
+</section>
+
+<section id="retention" tabindex="-1">
+<h2>Combien de temps nous gardons les données</h2>
+<ul>
+<li><strong>Données du compte :</strong> jusqu'à ce que vous supprimiez le compte. La suppression les retire tout de suite de nos systèmes ; les copies de sauvegarde sont écrasées dans les 30 jours.</li>
+<li><strong>Courriels :</strong> le temps de traiter votre message.</li>
+<li><strong>Journaux des serveurs</strong> de nos prestataires : pendant les courtes durées qu'ils fixent.</li>
+</ul>
+</section>
+
+<section id="rights" tabindex="-1">
+<h2>Vos droits et vos choix</h2>
+<ul>
+<li><strong>Télécharger vos données :</strong> depuis votre compte (Confidentialité, Exporter).</li>
+<li><strong>Supprimer votre compte :</strong> depuis votre compte (Confidentialité, Supprimer), ou en nous écrivant.</li>
+<li><strong>Corriger vos données :</strong> sur votre compte, ou en nous écrivant.</li>
+<li>Selon l'endroit où vous vivez, vous pouvez avoir d'autres droits, comme celui de vous opposer à un traitement ou de vous plaindre à l'autorité de protection des données. Écrivez-nous : <a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a>.</li>
+</ul>
+</section>
+
+<section id="security" tabindex="-1">
+<h2>Sécurité</h2>
+<p>Toutes les connexions à nos services sont chiffrées (HTTPS). Les mots de passe sont transformés en empreintes, les secrets de validation sont chiffrés et seule l'équipe SlateOS a accès au serveur des comptes. Aucun système n'est parfaitement sûr ; si une fuite touche vos données, nous vous le dirons sans tarder.</p>
+</section>
+
+<section id="children" tabindex="-1">
+<h2>Enfants</h2>
+<p>Les comptes Slate ne sont pas destinés aux enfants de moins de 13 ans. Si vous n'avez pas l'âge d'accepter cette politique là où vous vivez, il vous faut la permission d'un parent ou tuteur. Si nous apprenons qu'un enfant de moins de 13 ans a créé un compte sans permission, nous le supprimons.</p>
+</section>
+
+<section id="changes" tabindex="-1">
+<h2>Changements</h2>
+<p>Si nous changeons cette politique, nous mettons à jour la version et la date en haut de la page. Pour un changement important, nous prévenons aussi les titulaires de compte par courriel avant qu'il s'applique.</p>
 </section>
 
 <p class="back-top"><a href="#main">Haut de la page</a></p>

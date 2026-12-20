@@ -878,14 +878,15 @@ PAGES = {
 }
 
 
-# --- SlateOS: the V1 legal pages wait for SlateOS's own text (legal_text.py)
-from legal_text import SLATE_PENDING_SUMMARY, slate_pending  # noqa: E402
+# --- SlateOS: its own pages (tools/legal_slate.py) replace Raye Linux's texts
+import legal_slate as _slate  # noqa: E402
 
-PAGES["cookies"] = (slate_pending("Sa page sur les témoins (cookies)", "Its cookie page"),
-                    SLATE_PENDING_SUMMARY)
-PAGES["privacy"] = (slate_pending("Sa politique de confidentialité", "Its privacy policy"),
-                    SLATE_PENDING_SUMMARY)
-PAGES["terms"] = (slate_pending("Ses conditions d'utilisation", "Its terms of use"),
-                  SLATE_PENDING_SUMMARY)
+UPDATED, VERSION, DRAFT = _slate.UPDATED, _slate.VERSION, _slate.NOTE
+PAGES["privacy"] = (_slate.PRIVACY, _slate.PRIVACY_SUMMARY)
+PAGES["terms"] = (_slate.TERMS, _slate.TERMS_SUMMARY)
+PAGES["cookies"] = (_slate.COOKIES, _slate.COOKIES_SUMMARY)
+PAGES["notice"] = (_slate.NOTICE, _slate.NOTICE_SUMMARY)
+# SlateOS has no beta program yet: that page still says so
+from legal_text import SLATE_PENDING_SUMMARY, slate_pending  # noqa: E402
 PAGES["betaterms"] = (slate_pending("Ses conditions des versions bêta", "Its beta terms"),
                       SLATE_PENDING_SUMMARY)
