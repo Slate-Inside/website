@@ -442,12 +442,13 @@ class LaunchTests(unittest.TestCase):
             text = read(rel_of(V.PAGES["download"]["path"][lang]))
             with self.subTest(lang=lang):
                 self.assertNotIn(beta["sha256"], text)
-                self.assertNotIn(beta["iso"], text)
                 self.assertNotIn('data-accept', text)
                 self.assertNotIn('class="dl-go"', text)
                 self.assertNotIn(beta["urls"]["r2"], text)
                 self.assertIn("btn-held", text)
-                self.assertIn("slate-1.0-amd64.iso", text)
+                # the name of the image to come (SlateOS: the same as
+                # release.json's, which holds no real image yet)
+                self.assertIn(self.download.state()["iso"], text)
                 self.assertRegex(text, r"(à renseigner|to be filled in)")
 
     def test_taking_a_release_ends_the_pending_state(self):
