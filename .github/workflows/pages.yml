@@ -1,0 +1,38 @@
+# Publishes site/ (the built pages) to GitHub Pages at www.slateinside.com
+# on every push to main. Files listed in deploy/not-yet-public stay off.
+name: Publish the website
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "deploy/not-yet-public", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gather the public pages
+        run: |
+          mkdir -p public
+          rsync -a --exclude-from=<(grep -v '^#' deploy/not-yet-public | grep -v '^$') site/ public/
+          echo www.slateinside.com > public/CNAME
+          touch public/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
