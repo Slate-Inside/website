@@ -44,6 +44,7 @@ export const externalLinks = {
   community: "https://community.slateinside.com",
   discord: "https://www.slateinside.com/discord",
   github: "https://github.com/Slate-Inside",
+  status: "https://status.slateinside.com",
   youtube: "https://www.youtube.com/@slateos",
   tiktok: "https://www.tiktok.com/@slateos",
 };

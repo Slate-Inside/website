@@ -20,6 +20,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     ...(SERVER_FEATURES ? [{ href: pageHref("reviews", locale), label: t.nav.reviews }] : []),
     { href: pageHref("team", locale), label: t.nav.team },
     { href: pageHref("community", locale), label: t.nav.community },
+    { href: externalLinks.status, label: t.nav.status },
     { href: pageHref("download", locale), label: t.nav.download },
   ];
 

@@ -17,6 +17,7 @@ export type Messages = {
     signOut: string;
     team: string;
     community: string;
+    status: string;
     search: string;
     searchPlaceholder: string;
     searchEmpty: string;
@@ -128,6 +129,7 @@ const fr: Messages = {
     signOut: "Se déconnecter",
     team: "Équipe",
     community: "Communauté",
+    status: "Statut",
     search: "Rechercher",
     searchPlaceholder: "Rechercher dans la documentation…",
     searchEmpty: "Aucun résultat pour cette recherche.",
@@ -312,6 +314,7 @@ const en: Messages = {
     signOut: "Sign out",
     team: "Team",
     community: "Community",
+    status: "Status",
     search: "Search",
     searchPlaceholder: "Search documentation…",
     searchEmpty: "No matching documentation pages.",
