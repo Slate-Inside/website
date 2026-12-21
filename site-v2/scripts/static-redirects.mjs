@@ -18,6 +18,8 @@ const moves = [
   ["/roadmap/", "/en/whats-new/"],
   ["/avis/", "/#avis"],
   ["/en/reviews/", "/en/#reviews"],
+  // slateinside.com/discord: the one Discord address the site and the system use
+  ["/discord/", "https://discord.gg/adxWFNK3PQ"],
 ];
 // the coming-soon site had French under /fr/; it is at the root now
 for (const { source } of routes) {
@@ -29,11 +31,11 @@ function page(target) {
   return `<!doctype html>
 <html><head><meta charset="utf-8">
 <title>SlateOS</title>
-<link rel="canonical" href="${SITE}${href}">
+<link rel="canonical" href="${/^https?:/.test(target) ? href : SITE + href}">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=${href}">
 <script>location.replace(${JSON.stringify(target)}.split("#")[0] + location.search + (location.hash || (${JSON.stringify(target)}.includes("#") ? "#" + ${JSON.stringify(target)}.split("#")[1] : "")))</script>
-</head><body><a href="${href}">${SITE}${href}</a></body></html>
+</head><body><a href="${href}">${/^https?:/.test(target) ? href : SITE + href}</a></body></html>
 `;
 }
 
