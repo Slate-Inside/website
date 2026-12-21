@@ -8,7 +8,8 @@ import { TeamDirectory, TeamDirectoryState } from "./team-directory";
 // The Slate Team keeps the list in the account server's admin panel; the
 // page reads it in the visitor's browser, so a change shows at once.
 export const TEAM_URL = "https://account.slateinside.com/v1/team";
-const AVATAR = /^https:\/\/account\.slateinside\.com\/u\/[a-z0-9_-]{3,24}\/photo$/;
+// a Slate account's picture, or the copy of a Discord one the server keeps
+const AVATAR = /^https:\/\/account\.slateinside\.com\/(?:u\/[a-z0-9_-]{3,24}\/photo|v1\/team\/[0-9a-f-]{36}\/photo\?v=[0-9a-f]{1,16})$/;
 
 export function parseTeam(data: unknown): TeamDirectoryResult {
   const parsed = publicTeamResponseSchema.safeParse(data);
