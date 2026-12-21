@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Télécharger Slate 2.0 · SlateOS</title>
-<meta name="description" content="Télécharger SlateOS 2.0 : l&#x27;image ISO, comment la vérifier, l&#x27;écrire sur une clé USB, et ce qu&#x27;il faut savoir avant.">
+<title>Télécharger Slate 1.0 · SlateOS</title>
+<meta name="description" content="Télécharger SlateOS 1.0 : l&#x27;image ISO, comment la vérifier, l&#x27;écrire sur une clé USB, et ce qu&#x27;il faut savoir avant.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#131414">
 <link rel="canonical" href="https://www.slateinside.com/telecharger/">
@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="/assets/v1.css?v=65e9e3b21e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SlateOS">
-<meta property="og:title" content="Télécharger Slate 2.0 · SlateOS">
-<meta property="og:description" content="Télécharger SlateOS 2.0 : l&#x27;image ISO, comment la vérifier, l&#x27;écrire sur une clé USB, et ce qu&#x27;il faut savoir avant.">
+<meta property="og:title" content="Télécharger Slate 1.0 · SlateOS">
+<meta property="og:description" content="Télécharger SlateOS 1.0 : l&#x27;image ISO, comment la vérifier, l&#x27;écrire sur une clé USB, et ce qu&#x27;il faut savoir avant.">
 <meta property="og:url" content="https://www.slateinside.com/telecharger/">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:image" content="https://www.slateinside.com/assets/shots/desktop-fr-1600.jpg?v=08911e63c0">
@@ -73,28 +73,45 @@
 </header>
 <main id="main" class="download wrap">
 <header class="dl-head">
-<p class="status"><span class="dot" aria-hidden="true"></span>En préparation</p>
-<h1>Télécharger SlateOS 2.0</h1>
-<p class="lede">L'image de SlateOS 2.0 sera ici à la sortie. La taille et la somme de contrôle seront inscrites le jour de la publication, pas avant : celles d'une autre image ne vérifieraient rien. En attendant, lisez ce qui suit.</p>
+<p class="status"><span class="dot" aria-hidden="true"></span>Version 1.0</p>
+<h1>Télécharger SlateOS 1.0</h1>
+<p class="lede">L'image de SlateOS, à écrire sur une clé USB pour l'installer. Si quelque chose ne marche pas, écrivez-moi.</p>
 </header>
 
 <section class="dl-file card" aria-labelledby="file-title">
 <div class="dl-file-top">
 <div>
-<h2 id="file-title">slate-2.0-amd64.iso</h2>
-<p class="dl-meta">Taille : à renseigner à la publication</p>
+<h2 id="file-title">slate-1.0-amd64.iso</h2>
+<p class="dl-meta">3,0 Go · ISO 64 bits, démarrage UEFI ou BIOS · 20 décembre 2026</p>
 </div>
 <div class="dl-actions">
-<span class="btn btn-held">Téléchargement à la sortie</span>
+<a class="btn btn-accent" href="#accept" data-accept>Télécharger l'ISO</a>
 </div>
 </div>
 <dl class="dl-facts">
-<div><dt>SHA-256</dt><dd>À renseigner à la publication</dd></div>
+<div><dt>SHA-256</dt><dd><code class="hash">ab254028b3bc74ba2ee38da3f65e9787e971df79f88a082de65028c021a365b2</code></dd></div>
 <div><dt>Empreinte de la clé</dt><dd><code>3A9B 618D E52B 2BBF A09F  044B BFA3 AB67 9829 BDB1</code></dd></div>
 </dl>
-
+<ul class="dl-links">
+<li><a href="https://dl.slateinside.com/iso/1.0/SHA256SUMS">SHA256SUMS</a></li>
+<li><a href="https://dl.slateinside.com/iso/1.0/SHA256SUMS.asc">Signature</a></li>
+<li><a href="https://dl.slateinside.com/iso/1.0/slate-archive.asc">Clé publique</a></li>
+<li><a href="https://dl.slateinside.com/iso/1.0/release-notes-1.0.fr.md">Notes de version</a></li>
+</ul>
 </section>
 
+<section id="accept" class="card dl-card dl-accept" aria-labelledby="accept-title">
+<h2 id="accept-title">Avant de télécharger</h2>
+<ul class="plain">
+<li>Sauvegardez vos fichiers importants avant d'installer : l'installation peut effacer tout le disque choisi.</li>
+<li>Le logiciel est fourni « tel quel », sans garantie, comme le prévoient ses licences libres. Dans toute la mesure permise par la loi, SlateOS et ses contributeurs ne sont pas responsables des dommages ou pertes de données liés à son téléchargement, son installation ou son utilisation.</li>
+<li>Vous êtes responsable de l'ordinateur sur lequel vous l'installez.</li>
+<li>En téléchargeant, vous acceptez les <a href="/conditions/">conditions d'utilisation</a>.</li>
+</ul>
+<label class="dl-check"><input type="checkbox" id="accept-check"> <span>Je confirme avoir lu ces avertissements et avoir sauvegardé mes données.</span></label>
+<p class="dl-accept-actions"><a class="btn btn-accent dl-go" href="https://dl.slateinside.com/iso/1.0/slate-1.0-amd64.iso">J'accepte, télécharger l'ISO</a>
+<button type="button" class="btn btn-quiet dl-cancel" hidden>Annuler</button></p>
+</section>
 <div class="dl-grid">
 <section class="card dl-card" aria-labelledby="verify-title">
 <h2 id="verify-title">Vérifier le téléchargement</h2>
@@ -114,7 +131,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS</code></pre></li>
 <li><strong>balenaEtcher</strong> : choisissez l'ISO, puis la clé, puis Flash.</li>
 <li><strong>dd</strong> : remplacez <code>sdX</code> par votre clé et vérifiez deux fois avec <code>lsblk</code> : tout ce qu'elle contient sera effacé.</li>
 </ul>
-<pre class="code"><code>sudo dd if=slate-2.0-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+<pre class="code"><code>sudo dd if=slate-1.0-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
 <p>Démarrez ensuite l'ordinateur sur la clé, souvent avec F12, F11, F8 ou Échap à l'allumage. <a href="/installer/">Installer</a>.</p>
 </section>
 

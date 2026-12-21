@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Download Slate 2.0 · SlateOS</title>
-<meta name="description" content="Download SlateOS 2.0: the ISO image, how to check it, write it to a USB stick, and what to know first.">
+<title>Download Slate 1.0 · SlateOS</title>
+<meta name="description" content="Download SlateOS 1.0: the ISO image, how to check it, write it to a USB stick, and what to know first.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#131414">
 <link rel="canonical" href="https://www.slateinside.com/en/download/">
@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="/assets/v1.css?v=65e9e3b21e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SlateOS">
-<meta property="og:title" content="Download Slate 2.0 · SlateOS">
-<meta property="og:description" content="Download SlateOS 2.0: the ISO image, how to check it, write it to a USB stick, and what to know first.">
+<meta property="og:title" content="Download Slate 1.0 · SlateOS">
+<meta property="og:description" content="Download SlateOS 1.0: the ISO image, how to check it, write it to a USB stick, and what to know first.">
 <meta property="og:url" content="https://www.slateinside.com/en/download/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:image" content="https://www.slateinside.com/assets/shots/desktop-en-1600.jpg?v=180e3fd61b">
@@ -73,28 +73,45 @@
 </header>
 <main id="main" class="download wrap">
 <header class="dl-head">
-<p class="status"><span class="dot" aria-hidden="true"></span>In preparation</p>
-<h1>Download SlateOS 2.0</h1>
-<p class="lede">The SlateOS 2.0 image will be here at release. Its size and checksum will be filled in on the day it is published, not before: another image's checksum would verify nothing. Meanwhile, read what follows.</p>
+<p class="status"><span class="dot" aria-hidden="true"></span>Version 1.0</p>
+<h1>Download SlateOS 1.0</h1>
+<p class="lede">The SlateOS image, to write to a USB stick to install it. If something doesn't work, write to me.</p>
 </header>
 
 <section class="dl-file card" aria-labelledby="file-title">
 <div class="dl-file-top">
 <div>
-<h2 id="file-title">slate-2.0-amd64.iso</h2>
-<p class="dl-meta">Size: to be filled in at release</p>
+<h2 id="file-title">slate-1.0-amd64.iso</h2>
+<p class="dl-meta">3.0 GB · 64-bit ISO, UEFI or BIOS start · December 20, 2026</p>
 </div>
 <div class="dl-actions">
-<span class="btn btn-held">Download at release</span>
+<a class="btn btn-accent" href="#accept" data-accept>Download the ISO</a>
 </div>
 </div>
 <dl class="dl-facts">
-<div><dt>SHA-256</dt><dd>To be filled in at release</dd></div>
+<div><dt>SHA-256</dt><dd><code class="hash">ab254028b3bc74ba2ee38da3f65e9787e971df79f88a082de65028c021a365b2</code></dd></div>
 <div><dt>Key fingerprint</dt><dd><code>3A9B 618D E52B 2BBF A09F  044B BFA3 AB67 9829 BDB1</code></dd></div>
 </dl>
-
+<ul class="dl-links">
+<li><a href="https://dl.slateinside.com/iso/1.0/SHA256SUMS">SHA256SUMS</a></li>
+<li><a href="https://dl.slateinside.com/iso/1.0/SHA256SUMS.asc">Signature</a></li>
+<li><a href="https://dl.slateinside.com/iso/1.0/slate-archive.asc">Public key</a></li>
+<li><a href="https://dl.slateinside.com/iso/1.0/release-notes-1.0.md">Release notes</a></li>
+</ul>
 </section>
 
+<section id="accept" class="card dl-card dl-accept" aria-labelledby="accept-title">
+<h2 id="accept-title">Before you download</h2>
+<ul class="plain">
+<li>Back up your important files before you install: installing can erase the whole disk you pick.</li>
+<li>The software is provided “as is”, without warranty, as its free licenses say. To the fullest extent the law allows, SlateOS and its contributors are not liable for any damage or data loss that comes from downloading, installing or using it.</li>
+<li>You are responsible for the computer you install it on.</li>
+<li>By downloading, you accept the <a href="/en/terms/">terms of use</a>.</li>
+</ul>
+<label class="dl-check"><input type="checkbox" id="accept-check"> <span>I have read these warnings and backed up my data.</span></label>
+<p class="dl-accept-actions"><a class="btn btn-accent dl-go" href="https://dl.slateinside.com/iso/1.0/slate-1.0-amd64.iso">I agree, download the ISO</a>
+<button type="button" class="btn btn-quiet dl-cancel" hidden>Cancel</button></p>
+</section>
 <div class="dl-grid">
 <section class="card dl-card" aria-labelledby="verify-title">
 <h2 id="verify-title">Check the download</h2>
@@ -114,7 +131,7 @@ gpg --verify SHA256SUMS.asc SHA256SUMS</code></pre></li>
 <li><strong>balenaEtcher</strong>: choose the ISO, then the stick, then Flash.</li>
 <li><strong>dd</strong>: replace <code>sdX</code> with your stick and check twice with <code>lsblk</code>: everything on it will be erased.</li>
 </ul>
-<pre class="code"><code>sudo dd if=slate-2.0-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
+<pre class="code"><code>sudo dd if=slate-1.0-amd64.iso of=/dev/sdX bs=4M conv=fsync status=progress</code></pre>
 <p>Then start the computer from the stick, often with F12, F11, F8 or Esc at power on. <a href="/en/install/">Install</a>.</p>
 </section>
 

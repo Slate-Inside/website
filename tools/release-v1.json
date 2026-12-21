@@ -1,14 +1,1 @@
-{
- "pending": true,
- "release": "2.0",
- "title": "SlateOS 2.0",
- "iso": "slate-2.0-amd64.iso",
- "urls": {
-  "r2": "https://dl.slateinside.com/iso/2.0/slate-2.0-amd64.iso",
-  "r2_folder": "https://dl.slateinside.com/iso/2.0/",
-  "github": "https://github.com/Slate-Inside/iso/releases/tag/v2.0",
-  "github_download": "https://github.com/Slate-Inside/iso/releases/download/v2.0/",
-  "issues": "https://github.com/Slate-Inside/iso/issues"
- },
- "parts": []
-}
+{"pending": false}
