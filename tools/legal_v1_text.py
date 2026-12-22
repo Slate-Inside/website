@@ -882,6 +882,7 @@ PAGES = {
 import legal_slate as _slate  # noqa: E402
 
 UPDATED, VERSION, DRAFT = _slate.UPDATED, _slate.VERSION, _slate.NOTE
+REVISED = _slate.REVISED
 PAGES["privacy"] = (_slate.PRIVACY, _slate.PRIVACY_SUMMARY)
 PAGES["terms"] = (_slate.TERMS, _slate.TERMS_SUMMARY)
 PAGES["cookies"] = (_slate.COOKIES, _slate.COOKIES_SUMMARY)

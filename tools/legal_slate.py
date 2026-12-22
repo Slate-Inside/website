@@ -13,6 +13,8 @@ from legal_text import L, P, S, T
 
 UPDATED = {"fr": "20 décembre 2026", "en": "December 20, 2026"}
 VERSION = "1.0"
+# pages changed on their own since: page -> (date, version)
+REVISED = {"privacy": ({"fr": "21 décembre 2026", "en": "December 21, 2026"}, "1.1")}
 NOTE = {
     "fr": "Ces pages sont rédigées en mots simples par l'équipe SlateOS ; elles n'ont pas été "
           "relues par un avocat. La version anglaise fait foi en cas de différence.",
@@ -125,6 +127,14 @@ PRIVACY = [
         "needed for the site to work and is not used for tracking. Account emails (confirmation "
         "codes, password resets) are sent from no-reply@slateinside.com through the Brevo "
         "email service."),
+      P("Si vous connectez Discord à votre compte ou si vous vous inscrivez avec Discord, nous "
+        "gardons votre identifiant et votre nom d'utilisateur Discord, ainsi que la date à "
+        "laquelle vous l'avez connecté. Si vous créez votre compte avec Discord, nous y prenons "
+        "aussi votre adresse courriel et votre prénom. Nous ne gardons pas les jetons d'accès de "
+        "Discord.",
+        "If you connect Discord or sign up with it, we store your Discord ID and username and "
+        "the date you connected it. If you create your account with Discord, we also take your "
+        "email address and first name from there. We don't store Discord's access tokens."),
       P("Le service des comptes tourne sur un ordinateur géré par l'équipe SlateOS et on y accède "
         "par Cloudflare, qui transporte la connexion chiffrée.",
         "The account service runs on a computer operated by the SlateOS team and is reached "

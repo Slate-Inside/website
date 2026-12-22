@@ -409,8 +409,9 @@ def legal(site, lang, key):
     paths = legal_paths(site, lang)
     if key in LV.PAGES:
         sections, summary = LV.PAGES[key]
-        inner = legal_text.render(sections, summary, lang, paths, updated=LV.UPDATED,
-                                  version=LV.VERSION, words=LV.WORDS, note=LV.DRAFT)
+        updated, version = LV.REVISED.get(key, (LV.UPDATED, LV.VERSION))
+        inner = legal_text.render(sections, summary, lang, paths, updated=updated,
+                                  version=version, words=LV.WORDS, note=LV.DRAFT)
         title = (LV.TITLES.get(key) or legal_text.TITLES[key])[lang]
     else:
         inner = legal_text.body(key, lang, paths)
