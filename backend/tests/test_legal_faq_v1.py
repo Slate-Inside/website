@@ -89,7 +89,7 @@ class LegalFaqTests(unittest.TestCase):
     def test_privacy_and_terms_say_slate_community_is_open_as_a_beta(self):
         # open since 1.0: the pages say what it keeps now, not what it will
         for rel in ("en/privacy", "en/terms", "confidentialite", "conditions",
-                    "en/community", "communaute"):
+                    "en/community"):
             text = page(rel)
             with self.subTest(page=rel):
                 self.assertRegex(text, r"(open as a beta|ouverte en bêta)")
@@ -100,21 +100,21 @@ class LegalFaqTests(unittest.TestCase):
 
     def test_accounts_and_insider_are_described_as_open(self):
         for rel in ("en/privacy", "confidentialite", "en/cookies", "temoins", "en/questions",
-                    "questions", "en/beta-terms", "conditions-beta", "en/insider", "insider"):
+                    "uk/questions", "en/beta-terms", "conditions-beta", "en/insider", "uk/insider"):
             text = page(rel)
             with self.subTest(page=rel):
                 self.assertNotRegex(text, r"(not open yet|pas encore ouverts?|once they open|"
                                           r"quand ils ouvriront|planned and not open|"
-                                          r"sont prévus|not built yet|pas encore construit)")
+                                          r"sont prévus|not built yet|pas encore construit|ще не відкрит)")
         self.assertIn("Settings › Slate Update › Slate Insider", page("en/beta-terms"))
         self.assertIn("account.slateinside.com", page("en/privacy"))
 
     def test_the_faq_answers_data_and_accounts(self):
-        en, fr = page("en/questions"), page("questions")
+        en, uk = page("en/questions"), page("uk/questions")
         self.assertIn("Does Slate send data about me?", en)
         self.assertIn("Do I need a Slate account?", en)
-        self.assertIn("Slate envoie-t-il des données sur moi ?", fr)
-        self.assertIn("Faut-il un compte Slate ?", fr)
+        self.assertIn("Чи надсилає Slate дані про мене?", uk)
+        self.assertIn("Чи потрібен обліковий запис Slate?", uk)
 
     def test_the_assistant_facts_match_the_faq_on_data(self):
         with open(os.path.join(WEBSITE, "backend", "slate_site", "support_facts.md"),

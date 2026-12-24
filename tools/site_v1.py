@@ -22,6 +22,7 @@ import shutil
 import site_v1_download as download
 import site_v1_people as people
 import site_v1_seo as seo
+import site_uk
 import site_v1_text as V
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +30,8 @@ REPO = os.path.join(TOOLS, "..")
 # where the V1 screenshots are dropped, and their manifest (version, date)
 SHOTS_SRC = os.path.join(REPO, "shots")
 SHOT_FILE = re.compile(r"^[a-z0-9-]+-(fr|en)-(1600|800)\.(webp|jpg)$")
+# the documents that stay in English and French, untranslated
+LEGAL = ("privacy", "terms", "cookies", "betaterms", "notice")
 NBSP = " "
 # copied as they are from the coming-soon site's assets
 SHARED_ASSETS = ("support.js", "site.css", "app.js", "favicon.svg", "slate-mark.svg", "slate-eye.svg")
@@ -363,18 +366,21 @@ class Site:
 
     def not_found(self):
         """One page for both languages, in the V1 shell: nginx cannot know
-        which language was meant, so the top bar is the French one and the
+        which language was meant, so the top bar is the English one and the
         page says it in both."""
         nf = V.NOT_FOUND
         blocks = []
-        for lang, tag in (("fr", "h1"), ("en", "h2")):
-            links = "\n".join(f'<li><a href="{self.path(k, lang)}">{self.name(k, lang)}</a></li>'
-                              for k in ("home", "desktop", "windows", "questions"))
+        for lang, tag in (("en", "h1"), ("uk", "h2")):
+            words = nf if lang == "en" else site_uk.NOT_FOUND
+            links = "\n".join(
+                f'<li><a href="{self.path(k, "en")}">{self.name(k, "en")}</a></li>' if lang == "en"
+                else f'<li><a href="{site_uk.to_uk(self.path(k, "en"))}">{site_uk.NAMES[k]}</a></li>'
+                for k in ("home", "desktop", "windows", "questions"))
             blocks.append(f'<section class="result-v1" lang="{lang}">\n'
-                          f'<{tag}>{nf["h1"][lang]}</{tag}>\n<p>{nf["text"][lang]}</p>\n'
+                          f'<{tag}>{words["h1"][lang]}</{tag}>\n<p>{words["text"][lang]}</p>\n'
                           f'<ul class="text-list">\n{links}\n</ul>\n</section>')
         main = '<div class="article not-found">\n' + "\n".join(blocks) + "\n</div>"
-        text = self.page("fr", "home", nf["title"], nf["description"], main, "page-404")
+        text = self.page("en", "home", nf["title"], nf["description"], main, "page-404")
         text = text.replace('<meta name="viewport"',
                             '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
         # the head is the home page's: a missing page must not claim to be
@@ -430,9 +436,23 @@ class Site:
         with open(os.path.join(dest, "lang.js"), "w", encoding="utf-8") as f:
             f.write(lang_js())
 
+    def french_legal(self):
+        """Ukrainian replaced French on December 24, 2026, except for the legal
+        documents: they stay online in French, word for word. The other French
+        addresses are redirected (site-v2/scripts/static-redirects.mjs)."""
+        for key in LEGAL:
+            self.write(self.rel(key, "fr"), people.legal(self, "fr", key), "fr")
+        for key in V.PAGES:
+            old = os.path.join(self.root, self.rel(key, "fr"))
+            if key not in LEGAL and key != "home" and os.path.isfile(old):
+                os.remove(old)
+                if not os.listdir(os.path.dirname(old)):
+                    os.rmdir(os.path.dirname(old))
+
     def build(self):
         self.assets()
-        for lang in ("fr", "en"):
+        self.french_legal()
+        for lang in ("en",):
             self.write(self.rel("home", lang), self.home(lang), lang)
             for key in V.CONTENT:
                 self.write(self.rel(key, lang), self.content_page(lang, key), lang)
@@ -452,7 +472,9 @@ class Site:
                        people.borrowed(self, lang, "source", self.b.source(lang),
                                        self.b.SOURCE[lang]["lead"][:150].rsplit(" ", 1)[0] + "…"),
                        lang)
-        self.write("404.html", self.b.strip_links(self.not_found()), "fr")
+        site_uk.build(self.root)
+        self.write("index.html", site_uk.chooser(), "en")
+        self.write("404.html", self.b.strip_links(self.not_found()), "en")
         for name, text in (("sitemap.xml", seo.sitemap(self)), ("robots.txt", seo.robots(self)),
                            (f"{self.b.INDEXNOW_KEY}.txt", self.b.INDEXNOW_KEY + "\n")):
             with open(os.path.join(self.root, name), "w", encoding="utf-8") as f:
@@ -460,10 +482,11 @@ class Site:
 
 def lang_js():
     """The coming-soon lang.js, with every V1 page in its map."""
-    pairs = ",\n    ".join(f'"{p["path"]["fr"]}": "{p["path"]["en"]}"' for p in V.PAGES.values())
-    return f"""// Runs before the page draws: send visitors whose browser is not in French
-// to the English page, unless they already picked a language with the switch.
-// Written by tools/site_v1.py from the list of pages.
+    pairs = ",\n    ".join(f'"{V.PAGES[k]["path"]["fr"]}": "{V.PAGES[k]["path"]["en"]}"' for k in LEGAL)
+    return f"""// Runs before the page draws, on the French legal documents only: send
+// visitors whose browser is not in French to the English document, unless they
+// already picked a language with the switch.
+// Written by tools/site_v1.py from the list of legal documents.
 (function () {{
   "use strict";
   var MAP = {{

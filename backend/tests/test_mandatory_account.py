@@ -718,8 +718,8 @@ class AutoLinkSelfLinkAndCampaignTests(BaseHTTPTest):
 class JoinFrontendAssetsTests(unittest.TestCase):
     def test_built_join_pages_and_js_have_slate_account_flow(self):
         repo = Path(__file__).resolve().parents[2]
-        for rel in ("rejoindre/beta-privee/index.html", "en/join/beta/index.html",
-                    "rejoindre/developpement/index.html", "en/join/developer/index.html"):
+        for rel in ("uk/join/beta/index.html", "en/join/beta/index.html",
+                    "uk/join/developer/index.html", "en/join/developer/index.html"):
             html = (repo / "site" / rel).read_text(encoding="utf-8")
             with self.subTest(page=rel):
                 self.assertIn("data-account-link", html)

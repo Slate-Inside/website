@@ -1,6 +1,6 @@
 # SlateOS · site-v2
 
-The first App Router iteration of the SlateOS website: French and English homepages, the Slate Night design system, responsive navigation, screenshot gallery and footer. The original secondary pages remain available at their existing addresses.
+The first App Router iteration of the SlateOS website: Ukrainian and English homepages, the Slate Night design system, responsive navigation, screenshot gallery and footer. The original secondary pages remain available at their existing addresses.
 
 ## Run and validate
 
@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-French: `http://localhost:3000/`. English: `http://localhost:3000/en/`.
+Ukrainian: `http://localhost:3000/uk/`. English: `http://localhost:3000/en/`. In the published site `/` picks one of them (`chooser()` in `../tools/site_uk.py`).
 
 ```sh
 npm run build
@@ -20,15 +20,15 @@ npm run start -- --hostname 127.0.0.1 --port 3000
 npm run check:site
 ```
 
-`check:site` checks both rendered homepages, their internal links and assets, all 68 preserved pages against the original article HTML and checks their shared navigation/footer, historical redirects, query preservation and 404 behavior. Set `SITE_URL` to use a different local port. It does not submit forms or call the Python API.
+`check:site` checks both rendered homepages, their internal links and assets, all preserved pages against the original article HTML and checks their shared navigation/footer, historical redirects, query preservation and 404 behavior. Set `SITE_URL` to use a different local port. It does not submit forms or call the Python API.
 
 Turbopack needs permission to bind a local worker port even during a production build. A restricted sandbox can block that operation. Browser visual and interaction QA still needs a browser; HTTP checks do not replace it.
 
 ## Structure
 
-- `src/app/(fr)` and `src/app/(en)/en`: static pages and language-specific root layouts. Separate roots set the correct HTML language without cookies, request-time rendering or a language-detection redirect.
+- `src/app/(uk)/uk`, `src/app/(en)/en`: static pages and language-specific root layouts. Separate roots set the correct HTML language without cookies or request-time rendering. `src/app/(fr)` holds only the five legal documents, which stay online in French and English and are not translated into Ukrainian.
 - `src/components`: server-rendered homepage, shell, header, footer and shared UI. `mobile-nav`, `desktop-gallery` and the route-aware language link are Client Components.
-- `src/content/messages.ts`: French and English dictionaries checked against the same TypeScript interface.
+- `src/content/messages.ts`: English and Ukrainian dictionaries checked against the same TypeScript interface.
 - `src/lib/locales.ts`: locale registry, established page paths and external project links. Norwegian Bokmål (`nb`) and Swedish (`sv`) are recorded as planned, not exposed as untranslated pages. To enable either, add its dictionary, localized routes, layout, metadata alternates and screenshot translations.
 - `src/lib/metadata.ts`: canonical URLs, language alternates and social metadata.
 - `src/lib/legacy.ts` and the two `[...slug]` pages: render the unchanged legacy article/form HTML inside the shared shell. Original content CSS is scoped away from the navigation and footer; original scripts still run.
@@ -50,7 +50,7 @@ The current published source is `../site`; `../site-v1` is an older staged versi
 npm run import:legacy
 ```
 
-This is an explicit refresh, not a build prerequisite. `site-v2` builds independently from its own snapshot. Existing pages keep their original article content, forms, scripts and `/api/...` contracts. App Router adapters add the same navigation and footer as the homepage at each original address. The language switch links to the equivalent article. Scoped legacy styles retain the article and form layouts without restyling the shared shell. New page components can replace each adapter individually. French `/fr/...`, `/download`, `/roadmap` and explicit `index.html` aliases redirect permanently. Direct `/legacy/...` requests receive `X-Robots-Tag: noindex`; public canonical routes remain indexable. The existing sitemap, robots file and verification token are retained.
+This is an explicit refresh, not a build prerequisite. `site-v2` builds independently from its own snapshot. Existing pages keep their original article content, forms, scripts and `/api/...` contracts. App Router adapters add the same navigation and footer as the homepage at each original address. The language switch links to the equivalent article. Scoped legacy styles retain the article and form layouts without restyling the shared shell. New page components can replace each adapter individually. `/download`, `/roadmap` and the old French addresses (`src/content/old-french-routes.json`, with or without `/fr`) lead to the English pages. Direct `/legacy/...` requests receive `X-Robots-Tag: noindex`; public canonical routes remain indexable. The existing sitemap, robots file and verification token are retained.
 
 This iteration does not connect a new API client or add OAuth. The production nginx configuration currently sends `/api/` to the Python service; the Next.js preview alone does not serve that service. Preserved forms and dynamic community/support features need that existing same-origin API routing to function. No backend or deployment files have been changed. See [the backend and migration notes](docs/backend-contracts.md) before implementing integrations.
 

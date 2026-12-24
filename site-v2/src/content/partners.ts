@@ -49,47 +49,6 @@ type PartnersMessages = {
 };
 
 export const partnersMessages = {
-  fr: {
-    title: "Partenaires · SlateOS",
-    description: "Schedule, la communauté partenaire de SlateOS : technologie, développement, bots et cybersécurité.",
-    heading: "Partenaires",
-    intro: "Les communautés et les projets qui avancent avec SlateOS.",
-    newTab: "(nouvel onglet)",
-    partner: {
-      kind: "Communauté partenaire",
-      tagline: "Une communauté autour de la technologie, du développement et de la cybersécurité.",
-      logoAlt: "Logo de SlateOS Security, l'équipe qui dirige Schedule",
-      topicsTitle: "On y parle de",
-      topics: [
-        "Développement et programmation",
-        "Projets et outils tech",
-        "Développement de bots",
-        "Projets et mises à jour GitHub",
-        "Aide et collaboration",
-      ],
-      runBy: "Dirigée par l'équipe derrière",
-      runByLink: "SlateOS Security",
-      discord: "Rejoindre sur Discord",
-      tiktok: "TikTok",
-    },
-    security: {
-      badge: "Bientôt",
-      tagline: "L'édition cybersécurité de SlateOS.",
-      logoAlt: "Logo de SlateOS Security",
-      points: [
-        "Des outils de sécurité et d'audit prêts à l'emploi",
-        "Des réglages plus sûrs, faciles à annuler",
-        "Le même bureau Slate et Slate Update",
-      ],
-      madeBy: ["Faite par", ", développeur de la Slate Team, avec Slate."],
-      status: "Pas encore de téléchargement.",
-      github: "Suivre sur GitHub",
-    },
-    become: {
-      title: "Devenir partenaire",
-      body: "Vous animez une communauté ou un projet proche de Slate ? Écrivez-nous.",
-    },
-  },
   en: {
     title: "Partners · SlateOS",
     description: "Schedule, the partner community of SlateOS: technology, development, bots and cybersecurity.",
@@ -129,6 +88,47 @@ export const partnersMessages = {
     become: {
       title: "Become a partner",
       body: "Do you run a community or a project close to Slate? Write to us.",
+    },
+  },
+  uk: {
+    title: "Партнери · SlateOS",
+    description: "Schedule, партнерська спільнота SlateOS: технології, розробка, боти та кібербезпека.",
+    heading: "Партнери",
+    intro: "Спільноти та проєкти, які рухаються вперед разом зі SlateOS.",
+    newTab: "(нова вкладка)",
+    partner: {
+      kind: "Партнерська спільнота",
+      tagline: "Спільнота про технології, розробку та кібербезпеку.",
+      logoAlt: "Логотип SlateOS Security, команди, яка веде Schedule",
+      topicsTitle: "Про що там говорять",
+      topics: [
+        "Розробка та програмування",
+        "Технічні проєкти та інструменти",
+        "Розробка ботів",
+        "Проєкти та оновлення на GitHub",
+        "Допомога та співпраця",
+      ],
+      runBy: "Її веде команда, що створює",
+      runByLink: "SlateOS Security",
+      discord: "Приєднатися в Discord",
+      tiktok: "TikTok",
+    },
+    security: {
+      badge: "Незабаром",
+      tagline: "Видання SlateOS для кібербезпеки.",
+      logoAlt: "Логотип SlateOS Security",
+      points: [
+        "Готові до роботи інструменти безпеки й аудиту",
+        "Безпечніші початкові налаштування, які легко скасувати",
+        "Той самий робочий стіл Slate та Оновлення Slate",
+      ],
+      madeBy: ["Автор:", ", розробник зі Slate Team, разом зі Slate."],
+      status: "Завантажити поки що не можна.",
+      github: "Стежити на GitHub",
+    },
+    become: {
+      title: "Стати партнером",
+      body: "Ведете спільноту або проєкт, близький до Slate? Напишіть нам.",
     },
   },
 } satisfies Record<Locale, PartnersMessages>;

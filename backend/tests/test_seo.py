@@ -23,8 +23,13 @@ XHTML = "{http://www.w3.org/1999/xhtml}"
 PUBLIC = {lang: [p for p in builder().PATHS[lang].values()] for lang in ("fr", "en")}
 if V1_LIVE:
     # the V1 site: every page of tools/site_v1_text.PAGES, French home at /
-    PUBLIC = {lang: [p["path"][lang] for p in V1_TEXT.PAGES.values()] for lang in ("fr", "en")}
-HOME_FILES = (("en/index.html", "index.html") if V1_LIVE else ("en/index.html", "fr/index.html"))
+    from test_site import LEGAL_KEYS, SITE_V2_KEYS
+    PUBLIC = {"en": [p["path"]["en"] for p in V1_TEXT.PAGES.values()],
+              "uk": [p["path"]["uk"] for k, p in V1_TEXT.PAGES.items() if k not in LEGAL_KEYS],
+              "fr": [V1_TEXT.PAGES[k]["path"]["fr"] for k in LEGAL_KEYS]}
+    # drawn by site-v2: they have no file in site/
+    IN_SITE_V2 = {V1_TEXT.PAGES[k]["path"]["uk"] for k in SITE_V2_KEYS}
+HOME_FILES = (("en/index.html",) if V1_LIVE else ("en/index.html", "fr/index.html"))
 # the coming-soon wording the pages wore before the beta came out
 STALE = re.compile(r"(is coming|arrive\s*:|sign up|inscrivez|when it launches|du lancement)", re.I)
 
@@ -79,9 +84,11 @@ class SitemapTests(unittest.TestCase):
         self.assertEqual(set(urls), want)
         for loc, alts in urls.items():
             with self.subTest(loc=loc):
-                self.assertEqual(set(alts), {"fr", "en", "x-default"})
+                self.assertEqual(set(alts), {"fr" if "fr" in alts else "uk", "en", "x-default"})
                 self.assertIn(loc, alts.values())
                 for href in alts.values():
+                    if href[len(URL):] in IN_SITE_V2:
+                        continue
                     self.assertTrue(os.path.isfile(os.path.join(
                         ROOT, href[len(URL):].lstrip("/") or ".", "index.html")), href)
 
@@ -105,6 +112,8 @@ class HeadTests(unittest.TestCase):
             # a page and its twin may share a title ("Questions · SlateOS")
             seen_titles, seen_desc = {}, {}
             for path in PUBLIC[lang]:
+                if path in IN_SITE_V2:
+                    continue
                 rel = rel_of(path)
                 h = head(rel)
                 desc = h.meta.get("description", "")
@@ -133,6 +142,8 @@ class HeadTests(unittest.TestCase):
         seen_titles, seen_desc = {}, {}
         for lang in PUBLIC:
             for path in PUBLIC[lang]:
+                if path in IN_SITE_V2:
+                    continue
                 rel = rel_of(path)
                 h = head(rel)
                 desc = h.meta.get("description", "")
@@ -199,7 +210,7 @@ class StructuredDataTests(unittest.TestCase):
     def test_v1_other_pages_carry_only_their_breadcrumb(self):
         if not V1_LIVE:
             self.skipTest("the coming-soon site is what site/ holds")
-        homes = {V1_TEXT.PAGES["home"]["path"][l] for l in ("fr", "en")}
+        homes = {"/en/"} | IN_SITE_V2
         for lang in PUBLIC:
             for path in PUBLIC[lang]:
                 if path in homes:

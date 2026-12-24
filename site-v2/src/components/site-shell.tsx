@@ -10,13 +10,13 @@ import "@/app/globals.css";
 export const siteViewport: Viewport = { themeColor: "#000000", colorScheme: "dark light" };
 
 // A static export (GitHub Pages): no per-request nonce, so no nonce attributes.
-export function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function SiteShell({ locale, lang = locale, children }: { locale: Locale; lang?: string; children: ReactNode }) {
   const nonce = undefined;
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <body>
         <ThemeProvider nonce={nonce}>
-          {locale === "fr" && <Script src="/assets/lang.js" strategy="beforeInteractive" nonce={nonce} />}
+          {lang === "fr" && <Script src="/assets/lang.js" strategy="beforeInteractive" nonce={nonce} />}
           <SiteHeader locale={locale} />
           {children}
           <SiteFooter locale={locale} />

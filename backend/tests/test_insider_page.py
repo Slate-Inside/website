@@ -24,7 +24,7 @@ def page(lang):
 class InsiderPageTests(unittest.TestCase):
     def test_both_languages_name_the_four_channels(self):
         for lang, names in (("en", ("Stable", "Public Beta", "Beta", "Dev")),
-                            ("fr", ("Stable", "Bêta publique", "Bêta", "Dev"))):
+                            ("uk", ("Stable", "Public Beta", "Beta", "Dev"))):
             text = page(lang)
             for name in names:
                 self.assertIn(f"<dt>{name}</dt>", text, (lang, name))
@@ -32,25 +32,25 @@ class InsiderPageTests(unittest.TestCase):
 
     def test_it_says_where_to_pick_and_that_leaving_never_downgrades(self):
         self.assertIn("Settings › Slate Update › Slate Insider", page("en"))
-        self.assertIn("Paramètres › Slate Update › Slate Insider", page("fr"))
+        self.assertIn("Параметри › Оновлення Slate › Slate Insider", page("uk"))
         self.assertIn("stay until Stable catches up", page("en"))
-        self.assertIn("restent jusqu'à ce que Stable les rattrape", page("fr"))
+        self.assertIn("доки Stable їх не наздожене", page("uk"))
 
     def test_beta_and_dev_go_through_the_account_applications(self):
-        for lang in ("en", "fr"):
+        for lang in ("en", "uk"):
             text = page(lang)
             for key in ("jpublic", "jbeta", "jdev"):
                 self.assertIn(f'href="{V.PAGES[key]["path"][lang]}"', text, (lang, key))
 
     def test_every_page_of_the_site_links_to_it(self):
-        for lang in ("en", "fr"):
-            home = V.PAGES["home"]["path"][lang].lstrip("/") + "index.html"
+        for lang in ("en", "uk"):
+            home = V.PAGES["about"]["path"][lang].lstrip("/") + "index.html"
             with open(os.path.join(ROOT, home), encoding="utf-8") as f:
                 self.assertIn(f'href="{V.PAGES["insider"]["path"][lang]}"', f.read())
 
     def test_the_language_switch_knows_it(self):
-        with open(os.path.join(ROOT, "assets", "lang.js"), encoding="utf-8") as f:
-            self.assertIn('"/insider/": "/en/insider/"', f.read())
+        self.assertIn('hreflang="uk" href="https://www.slateinside.com/uk/insider/"', page("en"))
+        self.assertIn('hreflang="en" href="https://www.slateinside.com/en/insider/"', page("uk"))
 
 
 if __name__ == "__main__":

@@ -8,63 +8,9 @@
 
   if (!window.fetch || !window.TextDecoder || !document.querySelector) return;
 
-  var lang = document.documentElement.lang === "en" ? "en" : "fr";
+  var lang = document.documentElement.lang === "uk" ? "uk" : "en";
+  // the help server knows English and French: it is always asked in English
   var TEXT = {
-    fr: {
-      open: "Aide",
-      openLabel: "Poser une question sur SlateOS",
-      title: "Aide SlateOS",
-      local: "IA locale sur nos propres serveurs. Rien n'est envoyé à un tiers.",
-      close: "Fermer",
-      restart: "Nouvelle conversation",
-      welcome: "Comment peut-on vous aider ?",
-      hello: "Posez votre question sur l'installation, les programmes, les mises à jour "
-        + "ou un problème. Je réponds à partir du manuel et du site.",
-      notice: "Réponses écrites par une IA sur notre propre serveur. Elle peut se tromper. "
-        + "Vos questions ne sont pas gardées.",
-      ideas: ["Comment j'installe SlateOS ?", "Mes programmes .exe vont-ils marcher ?",
-        "Comment se font les mises à jour ?"],
-      ideasLabel: "Questions fréquentes",
-      placeholder: "Écrivez votre question…",
-      send: "Envoyer",
-      thinking: "Je cherche… La première réponse peut prendre une minute.",
-      sources: "Pour en savoir plus",
-      copy: "Copier la réponse",
-      copied: "Copié",
-      pageDownload: "Télécharger",
-      pageQuestions: "Questions",
-      busy: "Beaucoup de questions en ce moment. Réessayez dans une minute.",
-      rate: "Vous avez posé beaucoup de questions. Attendez quelques minutes, ou demandez sur Discord.",
-      long: "Votre message est trop long. Raccourcissez-le un peu.",
-      down: "Je ne peux pas répondre pour l'instant. Demandez sur Discord, forum #help.",
-      network: "Impossible de joindre le serveur. Vérifiez votre connexion, puis réessayez.",
-      you: "Vous",
-      them: "Réponse",
-      server: "SlateOS",
-      serverLine: "Serveur officiel, l'équipe y répond",
-      join: "Rejoindre le serveur",
-      bug: "Signaler un bogue",
-      bugIntro: "Dites-nous ce qui ne marche pas. Chaque rapport est vérifié avant d'être "
-        + "publié dans le forum #bugs de notre serveur Discord.",
-      bugWhat: "Que s'est-il passé ?",
-      bugWhatHint: "Par exemple : Fichiers se fige quand j'ouvre une clé USB.",
-      bugSteps: "Comment le refaire (facultatif)",
-      bugShot: "Ajouter une capture d'écran (facultatif)",
-      bugShotRemove: "Retirer la capture",
-      bugShotAdded: "Capture ajoutée",
-      bugContact: "Comment vous joindre (facultatif)",
-      bugContactHint: "Courriel ou nom Discord",
-      bugPrivacy: "Le texte, la capture, la page et votre navigateur partent sur notre serveur "
-        + "Discord. Le moyen de vous joindre n'est jamais publié : seule l'équipe le voit.",
-      bugSend: "Envoyer le rapport",
-      back: "Retour",
-      bugSent: "Merci, c'est envoyé. L'équipe va y jeter un œil.",
-      bugShort: "Décrivez le problème en au moins dix caractères.",
-      bugImage: "Cette image ne peut pas être envoyée. Essayez une capture en PNG ou en JPEG.",
-      bugImageBig: "Cette image est trop grosse.",
-      bugFailed: "Le rapport n'est pas parti. Réessayez dans un moment, ou écrivez dans #bugs sur Discord.",
-      bugRate: "Vous avez déjà envoyé plusieurs rapports. Réessayez dans une heure."
-    },
     en: {
       open: "Help",
       openLabel: "Ask a question about SlateOS",
@@ -119,6 +65,56 @@
       bugImageBig: "This picture is too big.",
       bugFailed: "The report didn't go through. Try again in a moment, or write in #bugs on Discord.",
       bugRate: "You've already sent several reports. Try again in an hour."
+    },
+    uk: {
+      open: "Допомога",
+      openLabel: "Поставити запитання про SlateOS",
+      title: "Допомога SlateOS",
+      local: "Локальний ШІ на наших власних серверах. Третім сторонам нічого не надсилається.",
+      close: "Закрити",
+      restart: "Нова розмова",
+      welcome: "Чим допомогти?",
+      hello: "Запитайте про встановлення, програми, оновлення або проблему. Відповіді беруться з посібника та сайту.",
+      notice: "Відповіді пише ШІ на нашому власному сервері. Він може помилятися. Ваші запитання не зберігаються.",
+      ideas: ["Як установити SlateOS?", "Чи працюватимуть мої програми .exe?", "Як працюють оновлення?"],
+      ideasLabel: "Поширені запитання",
+      placeholder: "Введіть запитання…",
+      send: "Надіслати",
+      thinking: "Шукаю… Перша відповідь може зайняти хвилину.",
+      sources: "Докладніше",
+      copy: "Копіювати відповідь",
+      copied: "Скопійовано",
+      pageDownload: "Завантажити",
+      pageQuestions: "Запитання",
+      busy: "Зараз дуже багато запитань. Спробуйте ще раз за хвилину.",
+      rate: "Ви поставили багато запитань. Зачекайте кілька хвилин або запитайте в Discord.",
+      long: "Ваше повідомлення задовге. Скоротіть його трохи.",
+      down: "Зараз відповісти не вдається. Запитайте в Discord, на форумі #help.",
+      network: "Не вдалося зв'язатися із сервером. Перевірте з'єднання та спробуйте ще раз.",
+      you: "Ви",
+      them: "Відповідь",
+      server: "SlateOS",
+      serverLine: "Офіційний сервер, де відповідає команда",
+      join: "Приєднатися до сервера",
+      bug: "Повідомити про помилку",
+      bugIntro: "Розкажіть, що не працює. Кожен звіт перевіряють, перш ніж він потрапить на форум #bugs нашого сервера Discord.",
+      bugWhat: "Що сталося?",
+      bugWhatHint: "Наприклад: Файловий провідник зависає, коли я відкриваю USB-флешку.",
+      bugSteps: "Як це повторити (необов'язково)",
+      bugShot: "Додати знімок екрана (необов'язково)",
+      bugShotRemove: "Прибрати знімок екрана",
+      bugShotAdded: "Знімок екрана додано",
+      bugContact: "Як з вами зв'язатися (необов'язково)",
+      bugContactHint: "Електронна адреса або ім'я в Discord",
+      bugPrivacy: "Текст, знімок екрана, адреса сторінки та назва браузера надходять на наш сервер Discord. Ваші контакти ніколи не публікуються: їх бачить лише команда.",
+      bugSend: "Надіслати звіт",
+      back: "Назад",
+      bugSent: "Дякуємо, надіслано. Команда перегляне звіт.",
+      bugShort: "Опишіть проблему щонайменше десятьма символами.",
+      bugImage: "Це зображення не можна надіслати. Спробуйте знімок екрана у форматі PNG або JPEG.",
+      bugImageBig: "Це зображення завелике.",
+      bugFailed: "Звіт не надіслано. Спробуйте ще раз за мить або напишіть у #bugs в Discord.",
+      bugRate: "Ви вже надіслали кілька звітів. Спробуйте за годину."
     }
   }[lang];
 
@@ -487,7 +483,7 @@
   function userBubble(text) {
     var row = el("div", "help-row help-row-you");
     var box = el("div", "help-msg help-you");
-    box.appendChild(el("span", "visually-hidden", TEXT.you + (lang === "fr" ? " : " : ": ")));
+    box.appendChild(el("span", "visually-hidden", TEXT.you + ": "));
     box.appendChild(document.createTextNode(text));
     row.appendChild(box);
     log.appendChild(row);
@@ -498,7 +494,7 @@
     row.appendChild(avatar("msg"));
     var col = el("div", "help-col");
     var box = el("div", "help-msg help-them");
-    box.appendChild(el("span", "visually-hidden", TEXT.them + (lang === "fr" ? " : " : ": ")));
+    box.appendChild(el("span", "visually-hidden", TEXT.them + ": "));
     var body = el("div", "help-body");
     box.appendChild(body);
     col.appendChild(box);
@@ -575,7 +571,7 @@
     fetch("/api/support/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
-      body: JSON.stringify({ lang: lang, messages: history.slice(-10) })
+      body: JSON.stringify({ lang: "en", messages: history.slice(-10) })
     }).then(function (r) {
       var type = r.headers.get("Content-Type") || "";
       if (type.indexOf("text/event-stream") !== 0) {
@@ -699,7 +695,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
-        lang: lang, what: what, steps: bugSteps.value.trim(),
+        lang: "en", what: what, steps: bugSteps.value.trim(),
         contact: bugContact.value.trim(), page: location.pathname,
         agent: navigator.userAgent.slice(0, 200), image: shot, website: trap.value
       })

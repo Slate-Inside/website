@@ -5,7 +5,7 @@ const origin = process.env.SITE_URL || "http://127.0.0.1:3000";
 const routes = JSON.parse(await readFile(new URL("../src/content/legacy-routes.json", import.meta.url), "utf8"));
 const targets = new Set(["/robots.txt", "/sitemap.xml", "/assets/favicon.svg"]);
 
-for (const [path, lang, heading] of [["/", "fr", "SlateOS, pour retrouver vos habitudes sur Linux."], ["/en/", "en", "SlateOS brings your Windows habits to Linux."]]) {
+for (const [path, lang, heading] of [["/uk/", "uk", "SlateOS переносить ваші звички з Windows на Linux."], ["/en/", "en", "SlateOS brings your Windows habits to Linux."]]) {
   const response = await fetch(new URL(path, origin));
   assert.equal(response.status, 200, path);
   const html = await response.text();
@@ -14,10 +14,10 @@ for (const [path, lang, heading] of [["/", "fr", "SlateOS, pour retrouver vos ha
   const renderedHeading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g, "").trim();
   assert.equal(renderedHeading, heading);
   assert.ok(html.includes(`https://www.slateinside.com${path}`));
-  assert.ok(html.includes('hrefLang="fr"') && html.includes('hrefLang="en"'));
-  assert.ok(html.includes(`desktop-${lang}-1600.webp`), `Real desktop screenshot in the hero: ${path}`);
+  assert.ok(html.includes('hrefLang="uk"') && html.includes('hrefLang="en"'));
+  assert.ok(html.includes("desktop-en-1600.webp"), `Real desktop screenshot in the hero: ${path}`);
   assert.ok(html.includes('id="fit"'), `Honest "Is Slate for you?" section: ${path}`);
-  assert.ok(html.includes(`id="${lang === "fr" ? "avis" : "reviews"}"`), `Reviews section on the home page: ${path}`);
+  assert.ok(html.includes('id="reviews"'), `Reviews section on the home page: ${path}`);
   assert.ok(html.includes('href="#main"'));
   assert.ok(html.includes('href="https://www.slateinside.com/discord"'), `Discord link: ${path}`);
   assert.ok(html.includes('class="discord-card"'), `Discord card on the home page: ${path}`);
@@ -29,7 +29,7 @@ for (const [path, lang, heading] of [["/", "fr", "SlateOS, pour retrouver vos ha
   console.log(`PASS ${path}: language, metadata, navigation, desktop screenshot, fit and reviews sections and main heading`);
 }
 
-for (const docPath of ["/docs/", "/en/docs/", "/docs/installer/", "/en/docs/installing/", "/en/docs/gaming/", "/docs/jeux/", "/en/docs/for-developers/"]) {
+for (const docPath of ["/uk/docs/", "/en/docs/", "/uk/docs/installing/", "/en/docs/installing/", "/en/docs/gaming/", "/uk/docs/gaming/", "/en/docs/for-developers/"]) {
   const response = await fetch(new URL(docPath, origin));
   assert.equal(response.status, 200, docPath);
   const html = await response.text();
@@ -63,7 +63,7 @@ for (const target of targets) {
 }
 console.log(`PASS ${targets.size} homepage links and assets`);
 
-for (const [from, to] of [["/fr/", "/"], ["/fr/installer/?from=test", "/installer/?from=test"], ["/download/", "/en/download/"], ["/roadmap/", "/en/whats-new/"], ["/en/index.html", "/en/"], ["/bureau/index.html", "/bureau/"], ["/avis/", "/#avis"], ["/avis/index.html", "/#avis"], ["/en/reviews/", "/en/#reviews"], ["/en/reviews/?a=1", "/en/?a=1#reviews"]]) {
+for (const [from, to] of [["/fr/", "/en/"], ["/fr/installer/?from=test", "/en/install/?from=test"], ["/download/", "/en/download/"], ["/roadmap/", "/en/whats-new/"], ["/en/index.html", "/en/"], ["/bureau/", "/en/desktop/"], ["/avis/", "/en/#reviews"], ["/uk/reviews/", "/uk/#reviews"], ["/en/reviews/", "/en/#reviews"], ["/en/reviews/?a=1", "/en/?a=1#reviews"]]) {
   const response = await fetch(new URL(from, origin), { redirect: "manual" });
   assert.equal(response.status, 308, from);
   assert.equal(new URL(response.headers.get("location"), origin).href, new URL(to, origin).href, from);

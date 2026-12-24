@@ -116,12 +116,12 @@ export function partnersMetadata(locale: Locale): Metadata {
     icons: { icon: "/assets/favicon.svg" },
     alternates: {
       canonical: pageHref("partners", locale),
-      languages: { fr: pageHref("partners", "fr"), en: pageHref("partners", "en"), "x-default": pageHref("partners", "en") },
+      languages: { en: pageHref("partners", "en"), uk: pageHref("partners", "uk"), "x-default": pageHref("partners", "en") },
     },
     openGraph: {
       type: "website", siteName: "SlateOS", title: text.title,
       description: text.description, url: pageHref("partners", locale), locale: locales[locale].og,
-      images: [`/assets/shots/desktop-${locale}-1600.jpg`],
+      images: [`/assets/shots/desktop-en-1600.jpg`],
     },
     twitter: { card: "summary_large_image" },
   };

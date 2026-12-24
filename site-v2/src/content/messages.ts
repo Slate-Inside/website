@@ -66,6 +66,7 @@ export type Messages = {
     closeMenu: string;
     needHelp: string;
     communityLink: string;
+    communityHref: string;
   };
   community: {
     eyebrow: string;
@@ -110,191 +111,6 @@ export type Messages = {
     note: string;
     contact: string;
   };
-};
-
-const fr: Messages = {
-  title: "SlateOS : un bureau Linux avec vos habitudes Windows",
-  description:
-    "Un système Linux gratuit pour votre PC, avec un bureau familier, des mises à jour maîtrisées et une documentation complète.",
-  skip: "Aller au contenu",
-  home: "SlateOS, accueil",
-  nav: {
-    label: "Navigation principale",
-    download: "Télécharger",
-    docs: "Documentation",
-    whatsNew: "Nouveautés",
-    reviews: "Avis",
-    signIn: "Se connecter",
-    signUp: "Créer un compte",
-    signOut: "Se déconnecter",
-    team: "Équipe",
-    community: "Communauté",
-    status: "Statut",
-    search: "Rechercher",
-    searchPlaceholder: "Rechercher dans la documentation…",
-    searchEmpty: "Aucun résultat pour cette recherche.",
-    searchHint: "Tapez un mot-clé : installer, NVIDIA, Secure Boot, mises à jour, Windows…",
-    close: "Fermer",
-    lightTheme: "Passer au thème clair",
-    darkTheme: "Passer au thème sombre",
-    github: "Code source sur GitHub",
-    menu: "Menu",
-    language: "Choisir la langue",
-  },
-  download: "Télécharger Slate",
-  hero: {
-    title: ["SlateOS, pour retrouver", "vos habitudes sur Linux."],
-    body: "Un système Linux gratuit avec un menu Démarrer, une barre des tâches et un Explorateur que vous connaissez déjà, sans publicité, sans suivi et sans repartir de zéro.",
-    docsCta: "Documentation",
-    whatsNewCta: "Nouveautés",
-    note: "SlateOS 1.0, gratuit. Essayable depuis une clé USB sans toucher à Windows.",
-    shotAlt: "Capture réelle du bureau SlateOS 1.0 avec le menu Démarrer ouvert et la barre des tâches centrée.",
-    shotCaption: "Capture réelle du bureau SlateOS 1.0 : menu Démarrer, barre des tâches centrée et applications Slate.",
-  },
-  why: {
-    eyebrow: "Pourquoi SlateOS",
-    title: "Fait pour un usage quotidien, sans détour.",
-    items: [
-      {
-        title: "Un bureau familier",
-        body: "Menu Démarrer, barre des tâches, Explorateur de fichiers (Win + E) et Paramètres regroupés au même endroit, conçus comme des applications natives de Slate.",
-        link: "Premiers pas",
-        href: "/docs/premiers-pas/",
-      },
-      {
-        title: "Mises à jour maîtrisées",
-        body: "Les mises à jour courantes s'installent discrètement pendant que vous travaillez. Les redémarrages système n'ont lieu que lorsque vous le décidez.",
-        link: "Comment fonctionnent les mises à jour",
-        href: "/docs/mises-a-jour/",
-      },
-      {
-        title: "Applis Windows et jeux",
-        body: "Installez vos applications depuis le Slate Store, lancez les programmes Windows compatibles et jouez sur Steam avec le Mode Jeu et les pilotes graphiques prêts.",
-        link: "Programmes Windows et jeux",
-        href: "/docs/programmes-windows/",
-      },
-      {
-        title: "Code ouvert, sans pistage",
-        body: "Tous les paquets Slate sont publiés en source ouverte. Aucun compte imposé à l'installation, aucune publicité dans le bureau et aucune télémétrie personnelle.",
-        link: "Sécurité et confidentialité",
-        href: "/docs/securite/",
-      },
-    ],
-  },
-  fit: {
-    eyebrow: "En toute honnêteté",
-    title: "SlateOS est-il fait pour vous ?",
-    intro: "Avant d'effacer un disque, vérifiez si Slate correspond vraiment à vos programmes et à vos jeux.",
-    goodTitle: "Un bon choix si…",
-    good: [
-      "Vous quittez Windows et voulez garder vos réflexes (menu Démarrer, barre des tâches, raccourcis) sans tout réapprendre.",
-      "Vous jouez surtout à des jeux solo, coop ou compatibles Steam et voulez des pilotes prêts dès l'installation.",
-      "Vous avez un PC 64 bits, même un portable de 2009 avec un Core 2 Duo et 3 Go de RAM, et cherchez un système plus léger, sans publicité.",
-      "Vous appréciez une documentation claire et une vraie communauté francophone et anglophone en cas de souci.",
-    ],
-    elsewhereTitle: "Regardez ailleurs si…",
-    elsewhere: [
-      "Vous jouez chaque jour à des jeux multijoueurs dont l'anti-triche noyau bloque Linux (Valorant, League of Legends). Fortnite n'est pas pris en charge officiellement sous Linux : certains joueurs le font tourner, sans garantie.",
-      "Votre travail exige Adobe Creative Cloud ou une suite bureautique Windows native sans alternative acceptable.",
-      "Vous gérez un parc d'entreprise qui dépend d'Active Directory ou d'un contrat de support commercial.",
-      "Vous préférez assembler vous-même un système minimal ligne par ligne depuis un terminal.",
-    ],
-    docsLink: "Voir tout ce que Slate ne fait pas (encore)",
-  },
-  docsUi: {
-    title: "Documentation",
-    sidebarLabel: "Sections de la documentation",
-    filterPlaceholder: "Filtrer les pages…",
-    onThisPage: "Sur cette page",
-    previous: "Précédent",
-    next: "Suivant",
-    editPage: "Modifier cette page sur GitHub",
-    menuButton: "Sommaire",
-    closeMenu: "Fermer le sommaire",
-    needHelp: "Une question qui n'est pas ici ?",
-    communityLink: "Demander sur Slate Community",
-  },
-  community: {
-    eyebrow: "Participer",
-    title: "Rejoignez le projet SlateOS.",
-    body: "Posez vos questions sur Slate Community, signalez un problème, parcourez le code source ou aidez à traduire, tester et développer Slate.",
-    openCommunity: "Ouvrir Slate Community",
-    contribute: "Rejoindre l'équipe",
-    team: "Voir l'équipe",
-    source: "Code source sur GitHub",
-  },
-  partners: {
-    title: "Partenaires",
-    body: "Schedule, une communauté autour de la technologie, du développement et de la cybersécurité. Et bientôt SlateOS Security, l'édition cybersécurité de Slate.",
-    link: "Voir nos partenaires",
-    logoAlt: "Logo de SlateOS Security",
-  },
-  stats: {
-    downloads: "téléchargements",
-    pcs: "PC sous Slate",
-    note: "Téléchargements : les copies complètes de l'ISO servies par dl.slateinside.com depuis le 14 novembre 2026. PC : les adresses internet différentes qui ont cherché des mises à jour Slate depuis le 12 novembre 2026. Rien n'est collecté sur votre PC : on compte seulement les demandes que nos serveurs reçoivent déjà.",
-  },
-  discord: {
-    name: "Discord",
-    title: "Rejoignez la communauté sur Discord",
-    body: "Discutez avec l'équipe et les autres utilisateurs, demandez de l'aide et suivez les nouveautés en direct.",
-    join: "Rejoindre le serveur Discord",
-    members: "membres",
-    online: "en ligne",
-    newTab: "(s'ouvre dans un nouvel onglet)",
-    videos: "Slate en vidéo :",
-  },
-  start: {
-    eyebrow: "Passer à l'action",
-    title: "Essayer ou installer SlateOS",
-    body: "Téléchargez l'image 64 bits, vérifiez son empreinte SHA-256 et suivez le guide pas à pas. Vous pouvez aussi installer Slate à côté de Windows.",
-    guide: "Lire le guide d'installation",
-  },
-  footer: {
-    tagline: "Un bureau Linux gratuit pour votre PC.",
-    groups: [
-      {
-        title: "Documentation",
-        links: [
-          { page: "docs", label: "Vue d'ensemble" },
-          { page: "install", label: "Installation" },
-          { page: "windows", label: "Applications Windows" },
-          { page: "games", label: "Jeux" },
-          { page: "hardware", label: "Matériel compatible" },
-        ],
-      },
-      {
-        title: "SlateOS",
-        links: [
-          { page: "download", label: "Télécharger" },
-          { page: "desktop", label: "Le bureau" },
-          { page: "updates", label: "Mises à jour" },
-          { page: "security", label: "Sécurité et vie privée" },
-          { page: "questions", label: "Questions fréquentes" },
-        ],
-      },
-      {
-        title: "Le projet",
-        links: [
-          { page: "about", label: "À propos" },
-          { page: "community", label: "Communauté" },
-          { page: "partners", label: "Partenaires" },
-          { page: "team", label: "Équipe" },
-          { page: "reviews", label: "Avis" },
-          { page: "join", label: "Contribuer" },
-          { page: "whatsNew", label: "Nouveautés" },
-          { page: "releases", label: "Historique des versions" },
-        ],
-      },
-    ],
-    legal: [
-      { page: "privacy", label: "Confidentialité" },
-      { page: "legal", label: "Mentions légales" },
-      { page: "licenses", label: "Licences" },
-    ],
-    note: "Sans publicité ni suivi externe.",
-    contact: "Nous écrire",
-  },
 };
 
 const en: Messages = {
@@ -398,6 +214,7 @@ const en: Messages = {
     closeMenu: "Close docs menu",
     needHelp: "Still stuck on something?",
     communityLink: "Ask in Slate Community",
+    communityHref: "https://community.slateinside.com",
   },
   community: {
     eyebrow: "Get involved",
@@ -482,4 +299,190 @@ const en: Messages = {
   },
 };
 
-export const messages = { fr, en } satisfies Record<Locale, Messages>;
+const uk: Messages = {
+  title: "SlateOS: робочий стіл Linux зі звичним керуванням Windows",
+  description:
+    "Безкоштовна операційна система Linux для вашого ПК: знайомий робочий стіл, передбачувані оновлення та повна документація.",
+  skip: "Перейти до вмісту",
+  home: "SlateOS, головна",
+  nav: {
+    label: "Головна навігація",
+    download: "Завантажити",
+    docs: "Документація",
+    whatsNew: "Що нового",
+    reviews: "Відгуки",
+    signIn: "Увійти",
+    signUp: "Створити обліковий запис",
+    signOut: "Вийти",
+    team: "Команда",
+    community: "Спільнота",
+    status: "Стан",
+    search: "Пошук",
+    searchPlaceholder: "Пошук у документації…",
+    searchEmpty: "У документації нічого не знайдено.",
+    searchHint: "Спробуйте: встановлення, NVIDIA, Secure Boot, оновлення, Windows…",
+    close: "Закрити",
+    lightTheme: "Увімкнути світлу тему",
+    darkTheme: "Увімкнути темну тему",
+    github: "Вихідний код на GitHub",
+    menu: "Меню",
+    language: "Вибрати мову",
+  },
+  download: "Завантажити Slate",
+  hero: {
+    title: ["SlateOS переносить ваші", "звички з Windows на Linux."],
+    body: "Безкоштовний робочий стіл Linux із меню «Пуск», панеллю завдань і Файловим провідником там, де ви звикли їх бачити: без реклами, без обов'язкового облікового запису й без навчання з нуля.",
+    docsCta: "Документація",
+    whatsNewCta: "Що нового",
+    note: "SlateOS 1.0, безкоштовно. Можна встановити поруч із Windows.",
+    shotAlt: "Справжній знімок робочого столу SlateOS 1.0 з відкритим меню «Пуск» і панеллю завдань по центру.",
+    shotCaption: "Справжній знімок SlateOS 1.0: меню «Пуск», панель завдань по центру та власні програми Slate.",
+  },
+  why: {
+    eyebrow: "Чому SlateOS",
+    title: "Для щоденної роботи за ПК, без зайвого шуму.",
+    items: [
+      {
+        title: "Знайоме розташування",
+        body: "Меню «Пуск», панель завдань по центру, Файловий провідник (Win + E) і Параметри там, де їх очікують користувачі Windows, і все це власні програми Slate.",
+        link: "Перші кроки",
+        href: "/uk/docs/first-steps/",
+      },
+      {
+        title: "Оновлення під вашим контролем",
+        body: "Звичайні оновлення програм і безпеки встановлюються непомітно, поки ви працюєте. Система перезавантажується лише тоді, коли ви вибираєте «Оновити та перезавантажити».",
+        link: "Як працюють оновлення",
+        href: "/uk/docs/updates/",
+      },
+      {
+        title: "Програми Windows та ігри",
+        body: "Встановлюйте програми зі Slate Store, запускайте сумісні програми Windows (.exe) і грайте в ігри Steam: Ігровий режим і графічні драйвери готові одразу.",
+        link: "Документація про програми Windows та ігри",
+        href: "/uk/docs/windows-programs/",
+      },
+      {
+        title: "Відкритий код, без стеження",
+        body: "Усі пакети Slate доступні на GitHub. Під час встановлення не потрібен обліковий запис, у меню «Пуск» немає реклами, а особиста телеметрія не збирається.",
+        link: "Безпека та конфіденційність",
+        href: "/uk/docs/security/",
+      },
+    ],
+  },
+  fit: {
+    eyebrow: "Чесна перевірка",
+    title: "Чи підійде вам SlateOS?",
+    intro: "Перш ніж стирати диск, перевірте, чи справді Slate підходить для ваших програм та ігор.",
+    goodTitle: "Підійде, якщо…",
+    good: [
+      "Ви хочете піти з Windows і не вчити заново, де розташовані меню, папки та комбінації клавіш.",
+      "Ви граєте в одиночні, кооперативні або сумісні зі Steam ігри й хочете, щоб драйвери та Ігровий режим були готові одразу.",
+      "У вас 64-розрядний ПК, навіть ноутбук 2009 року з Core 2 Duo і 3 ГБ пам'яті, і ви хочете легший робочий стіл без реклами.",
+      "Ви цінуєте зрозумілу документацію та активну спільноту, коли потрібна допомога.",
+    ],
+    elsewhereTitle: "Краще пошукати інше, якщо…",
+    elsewhere: [
+      "Ви граєте в змагальні мережеві ігри, чий античит рівня ядра блокує Linux (Valorant, League of Legends). Fortnite офіційно не підтримує Linux: у деяких гравців вона запускається, але без гарантій.",
+      "Ваша щоденна робота залежить від Adobe Creative Cloud або класичних програм Office, і прийнятної заміни немає.",
+      "Ви керуєте корпоративним парком ПК, якому потрібні політики Active Directory або платна підтримка з гарантіями (SLA).",
+      "Вам більше до вподоби самостійно збирати мінімальну систему по частинах із порожнього термінала.",
+    ],
+    docsLink: "Усе, чого Slate (поки що) не вміє",
+  },
+  docsUi: {
+    title: "Документація",
+    sidebarLabel: "Розділи документації",
+    filterPlaceholder: "Фільтр сторінок…",
+    onThisPage: "На цій сторінці",
+    previous: "Назад",
+    next: "Далі",
+    editPage: "Редагувати цю сторінку на GitHub",
+    menuButton: "Зміст документації",
+    closeMenu: "Закрити зміст",
+    needHelp: "Не знайшли відповіді?",
+    communityLink: "Запитайте в Discord",
+    communityHref: "https://www.slateinside.com/discord",
+  },
+  community: {
+    eyebrow: "Долучайтеся",
+    title: "Допоможіть створювати SlateOS.",
+    body: "Просіть про допомогу в Discord, повідомляйте про помилки, переглядайте вихідний код або подайте заявку, щоб допомагати з розробкою, тестуванням, перекладом чи дизайном.",
+    openCommunity: "Відкрити сервер Discord",
+    contribute: "Приєднатися до команди",
+    team: "Познайомитися з командою",
+    source: "Вихідний код на GitHub",
+  },
+  partners: {
+    title: "Партнери",
+    body: "Schedule — спільнота про технології, розробку та кібербезпеку. А незабаром і SlateOS Security — видання Slate для кібербезпеки.",
+    link: "Наші партнери",
+    logoAlt: "Логотип SlateOS Security",
+  },
+  stats: {
+    downloads: "завантажень",
+    pcs: "ПК зі Slate",
+    note: "Завантаження: повні копії ISO, віддані сервером dl.slateinside.com з 14 листопада 2026 року. ПК: різні інтернет-адреси, які перевіряли оновлення Slate з 12 листопада 2026 року. З вашого ПК нічого не збирається: ми рахуємо лише запити, які наші сервери й так отримують.",
+  },
+  discord: {
+    name: "Discord",
+    title: "Приєднуйтеся до спільноти в Discord",
+    body: "Спілкуйтеся з командою та іншими користувачами, просіть про допомогу й стежте за новинами наживо.",
+    join: "Приєднатися до сервера Discord",
+    members: "учасників",
+    online: "у мережі",
+    newTab: "(відкривається в новій вкладці)",
+    videos: "Slate на відео:",
+  },
+  start: {
+    eyebrow: "Готові спробувати",
+    title: "Завантажте SlateOS",
+    body: "Завантажте 64-розрядний образ ISO, перевірте його контрольну суму SHA-256 і дотримуйтеся покрокового посібника зі встановлення. Slate можна встановити поруч із Windows і вибирати систему під час запуску.",
+    guide: "Читати посібник зі встановлення",
+  },
+  footer: {
+    tagline: "Безкоштовний робочий стіл Linux для вашого ПК.",
+    groups: [
+      {
+        title: "Документація",
+        links: [
+          { page: "docs", label: "Огляд" },
+          { page: "install", label: "Встановлення" },
+          { page: "windows", label: "Програми Windows" },
+          { page: "games", label: "Ігри" },
+          { page: "hardware", label: "Сумісне обладнання" },
+        ],
+      },
+      {
+        title: "SlateOS",
+        links: [
+          { page: "download", label: "Завантажити" },
+          { page: "desktop", label: "Робочий стіл" },
+          { page: "updates", label: "Оновлення" },
+          { page: "security", label: "Безпека та конфіденційність" },
+          { page: "questions", label: "Поширені запитання" },
+        ],
+      },
+      {
+        title: "Проєкт",
+        links: [
+          { page: "about", label: "Про Slate" },
+          { page: "community", label: "Спільнота" },
+          { page: "partners", label: "Партнери" },
+          { page: "team", label: "Команда" },
+          { page: "reviews", label: "Відгуки" },
+          { page: "join", label: "Долучитися" },
+          { page: "whatsNew", label: "Що нового" },
+          { page: "releases", label: "Історія версій" },
+        ],
+      },
+    ],
+    legal: [
+      { page: "privacy", label: "Конфіденційність (англ.)" },
+      { page: "legal", label: "Правова інформація (англ.)" },
+      { page: "licenses", label: "Ліцензії" },
+    ],
+    note: "Без реклами та стороннього стеження.",
+    contact: "Написати нам",
+  },
+};
+
+export const messages = { en, uk } satisfies Record<Locale, Messages>;

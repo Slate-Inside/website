@@ -1,21 +1,5 @@
 [
   {
-    "source": "/a-propos/",
-    "destination": "/legacy/a-propos/index.html"
-  },
-  {
-    "source": "/bureau/",
-    "destination": "/legacy/bureau/index.html"
-  },
-  {
-    "source": "/code-source/",
-    "destination": "/legacy/code-source/index.html"
-  },
-  {
-    "source": "/communaute/",
-    "destination": "/legacy/communaute/index.html"
-  },
-  {
     "source": "/conditions-beta/",
     "destination": "/legacy/conditions-beta/index.html"
   },
@@ -26,10 +10,6 @@
   {
     "source": "/confidentialite/",
     "destination": "/legacy/confidentialite/index.html"
-  },
-  {
-    "source": "/deux-bureaux/",
-    "destination": "/legacy/deux-bureaux/index.html"
   },
   {
     "source": "/en/about/",
@@ -160,99 +140,119 @@
     "destination": "/legacy/en/windows-programs/index.html"
   },
   {
-    "source": "/insider/",
-    "destination": "/legacy/insider/index.html"
-  },
-  {
-    "source": "/installer/",
-    "destination": "/legacy/installer/index.html"
-  },
-  {
-    "source": "/jeux/",
-    "destination": "/legacy/jeux/index.html"
-  },
-  {
-    "source": "/licences/",
-    "destination": "/legacy/licences/index.html"
-  },
-  {
-    "source": "/materiel/",
-    "destination": "/legacy/materiel/index.html"
-  },
-  {
     "source": "/mentions-legales/",
     "destination": "/legacy/mentions-legales/index.html"
-  },
-  {
-    "source": "/mises-a-jour/",
-    "destination": "/legacy/mises-a-jour/index.html"
-  },
-  {
-    "source": "/nouveautes/",
-    "destination": "/legacy/nouveautes/index.html"
-  },
-  {
-    "source": "/programmes-windows/",
-    "destination": "/legacy/programmes-windows/index.html"
-  },
-  {
-    "source": "/questions/",
-    "destination": "/legacy/questions/index.html"
-  },
-  {
-    "source": "/regles/",
-    "destination": "/legacy/regles/index.html"
-  },
-  {
-    "source": "/rejoindre/",
-    "destination": "/legacy/rejoindre/index.html"
-  },
-  {
-    "source": "/rejoindre/beta-dev/",
-    "destination": "/legacy/rejoindre/beta-dev/index.html"
-  },
-  {
-    "source": "/rejoindre/beta-privee/",
-    "destination": "/legacy/rejoindre/beta-privee/index.html"
-  },
-  {
-    "source": "/rejoindre/beta-publique/",
-    "destination": "/legacy/rejoindre/beta-publique/index.html"
-  },
-  {
-    "source": "/rejoindre/design-et-autres/",
-    "destination": "/legacy/rejoindre/design-et-autres/index.html"
-  },
-  {
-    "source": "/rejoindre/developpement/",
-    "destination": "/legacy/rejoindre/developpement/index.html"
-  },
-  {
-    "source": "/rejoindre/moderation/",
-    "destination": "/legacy/rejoindre/moderation/index.html"
-  },
-  {
-    "source": "/rejoindre/traduction/",
-    "destination": "/legacy/rejoindre/traduction/index.html"
-  },
-  {
-    "source": "/securite/",
-    "destination": "/legacy/securite/index.html"
-  },
-  {
-    "source": "/telecharger/",
-    "destination": "/legacy/telecharger/index.html"
   },
   {
     "source": "/temoins/",
     "destination": "/legacy/temoins/index.html"
   },
   {
-    "source": "/versions/",
-    "destination": "/legacy/versions/index.html"
+    "source": "/uk/about/",
+    "destination": "/legacy/uk/about/index.html"
   },
   {
-    "source": "/vieux-pc/",
-    "destination": "/legacy/vieux-pc/index.html"
+    "source": "/uk/community/",
+    "destination": "/legacy/uk/community/index.html"
+  },
+  {
+    "source": "/uk/desktop/",
+    "destination": "/legacy/uk/desktop/index.html"
+  },
+  {
+    "source": "/uk/download/",
+    "destination": "/legacy/uk/download/index.html"
+  },
+  {
+    "source": "/uk/games/",
+    "destination": "/legacy/uk/games/index.html"
+  },
+  {
+    "source": "/uk/hardware/",
+    "destination": "/legacy/uk/hardware/index.html"
+  },
+  {
+    "source": "/uk/insider/",
+    "destination": "/legacy/uk/insider/index.html"
+  },
+  {
+    "source": "/uk/install/",
+    "destination": "/legacy/uk/install/index.html"
+  },
+  {
+    "source": "/uk/join/",
+    "destination": "/legacy/uk/join/index.html"
+  },
+  {
+    "source": "/uk/join/beta-dev/",
+    "destination": "/legacy/uk/join/beta-dev/index.html"
+  },
+  {
+    "source": "/uk/join/beta/",
+    "destination": "/legacy/uk/join/beta/index.html"
+  },
+  {
+    "source": "/uk/join/design-and-more/",
+    "destination": "/legacy/uk/join/design-and-more/index.html"
+  },
+  {
+    "source": "/uk/join/developer/",
+    "destination": "/legacy/uk/join/developer/index.html"
+  },
+  {
+    "source": "/uk/join/moderator/",
+    "destination": "/legacy/uk/join/moderator/index.html"
+  },
+  {
+    "source": "/uk/join/public-beta/",
+    "destination": "/legacy/uk/join/public-beta/index.html"
+  },
+  {
+    "source": "/uk/join/translator/",
+    "destination": "/legacy/uk/join/translator/index.html"
+  },
+  {
+    "source": "/uk/licenses/",
+    "destination": "/legacy/uk/licenses/index.html"
+  },
+  {
+    "source": "/uk/old-pcs/",
+    "destination": "/legacy/uk/old-pcs/index.html"
+  },
+  {
+    "source": "/uk/questions/",
+    "destination": "/legacy/uk/questions/index.html"
+  },
+  {
+    "source": "/uk/releases/",
+    "destination": "/legacy/uk/releases/index.html"
+  },
+  {
+    "source": "/uk/rules/",
+    "destination": "/legacy/uk/rules/index.html"
+  },
+  {
+    "source": "/uk/security/",
+    "destination": "/legacy/uk/security/index.html"
+  },
+  {
+    "source": "/uk/source/",
+    "destination": "/legacy/uk/source/index.html"
+  },
+  {
+    "source": "/uk/two-desktops/",
+    "destination": "/legacy/uk/two-desktops/index.html"
+  },
+  {
+    "source": "/uk/updates/",
+    "destination": "/legacy/uk/updates/index.html"
+  },
+  {
+    "source": "/uk/whats-new/",
+    "destination": "/legacy/uk/whats-new/index.html"
+  },
+  {
+    "source": "/uk/windows-programs/",
+    "destination": "/legacy/uk/windows-programs/index.html"
   }
 ]

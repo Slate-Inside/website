@@ -72,7 +72,7 @@ def home_faq(lang):
     """The questions a visitor reads: the home page FAQ of the coming-soon
     site, the Questions page of the V1 site."""
     live, V = v1()
-    rel = (V.PAGES["questions"]["path"][lang].strip("/") if live else lang)
+    rel = (lang + "/questions" if live else lang)
     with open(os.path.join(SITE, rel, "index.html"), encoding="utf-8") as f:
         text = f.read()
     if live:
@@ -82,7 +82,7 @@ def home_faq(lang):
 
 class FactsTests(unittest.TestCase):
     def test_every_site_link_is_a_page_that_exists(self):
-        paths = PATH.findall(facts())
+        paths = [p for p in PATH.findall(facts()) if p != "/uk/"]  # named as the prefix
         self.assertGreater(len(paths), 10)
         for path in paths:
             with self.subTest(path=path):
@@ -92,11 +92,13 @@ class FactsTests(unittest.TestCase):
     def test_every_page_of_the_site_is_listed(self):
         # the facts say "never give any other link": a page left out of the
         # list is a page the assistants refuse to name
+        # a Ukrainian page has the English address under /uk/: the facts say so once
+        self.assertIn("with /uk/ in place of /en/ in the address", facts())
         listed = set(PATH.findall(facts()))
         for name in glob.glob(os.path.join(SITE, "*", "**", "index.html"), recursive=True):
             rel = "/" + os.path.relpath(os.path.dirname(name), SITE) + "/"
             with self.subTest(page=rel):
-                self.assertIn(rel, listed)
+                self.assertIn(re.sub("^/uk/", "/en/", rel), listed)
 
     def test_no_forbidden_word(self):
         self.assertIsNone(FORBIDDEN.search(facts()))
@@ -122,7 +124,7 @@ class FactsTests(unittest.TestCase):
             ram = V.MEASURES["ram"]["value"]
             self.assertIn("about " + ram["en"], text)
             self.assertIn(ram["en"], home_faq("en"))
-            self.assertIn(ram["fr"], home_faq("fr"))
+            self.assertIn(ram["fr"].replace("Mo", "МБ"), home_faq("uk"))
             return
         self.assertIn("about 850 MB", text)
         self.assertIn("about 850 MB", home_faq("en"))

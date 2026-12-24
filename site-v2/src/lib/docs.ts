@@ -49,11 +49,7 @@ export function getDocs(locale: Locale): DocPage[] {
 }
 
 export function getDocHref(locale: Locale, slug: string): string {
-  const isOverview = (locale === "en" && slug === "overview") || (locale === "fr" && slug === "apercu");
-  if (isOverview) {
-    return locale === "en" ? "/en/docs/" : "/docs/";
-  }
-  return locale === "en" ? `/en/docs/${slug}/` : `/docs/${slug}/`;
+  return slug === "overview" ? `/${locale}/docs/` : `/${locale}/docs/${slug}/`;
 }
 
 export function getDocBySlug(locale: Locale, slug?: string): DocPage | undefined {
@@ -75,15 +71,15 @@ export function getDocNeighbors(locale: Locale, slug: string): { prev?: DocPage;
 }
 
 export function getDocTwinHref(locale: Locale, pathname: string): string | undefined {
-  const other: Locale = locale === "fr" ? "en" : "fr";
-  const prefix = locale === "fr" ? "/docs/" : "/en/docs/";
+  const other: Locale = locale === "uk" ? "en" : "uk";
+  const prefix = `/${locale}/docs/`;
   if (!pathname.startsWith(prefix)) return undefined;
   const rest = pathname.slice(prefix.length).replace(/\/+$/, "");
   if (!rest) {
-    return other === "en" ? "/en/docs/" : "/docs/";
+    return `/${other}/docs/`;
   }
   const page = getDocBySlug(locale, rest);
-  if (!page) return other === "en" ? "/en/docs/" : "/docs/";
+  if (!page) return `/${other}/docs/`;
   return getDocHref(other, page.twinSlug);
 }
 

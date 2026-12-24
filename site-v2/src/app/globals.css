@@ -1281,10 +1281,10 @@ kbd { display: inline-block; padding: .15rem .5rem; border: 1px solid #c5c5c6; b
   .search-trigger-text { display: none; }
 }
 @media (min-width: 1181px) and (max-width: 1599px) {
-  :lang(fr) .header-actions .account-slot .account-cta { display: none; }
+  :lang(uk) .header-actions .account-slot .account-cta { display: none; }
 }
 
-/* Partners: home band and the /partenaires/ page */
+/* Partners: home band and the partners page */
 .partner-logo { flex: none; border-radius: 22%; }
 .partners-section { padding-block: 4.5rem 0; }
 .partners-band {

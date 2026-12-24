@@ -9,12 +9,13 @@ from an advertisement."""
 
 import datetime
 import hashlib
+import json
 import os
 import re
 import sys
 import unittest
 
-from test_site import WELCOMEQ, builder, parse
+from test_site import LEGAL_KEYS, SITE_V2_KEYS, WELCOMEQ, builder, other_lang, parse
 
 sys.dont_write_bytecode = True
 
@@ -44,7 +45,7 @@ def forbidden(text):
     text = ALLOWED.sub("", text)
     return [m.group(0) for m in NAMES.finditer(text)] + [m.group(0) for m in CAPS.finditer(text)]
 # the two forms the law and the trademarks ask for, and nothing else
-ALLOWED = re.compile(r"\b(?:based on|basé sur) Ubuntu 26\.04 LTS\b|"
+ALLOWED = re.compile(r"\b(?:based on|basé sur|В основі SlateOS —) Ubuntu 26\.04 LTS\b|торговельна марка Microsoft Corporation|"
                      r"marque de Microsoft Corporation|trademark of Microsoft Corporation|"
                      r"KDE Plasma \(standard\)")
 # words from an advertisement, not from someone who made the thing
@@ -65,19 +66,27 @@ def rel_of(path):
     return path.lstrip("/") + "index.html"
 
 
-PAIRS = [(rel_of(p["path"]["fr"]), rel_of(p["path"]["en"])) for p in V.PAGES.values()]
-PAGES = [r for pair in PAIRS for r in pair] + ["404.html"]
-DOWNLOAD = {rel_of(V.PAGES["download"]["path"][l]) for l in ("fr", "en")}
-HELD = ("/telecharger/", "/en/download/")
+# Ukrainian and English, French and English for the legal documents. The home and
+# team pages are drawn by site-v2 in Ukrainian: site/ has their English file only.
+PAIRS = [(rel_of(p["path"][other_lang(k)]), rel_of(p["path"]["en"]))
+         for k, p in V.PAGES.items() if k not in SITE_V2_KEYS]
+PAGES = ([r for pair in PAIRS for r in pair]
+         + [rel_of(V.PAGES[k]["path"]["en"]) for k in SITE_V2_KEYS] + ["404.html"])
+DOWNLOAD = {rel_of(V.PAGES["download"]["path"][l]) for l in ("uk", "en")}
+IN_SITE_V2 = {V.PAGES[k]["path"]["uk"] for k in SITE_V2_KEYS}
+with open(os.path.join(REPO, "site-v2", "src", "content", "old-french-routes.json"),
+          encoding="utf-8") as _f:
+    OLD_FRENCH = json.load(_f)
+HELD = ("/uk/download/", "/en/download/")
 # the source page links to every copy of the code
-SOURCE = {rel_of(V.PAGES["source"]["path"][l]) for l in ("fr", "en")}
+SOURCE = {rel_of(V.PAGES["source"]["path"][l]) for l in ("uk", "en")}
 SOURCE_HOSTS = ("https://github.com/Slate-Inside/", "https://codeberg.org/Slate-Inside/",
                 "https://gitlab.com/slate-inside/", "https://dl.slateinside.com/git/",
                 "https://github.com/Slate-Inside/")
-COMMUNITY = {rel_of(V.PAGES["community"]["path"][l]) for l in ("fr", "en")}
+COMMUNITY = {rel_of(V.PAGES["community"]["path"][l]) for l in ("uk", "en")}
 # the licenses must name the parts they license (and the trademark notice);
 # tests/test_site.py checks these pages with the live site's rule
-LICENSES = {rel_of(V.PAGES["licenses"]["path"][l]) for l in ("fr", "en")}
+LICENSES = {rel_of(V.PAGES["licenses"]["path"][l]) for l in ("uk", "en")}
 
 
 def metadata(rel):
@@ -154,6 +163,9 @@ class V1Tests(unittest.TestCase):
                 path = os.path.join(ROOT, target.lstrip("/"))
                 if target.endswith("/"):
                     path = os.path.join(path, "index.html")
+                # drawn by site-v2, or a French address that leads to the English page
+                if target in IN_SITE_V2 or target in OLD_FRENCH:
+                    continue
                 with self.subTest(page=rel, link=value):
                     self.assertTrue(os.path.isfile(path), path)
 
@@ -206,12 +218,14 @@ class V1Tests(unittest.TestCase):
             a, b = parse(read(fr)), parse(read(en))
             with self.subTest(page=fr):
                 self.assertEqual([t for t, _ in a.tags], [t for t, _ in b.tags])
-                self.assertIn('<html lang="fr">', read(fr))
+                self.assertIn('<html lang="%s">' % ("uk" if fr.startswith("uk/") else "fr"), read(fr))
                 self.assertIn('<html lang="en">', read(en))
 
     def test_the_language_script_knows_every_page(self):
+        # it only runs on the French legal documents: / picks between the others
         js = read("assets/lang.js")
-        for fr, en in PAIRS:
+        for fr, en in ((rel_of(V.PAGES[k]["path"]["fr"]), rel_of(V.PAGES[k]["path"]["en"]))
+                       for k in LEGAL_KEYS):
             with self.subTest(page=fr):
                 self.assertIn(f'"/{fr[:-len("index.html")]}": "/{en[:-len("index.html")]}"', js)
 
@@ -250,7 +264,7 @@ class V1Tests(unittest.TestCase):
             text = read(rel)
             for table in re.findall(r'<table class="measures">.*?</div>', text, re.S):
                 with self.subTest(page=rel):
-                    self.assertRegex(table, r"(Mesuré le|Measured on) .*\d{4}")
+                    self.assertRegex(table, r"(Виміряно|Measured on) .*\d{4}")
 
     def test_the_free_space_figure_is_the_installers(self):
         if not os.path.exists(WELCOMEQ):
@@ -258,7 +272,7 @@ class V1Tests(unittest.TestCase):
         with open(WELCOMEQ, encoding="utf-8") as f:
             gb = re.search(r"^\s*requiredStorage:\s*([0-9.]+)\s*$", f.read(), re.M).group(1)
         self.assertEqual(V.FREE_GB, int(float(gb)))
-        for lang, unit in (("fr", "Go"), ("en", "GB")):
+        for lang, unit in (("uk", "ГБ"), ("en", "GB")):
             page = read(rel_of(V.PAGES["hardware"]["path"][lang]))
             self.assertIn(f"{V.FREE_GB} {unit}", page.replace(" ", " "))
 
@@ -378,11 +392,11 @@ class LaunchTests(unittest.TestCase):
 
     def test_the_new_pages_exist_in_both_languages_and_are_linked(self):
         for key in ("v1", "games", "desktops", "oldpcs"):
-            for lang in ("fr", "en"):
+            for lang in ("uk", "en"):
                 with self.subTest(page=key, lang=lang):
                     self.assertTrue(os.path.isfile(os.path.join(ROOT, rel_of(
                         V.PAGES[key]["path"][lang]))))
-                    home = read(rel_of(V.PAGES["home"]["path"][lang]))
+                    home = read(rel_of(V.PAGES["about"]["path"][lang]))
                     self.assertIn(f'href="{V.PAGES[key]["path"][lang]}"', home)
 
     def test_every_page_is_on_www(self):
@@ -400,12 +414,13 @@ class LaunchTests(unittest.TestCase):
         sm, xh = "{http://www.sitemaps.org/schemas/sitemap/0.9}", "{http://www.w3.org/1999/xhtml}"
         root = ET.fromstring(read("sitemap.xml"))
         locs = {u.find(sm + "loc").text for u in root}
-        want = {B.URL + p["path"][l] for p in V.PAGES.values() for l in ("fr", "en")}
+        want = {B.URL + p["path"][l] for k, p in V.PAGES.items() for l in (other_lang(k), "en")}
         self.assertEqual(locs, want)
         for u in root:
             alt = {a.get("hreflang"): a.get("href") for a in u.findall(xh + "link")}
-            self.assertEqual(set(alt), {"fr", "en", "x-default"})
-            self.assertIn(u.find(sm + "loc").text, (alt["fr"], alt["en"]))
+            other = "fr" if "fr" in alt else "uk"
+            self.assertEqual(set(alt), {other, "en", "x-default"})
+            self.assertIn(u.find(sm + "loc").text, (alt[other], alt["en"]))
 
     def test_robots_and_indexnow(self):
         self.assertIn(f"Sitemap: {B.URL}/sitemap.xml", read("robots.txt"))
@@ -428,7 +443,7 @@ class LaunchTests(unittest.TestCase):
                 self.assertEqual(data["@context"], "https://schema.org")
                 self.assertNotIn("https://slateinside.com", blocks[0])
         home = json.loads(re.search(r'ld\+json">\n(.*?)\n</script>',
-                                    read("index.html"), re.S).group(1))
+                                    read("en/index.html"), re.S).group(1))
         app = [x for x in home["@graph"] if x["@type"] == "SoftwareApplication"][0]
         self.assertTrue(app["isAccessibleForFree"])
         if self.download.is_pending():
@@ -438,7 +453,7 @@ class LaunchTests(unittest.TestCase):
         if not self.download.is_pending():
             self.skipTest("the image is published")
         beta = B.release_info()
-        for lang in ("fr", "en"):
+        for lang in ("uk", "en"):
             text = read(rel_of(V.PAGES["download"]["path"][lang]))
             with self.subTest(lang=lang):
                 self.assertNotIn(beta["sha256"], text)
@@ -464,23 +479,23 @@ class LaunchTests(unittest.TestCase):
     def test_the_pages_say_what_was_not_seen(self):
         # a page about hardware or games that proves nothing says so
         for key in ("v1", "games", "desktops", "oldpcs"):
-            for lang in ("fr", "en"):
+            for lang in ("uk", "en"):
                 text = read(rel_of(V.PAGES[key]["path"][lang]))
                 with self.subTest(page=key, lang=lang):
                     self.assertIn('<aside class="limits"', text)
 
     def test_the_download_page_says_1_0_starts_in_uefi_and_bios(self):
         # 1.0 starts in UEFI and in the older BIOS mode, MBR disks too
-        for lang, words in (("fr", ("UEFI", "BIOS", "MBR")), ("en", ("UEFI", "BIOS", "MBR"))):
+        for lang, words in (("uk", ("UEFI", "BIOS", "MBR")), ("en", ("UEFI", "BIOS", "MBR"))):
             text = read(rel_of(V.PAGES["download"]["path"][lang]))
             with self.subTest(lang=lang):
                 for w in words:
                     self.assertIn(w, text)
-                self.assertNotRegex(text, r"(being tried|en cours d'essai)")
-                self.assertIn("BIOS", self.download.V1_TEXT[lang]["kind"])
+                self.assertNotRegex(text, r"(being tried|ще перевіря)")
+                self.assertIn("BIOS", self.download.V1_TEXT["en"]["kind"])
 
     def test_the_games_page_does_not_promise_an_anti_cheat(self):
-        for lang, ask in (("fr", "n'est pas arrivée"), ("en", "hasn't come")):
+        for lang, ask in (("uk", "відповіді ще немає"), ("en", "hasn't come")):
             text = " ".join(parse(read(rel_of(V.PAGES["games"]["path"][lang]))).text)
             text = text.replace("\u00a0", " ").replace("\u2019", "'")
             with self.subTest(lang=lang):
@@ -501,7 +516,7 @@ class PeopleAndLegalTests(unittest.TestCase):
 
     def role_pages(self):
         for role, r in self.J.ROLES.items():
-            for lang in ("fr", "en"):
+            for lang in ("uk", "en"):
                 yield role, lang, rel_of(V.PAGES[r["page"]]["path"][lang])
 
     def test_the_site_and_the_backend_have_the_same_roles(self):
@@ -510,7 +525,7 @@ class PeopleAndLegalTests(unittest.TestCase):
     def test_each_role_page_says_you_can_apply_for_several_roles(self):
         for role, lang, rel in self.role_pages():
             with self.subTest(page=rel):
-                self.assertIn("plusieurs rôles" if lang == "fr" else "several roles", visible(rel))
+                self.assertIn("кілька ролей" if lang == "uk" else "several roles", visible(rel))
 
     def test_each_role_page_has_a_form_the_backend_accepts(self):
         for role, lang, rel in self.role_pages():
@@ -522,7 +537,7 @@ class PeopleAndLegalTests(unittest.TestCase):
                 self.assertEqual((forms[0]["action"], forms[0]["method"]), ("/api/join", "post"))
                 hidden = {a["name"]: a["value"] for t, a in tags
                           if t == "input" and a.get("type") == "hidden"}
-                self.assertEqual(hidden, {"role": role, "lang": lang})
+                self.assertEqual(hidden, {"role": role, "lang": "en"})
                 names = {a.get("name") for t, a in tags if t in ("input", "textarea")}
                 self.assertTrue({"email", "discord", "languages", "skills", "why", "consent", "verify_consent",
                                  "website"} <= names, names)
@@ -532,8 +547,8 @@ class PeopleAndLegalTests(unittest.TestCase):
                 fors = {a.get("for") for t, a in tags if t == "label"}
                 self.assertTrue(ids <= fors, ids - fors)
                 # the consent box points at the part of the privacy page it is about
-                self.assertIn(V.PAGES["privacy"]["path"][lang] + "#applications", text)
-                self.assertIn('id="applications"', read(rel_of(V.PAGES["privacy"]["path"][lang])))
+                self.assertIn(V.PAGES["privacy"]["path"]["en"] + "#applications", text)
+                self.assertIn('id="applications"', read(rel_of(V.PAGES["privacy"]["path"]["en"])))
                 self.assertIn("/assets/v1.js", text)
 
     def test_the_backend_accepts_what_a_filled_form_sends(self):
@@ -553,7 +568,7 @@ class PeopleAndLegalTests(unittest.TestCase):
                 self.assertEqual(self.apps.validate(fields)["role"], role)
 
     def test_the_join_page_links_every_role(self):
-        for lang in ("fr", "en"):
+        for lang in ("uk", "en"):
             text = read(rel_of(V.PAGES["join"]["path"][lang]))
             for r in self.J.ROLES.values():
                 with self.subTest(lang=lang, role=r["page"]):
@@ -562,13 +577,13 @@ class PeopleAndLegalTests(unittest.TestCase):
     def test_every_page_leads_to_the_community_and_the_legal_pages(self):
         for rel in PAGES:
             text = read(rel)
-            lang = "en" if '<html lang="en">' in text else "fr"
+            lang = re.search(r'<html lang="(\w+)">', text).group(1)
             for key in ("community", "join", "rules", "privacy", "terms", "betaterms"):
                 with self.subTest(page=rel, key=key):
                     self.assertIn(f'href="{V.PAGES[key]["path"][lang]}"', text)
 
     def test_the_community_page_reads_our_server_only(self):
-        for lang in ("fr", "en"):
+        for lang in ("uk", "en"):
             text = read(rel_of(V.PAGES["community"]["path"][lang]))
             with self.subTest(lang=lang):
                 self.assertIn("data-community", text)

@@ -3,7 +3,7 @@
 // the #part and ?query. Search engines follow the canonical link and the
 // meta refresh. Also keeps /legacy/ (the raw copies the pages are built
 // from) out of search results.
-import { mkdir, readFile, writeFile, access } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -12,18 +12,23 @@ const out = path.join(root, "out");
 const SITE = "https://www.slateinside.com";
 const routes = JSON.parse(await readFile(path.join(root, "src/content/legacy-routes.json"), "utf8"));
 
+// French was replaced by Ukrainian on December 24, 2026: its old addresses go to
+// the English page. The legal documents are still there in French.
+const oldFrench = JSON.parse(await readFile(path.join(root, "src/content/old-french-routes.json"), "utf8"));
+
 const moves = [
-  ["/fr/", "/"],
+  ["/fr/", "/en/"],
   ["/download/", "/en/download/"],
   ["/roadmap/", "/en/whats-new/"],
-  ["/avis/", "/#avis"],
+  ["/uk/reviews/", "/uk/#reviews"],
   ["/en/reviews/", "/en/#reviews"],
   // slateinside.com/discord: the one Discord address the site and the system use
   ["/discord/", "https://discord.gg/adxWFNK3PQ"],
 ];
-// the coming-soon site had French under /fr/; it is at the root now
+for (const [from, to] of Object.entries(oldFrench)) moves.push([from, to], [`/fr${from}`, to]);
+// the coming-soon site had French under /fr/
 for (const { source } of routes) {
-  if (!source.startsWith("/en/")) moves.push([`/fr${source}`, source]);
+  if (!/^\/(en|uk)\//.test(source)) moves.push([`/fr${source}`, source]);
 }
 
 function page(target) {
@@ -38,6 +43,9 @@ function page(target) {
 </head><body><a href="${href}">${/^https?:/.test(target) ? href : SITE + href}</a></body></html>
 `;
 }
+
+// slateinside.com/ itself picks Ukrainian or English (tools/site_uk.py, chooser())
+await cp(path.join(root, "public/legacy/index.html"), path.join(out, "index.html"));
 
 let written = 0;
 for (const [from, to] of moves) {

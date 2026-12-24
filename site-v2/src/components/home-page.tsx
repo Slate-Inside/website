@@ -34,8 +34,8 @@ const features = [
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = messages[locale];
-  const notInSlateHref = locale === "en" ? "/en/docs/not-in-slate/" : "/docs/pas-dans-slate/";
-  const installDocHref = locale === "en" ? "/en/docs/installing/" : "/docs/installer/";
+  const notInSlateHref = `/${locale}/docs/not-in-slate/`;
+  const installDocHref = `/${locale}/docs/installing/`;
 
   return (
     <main id="main" className="home-page" tabIndex={-1}>
@@ -81,7 +81,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             <Image
               className="desktop-image"
-              src={`/assets/shots/desktop-${locale}-1600.webp`}
+              src={`/assets/shots/desktop-en-1600.webp`}
               alt={t.hero.shotAlt}
               width={1600}
               height={1000}
@@ -117,7 +117,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 {screenshot && (
                   <div className="why-shot">
                     <Image
-                      src={`/assets/shots/${screenshot}-${locale}-800.webp`}
+                      src={`/assets/shots/${screenshot}-en-800.webp`}
                       alt=""
                       width={800}
                       height={500}
@@ -178,7 +178,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="community-copy">
             <p>{t.community.body}</p>
             <div className="community-actions">
-              <ButtonLink href={externalLinks.community}>
+              <ButtonLink href={t.docsUi.communityHref}>
                 <MessageSquare size={17} aria-hidden="true" />
                 {t.community.openCommunity}
               </ButtonLink>

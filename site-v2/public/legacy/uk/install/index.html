@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Встановлення Slate крок за кроком · SlateOS</title>
+<meta name="description" content="Створення USB-флешки, установник крок за кроком, збереження Windows поруч і чого установник не робить.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#131414">
+<link rel="canonical" href="https://www.slateinside.com/uk/install/">
+<link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/install/">
+<link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/install/">
+<link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/install/">
+<link rel="icon" href="/assets/favicon.svg?v=441cc0089f" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=292018b45c">
+<link rel="stylesheet" href="/assets/v1.css?v=65e9e3b21e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SlateOS">
+<meta property="og:title" content="Встановлення Slate крок за кроком · SlateOS">
+<meta property="og:description" content="Створення USB-флешки, установник крок за кроком, збереження Windows поруч і чого установник не робить.">
+<meta property="og:url" content="https://www.slateinside.com/uk/install/">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:image" content="https://www.slateinside.com/assets/shots/desktop-en-1600.jpg?v=180e3fd61b">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/lang.js?v=e5c4fae226"></script>
+<script src="/assets/app.js?v=d4123810ce" defer></script>
+<script src="/assets/support.js?v=46bae309b9" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Головна",
+   "item": "https://www.slateinside.com/uk/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Встановлення",
+   "item": "https://www.slateinside.com/uk/install/"
+  }
+ ]
+}
+</script>
+</head>
+<body class="v1 page-install">
+<a class="skip-link" href="#main">Перейти до вмісту</a>
+<header class="topbar">
+<div class="topbar-in">
+<a class="brand" href="/uk/" aria-label="SlateOS, головна">
+<img src="/assets/slate-mark.svg?v=4da2551fb4" alt="" width="28" height="28"><span>SlateOS</span></a>
+<nav class="nav" aria-label="Сторінки">
+<ul>
+<li><a href="/uk/desktop/">Робочий стіл</a></li>
+<li><a href="/uk/windows-programs/">Програми Windows</a></li>
+<li><a href="/uk/games/">Ігри</a></li>
+<li><a href="/uk/install/" aria-current="page">Встановлення</a></li>
+<li><a href="/uk/questions/">Запитання</a></li>
+<li><a href="/uk/community/">Спільнота</a></li>
+</ul>
+</nav>
+<div class="topbar-end">
+<a class="lang-switch" href="/en/install/" hreflang="en" lang="en"
+   data-set-lang="en" aria-label="Read this page in English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-2.6 2.6-2.6 15.4 0 18M12 3c2.6 2.6 2.6 15.4 0 18"/></svg><span>English</span></a>
+<a class="btn btn-accent btn-small" href="/uk/download/">Завантажити</a>
+</div>
+</div>
+</header>
+<main id="main">
+<header class="page-head">
+<p class="eyebrow">Перед встановленням</p>
+<h1>Встановлення Slate крок за кроком</h1>
+<p class="lede">Установник ставить запитання у шість кроків, показаних на верхній панелі, а саме встановлення на тестовій машині тривало 5 хв 50 с. Перед початком зробіть резервну копію файлів. Це порада для будь-якої системи, а для такої молодої — подвійна.</p>
+</header>
+<div class="article">
+<h2 id="before">Перш ніж почати</h2>
+<p>Переконайтеся, що ваш ПК підходить (сторінка <a href="/uk/hardware/">Обладнання</a>). Інтернет під час встановлення корисний, але не обов'язковий. Якщо залишаєте Windows, вимкніть її як слід: деактивуйте швидкий запуск і режим глибокого сну. Установник попередить, якщо Windows не було повністю вимкнено.</p>
+<p>Якщо Windows зашифрована — через BitLocker або «Шифрування пристрою», увімкнене на багатьох ПК із Windows 11, — Slate не може зменшити її розділ. Вимкніть це шифрування у Windows і дочекайтеся завершення дешифрування, зберігши свій ключ відновлення BitLocker. Установник досі радить «призупинити захист»: цього недостатньо, розділ залишається зашифрованим.</p>
+<h2 id="usb">USB-флешка</h2>
+<ol class="step-list">
+<li>
+<h3>Завантажте образ</h3>
+<p>На сторінці «Завантажити» є файл образу, його контрольна сума та спосіб перевірки.</p>
+</li>
+<li>
+<h3>Запишіть його на флешку</h3>
+<p>У Rufus виберіть <strong>режим DD-образу</strong>, коли з'явиться запит: режим ISO дає флешку, яка не запускається. balenaEtcher теж підходить. Усе на флешці буде стерто.</p>
+</li>
+<li>
+<h3>Запустіться з флешки</h3>
+<p>Під час увімкнення — часто F12, F11, F8 або Esc. Меню флешки, лише англійською, за замовчуванням запускає «Try SlateOS without installing»: пробний сеанс, який не чіпає диск. Значок «Install SlateOS» є на робочому столі та вгорі меню «Пуск» і відкриває установник на весь екран. Рядок нижче в меню, «Install SlateOS», відкриває його відразу; «Safe graphics» допомагає, коли екран залишається чорним.</p>
+</li>
+</ol>
+
+<h2 id="pages">Установник крок за кроком</h2>
+<ol class="step-list">
+<li>
+<h3>Регіон</h3>
+<p>Англійська чи французька, часовий пояс, потім розкладка клавіатури.</p>
+</li>
+<li>
+<h3>Мережа</h3>
+<p>Сторінка стежить за з'єднанням наживо: під'єднаний кабель видно одразу.</p>
+</li>
+<li>
+<h3>Диск</h3>
+<p>Чотири варіанти: стерти диск, установити поруч із Windows, зменшивши її розділ, використати вільне місце або замінити розділ. На тій самій сторінці є прапорець «Encrypt the Slate system»: якщо його поставити, ви виберете пароль диска. З чипом TPM вводити його під час запуску не доведеться.</p>
+</li>
+<li>
+<h3>Обліковий запис</h3>
+<p>Назва ПК, потім ваше ім'я та пароль. Сторінку облікового запису Slate можна пропустити, вибравши «Use a local account instead».</p>
+</li>
+<li>
+<h3>Конфіденційність</h3>
+<p>Місцеположення та статистика використання; пізніше це можна змінити в Параметрах.</p>
+</li>
+<li>
+<h3>Встановлення</h3>
+<p>«Ready to install» описує все, що станеться, із червоним банером, якщо щось буде стерто.</p>
+</li>
+</ol>
+
+<p>Безпосередньо перед записом установник ще раз перечитує диск. Якщо після вашого вибору щось змінилося, він зупиняється, а не продовжує.</p>
+
+<h2 id="alongside">Як залишити Windows поруч</h2>
+<p>«Install alongside Windows» зменшує розділ Windows, щоб звільнити місце, і обидві системи використовують спільний розділ запуску. Під час запуску меню 10 секунд пропонує SlateOS і Windows. Зі Slate пункт «Перезавантажити у Windows» у меню «Пуск» один раз перезапускає ПК одразу у Windows.</p>
+
+<aside class="limits" aria-labelledby="limits-alongside alongside">
+<p class="limits-title" id="limits-alongside">Чого ще бракує</p>
+<ul>
+<li>Це доведено на тестовому розділі Windows у тестовій машині: 50 ГБ зменшено до 23 ГБ, і кожен файл Windows до та після однаковий. Ще не перевірено на справжній Windows, яку зменшили й потім запустили. Спершу зробіть резервну копію.</li>
+<li>Меню запуску досі показує «SlateOS GNU/Linux» замість «Slate Linux».</li>
+<li>На ПК у старому режимі BIOS флешка запускалася до установника, але повного встановлення ще не було: див. сторінку <a href="/uk/old-pcs/">Старі ПК</a>.</li>
+</ul>
+</aside>
+<h2 id="not">Чого установник не робить</h2>
+<ul class="text-list">
+<li>Немає ручної розмітки диска.</li>
+<li>Зменшити можна лише незашифрований розділ Windows (NTFS).</li>
+<li>Для диска, на якому вже є інший Linux, доступне лише «Erase»: третьої системи не буде.</li>
+<li>32-розрядні ПК не підтримуються.</li>
+</ul>
+<h2 id="key">Ключ Slate та синій екран</h2>
+<p>Ядро Slate підписане ключем Slate. Щоб Secure Boot його прийняв, цей ключ треба один раз зареєструвати, і про це на синьому екрані під час перезавантаження питає мікропрограма вашого ПК, а не Slate. Перед перезавантаженням Slate показує шестизначний код, який треба запам'ятати.</p>
+<ol class="step-list">
+<li>
+<h3>Натисніть клавішу</h3>
+<p>На синьому екрані у вас є близько 10 секунд, щоб натиснути клавішу.</p>
+</li>
+<li>
+<h3>Виберіть Enroll MOK</h3>
+<p>Потім Continue, потім Yes.</p>
+</li>
+<li>
+<h3>Введіть код</h3>
+<p>Шестизначний код, який показав Slate, потім Reboot.</p>
+</li>
+</ol>
+
+<p>Якщо ви пропустите синій екран, нічого страшного: ПК запуститься як раніше, з ядром базової системи, і Slate запитає знову. Без Secure Boot синього екрана немає.</p>
+<aside class="limits" aria-labelledby="limits-key key">
+<p class="limits-title" id="limits-key">Чого ще бракує</p>
+<ul>
+<li>Це працювало на тестовій машині із Secure Boot і віртуальним чипом TPM: пропущений синій екран, потім пройдений, потім запуск із ядром Slate. На справжньому ПК ще не перевірено.</li>
+<li>Пробна USB-флешка зберігає оригінальне підписане ядро: щоб просто спробувати Slate, нічого реєструвати не треба.</li>
+</ul>
+</aside>
+<h2 id="after">Після встановлення</h2>
+<p>Під час першого запуску, якщо диск зашифровано, його відкриває чип TPM (без чипа Slate запитає пароль диска), потім ви вводите пароль облікового запису. Ключ відновлення з'явиться під час першого входу (див. <a href="/uk/security/">Безпека</a>). За дві хвилини Slate у фоновому режимі готує простір для програм Windows.</p>
+<aside class="limits" aria-labelledby="limits-after after">
+<p class="limits-title" id="limits-after">Чого ще бракує</p>
+<ul>
+<li>Без шифрування меню запуску щоразу залишається на екрані 5 секунд.</li>
+</ul>
+</aside>
+<h2 id="back">Повернення до Windows</h2>
+<p>Якщо ви залишили Windows поруч, вона на місці: виберіть її в меню запуску або «Перезавантажити у Windows» у меню «Пуск». Засобу, який прибирав би Slate з диска й повертав усе місце Windows, ще немає, і перевіреного способу теж, тому ми його не описуємо.</p>
+</div>
+<nav class="next wrap" aria-label="Далі">
+<a href="/uk/download/"><span>Далі</span><strong>Завантажити</strong></a>
+</nav>
+</main>
+<footer class="footer v1-footer">
+<div class="wrap">
+<div class="footer-cols">
+<div class="footer-brand">
+<img src="/assets/slate-mark.svg?v=4da2551fb4" alt="" width="28" height="28">
+<p>© 2026 SlateOS<br><a href="mailto:bonjour@slateinside.com">bonjour@slateinside.com</a></p>
+<p><a class="btn btn-quiet btn-small" href="https://www.slateinside.com/discord" rel="noopener">Discord</a></p>
+</div>
+<div>
+<h2>Огляд</h2>
+<ul>
+<li><a href="/uk/desktop/">Робочий стіл</a></li>
+<li><a href="/uk/two-desktops/">Два робочі столи</a></li>
+<li><a href="/uk/windows-programs/">Програми Windows</a></li>
+<li><a href="/uk/games/">Ігри</a></li>
+<li><a href="/uk/updates/">Оновлення</a></li>
+<li><a href="/uk/security/">Безпека та конфіденційність</a></li>
+</ul>
+</div>
+<div>
+<h2>Перед встановленням</h2>
+<ul>
+<li><a href="/uk/hardware/">Обладнання</a></li>
+<li><a href="/uk/old-pcs/">Старі ПК</a></li>
+<li><a href="/uk/install/">Встановлення</a></li>
+<li><a href="/uk/download/">Завантажити</a></li>
+</ul>
+</div>
+<div>
+<h2>Проєкт</h2>
+<ul>
+<li><a href="/uk/whats-new/">Що нового</a></li>
+<li><a href="/uk/releases/">Випуски</a></li>
+<li><a href="/uk/questions/">Запитання</a></li>
+<li><a href="/uk/about/">Про Slate</a></li>
+<li><a href="/uk/source/">Вихідний код</a></li>
+</ul>
+</div>
+<div>
+<h2>Спільнота</h2>
+<ul>
+<li><a href="/uk/community/">Спільнота</a></li>
+<li><a href="/uk/insider/">Slate Insider</a></li>
+<li><a href="/uk/join/">Приєднатися до команди</a></li>
+<li><a href="/uk/team/">Команда</a></li>
+<li><a href="/uk/rules/">Правила спільноти</a></li>
+</ul>
+</div>
+<div>
+<h2>Правова інформація</h2>
+<ul>
+<li><a href="/en/privacy/">Конфіденційність (англ.)</a></li>
+<li><a href="/en/terms/">Умови використання (англ.)</a></li>
+<li><a href="/en/cookies/">Файли cookie (англ.)</a></li>
+<li><a href="/en/beta-terms/">Умови бета-програми (англ.)</a></li>
+<li><a href="/en/legal/">Правова інформація (англ.)</a></li>
+<li><a href="/uk/licenses/">Ліцензії</a></li>
+</ul>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

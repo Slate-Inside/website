@@ -36,7 +36,7 @@ USER_AGENT = "SlateOSSite/1.0 (+https://slateinside.com)"
 
 # Only redirect back to one of the "Join the team" pages on this site
 # (the role pages, or the Team pages of the new site).
-SAFE_RETURN = re.compile(r"^/(?:(?:en/join|rejoindre)(?:/[a-z0-9-]+)?|equipe|en/team)/$")
+SAFE_RETURN = re.compile(r"^/(?:(?:en/join|uk/join|rejoindre)(?:/[a-z0-9-]+)?|equipe|(?:en|uk)/team)/$")
 SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{24,96}$")
 
 DISCORD_AUTHORIZE = "https://discord.com/oauth2/authorize"

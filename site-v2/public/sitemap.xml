@@ -2,479 +2,479 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url>
-<loc>https://www.slateinside.com/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/"/>
-</url>
-<url>
 <loc>https://www.slateinside.com/en/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/bureau/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/bureau/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/desktop/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/bureau/"/>
+<loc>https://www.slateinside.com/uk/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/desktop/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/bureau/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/desktop/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/bureau/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/desktop/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/desktop/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/programmes-windows/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/programmes-windows/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/windows-programs/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/programmes-windows/"/>
+<loc>https://www.slateinside.com/uk/desktop/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/desktop/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/desktop/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/desktop/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/windows-programs/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/programmes-windows/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/windows-programs/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/programmes-windows/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/windows-programs/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/windows-programs/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/mises-a-jour/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/mises-a-jour/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/updates/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/mises-a-jour/"/>
+<loc>https://www.slateinside.com/uk/windows-programs/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/windows-programs/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/windows-programs/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/windows-programs/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/updates/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/mises-a-jour/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/updates/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/mises-a-jour/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/updates/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/updates/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/securite/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/securite/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/security/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/securite/"/>
+<loc>https://www.slateinside.com/uk/updates/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/updates/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/updates/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/updates/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/security/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/securite/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/security/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/securite/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/security/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/security/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/materiel/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/materiel/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/hardware/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/materiel/"/>
+<loc>https://www.slateinside.com/uk/security/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/security/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/security/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/security/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/hardware/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/materiel/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/hardware/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/materiel/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/hardware/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/hardware/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/installer/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/installer/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/install/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/installer/"/>
+<loc>https://www.slateinside.com/uk/hardware/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/hardware/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/hardware/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/hardware/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/install/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/installer/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/install/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/installer/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/install/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/install/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/questions/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/questions/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/questions/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/questions/"/>
+<loc>https://www.slateinside.com/uk/install/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/install/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/install/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/install/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/questions/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/questions/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/questions/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/questions/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/questions/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/questions/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/versions/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/versions/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/releases/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/versions/"/>
+<loc>https://www.slateinside.com/uk/questions/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/questions/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/questions/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/questions/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/releases/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/versions/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/releases/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/versions/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/releases/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/releases/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/a-propos/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/a-propos/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/about/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/a-propos/"/>
+<loc>https://www.slateinside.com/uk/releases/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/releases/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/releases/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/releases/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/about/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/a-propos/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/about/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/a-propos/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/about/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/about/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/confidentialite/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/confidentialite/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/privacy/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/confidentialite/"/>
+<loc>https://www.slateinside.com/uk/about/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/about/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/about/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/about/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/privacy/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/confidentialite/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/privacy/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/confidentialite/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/confidentialite/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/privacy/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/telecharger/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/telecharger/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/download/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/telecharger/"/>
+<loc>https://www.slateinside.com/confidentialite/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/privacy/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/confidentialite/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/privacy/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/download/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/telecharger/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/download/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/telecharger/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/download/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/download/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/jeux/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/jeux/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/games/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/jeux/"/>
+<loc>https://www.slateinside.com/uk/download/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/download/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/download/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/download/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/games/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/jeux/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/games/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/jeux/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/games/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/games/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/deux-bureaux/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/deux-bureaux/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/two-desktops/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/deux-bureaux/"/>
+<loc>https://www.slateinside.com/uk/games/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/games/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/games/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/games/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/two-desktops/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/deux-bureaux/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/two-desktops/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/deux-bureaux/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/two-desktops/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/two-desktops/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/vieux-pc/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/vieux-pc/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/old-pcs/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/vieux-pc/"/>
+<loc>https://www.slateinside.com/uk/two-desktops/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/two-desktops/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/two-desktops/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/two-desktops/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/old-pcs/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/vieux-pc/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/old-pcs/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/vieux-pc/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/old-pcs/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/old-pcs/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/nouveautes/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/nouveautes/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/whats-new/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/nouveautes/"/>
+<loc>https://www.slateinside.com/uk/old-pcs/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/old-pcs/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/old-pcs/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/old-pcs/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/whats-new/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/nouveautes/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/whats-new/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/nouveautes/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/whats-new/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/whats-new/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/insider/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/insider/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/insider/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/insider/"/>
+<loc>https://www.slateinside.com/uk/whats-new/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/whats-new/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/whats-new/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/whats-new/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/insider/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/insider/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/insider/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/insider/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/insider/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/insider/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/"/>
+<loc>https://www.slateinside.com/uk/insider/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/insider/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/insider/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/insider/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/beta-privee/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/beta-privee/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/beta/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/beta-privee/"/>
+<loc>https://www.slateinside.com/uk/join/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/beta/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/beta-privee/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/beta/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/beta-privee/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/beta/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/beta/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/beta-publique/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/beta-publique/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/public-beta/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/beta-publique/"/>
+<loc>https://www.slateinside.com/uk/join/beta/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/beta/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/beta/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/beta/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/public-beta/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/beta-publique/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/public-beta/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/beta-publique/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/public-beta/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/public-beta/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/beta-dev/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/beta-dev/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/beta-dev/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/beta-dev/"/>
+<loc>https://www.slateinside.com/uk/join/public-beta/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/public-beta/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/public-beta/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/public-beta/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/beta-dev/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/beta-dev/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/beta-dev/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/beta-dev/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/beta-dev/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/beta-dev/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/moderation/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/moderation/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/moderator/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/moderation/"/>
+<loc>https://www.slateinside.com/uk/join/beta-dev/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/beta-dev/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/beta-dev/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/beta-dev/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/moderator/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/moderation/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/moderator/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/moderation/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/moderator/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/moderator/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/traduction/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/traduction/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/translator/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/traduction/"/>
+<loc>https://www.slateinside.com/uk/join/moderator/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/moderator/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/moderator/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/moderator/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/translator/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/traduction/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/translator/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/traduction/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/translator/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/translator/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/developpement/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/developpement/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/developer/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/developpement/"/>
+<loc>https://www.slateinside.com/uk/join/translator/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/translator/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/translator/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/translator/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/developer/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/developpement/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/developer/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/developpement/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/developer/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/developer/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/rejoindre/design-et-autres/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/design-et-autres/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/design-and-more/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/design-et-autres/"/>
+<loc>https://www.slateinside.com/uk/join/developer/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/developer/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/developer/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/developer/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/join/design-and-more/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/rejoindre/design-et-autres/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/design-and-more/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/rejoindre/design-et-autres/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/design-and-more/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/design-and-more/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/equipe/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/equipe/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/team/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/equipe/"/>
+<loc>https://www.slateinside.com/uk/join/design-and-more/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/join/design-and-more/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/join/design-and-more/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/join/design-and-more/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/team/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/equipe/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/team/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/equipe/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/team/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/team/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/communaute/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/communaute/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/community/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/communaute/"/>
+<loc>https://www.slateinside.com/uk/team/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/team/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/team/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/team/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/community/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/communaute/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/community/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/communaute/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/community/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/community/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/regles/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/regles/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/rules/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/regles/"/>
+<loc>https://www.slateinside.com/uk/community/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/community/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/community/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/community/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/rules/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/regles/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/rules/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/regles/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/rules/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/rules/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/conditions-beta/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions-beta/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/beta-terms/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/conditions-beta/"/>
+<loc>https://www.slateinside.com/uk/rules/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/rules/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/rules/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/rules/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/beta-terms/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions-beta/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/beta-terms/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/conditions-beta/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions-beta/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/beta-terms/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/temoins/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/temoins/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/cookies/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/temoins/"/>
+<loc>https://www.slateinside.com/conditions-beta/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/beta-terms/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions-beta/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/beta-terms/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/cookies/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/temoins/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/cookies/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/temoins/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/temoins/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/cookies/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/conditions/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/terms/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/conditions/"/>
+<loc>https://www.slateinside.com/temoins/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/cookies/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/temoins/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/cookies/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/terms/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/terms/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/conditions/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/terms/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/mentions-legales/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/mentions-legales/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/legal/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/mentions-legales/"/>
+<loc>https://www.slateinside.com/conditions/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/terms/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/conditions/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/terms/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/legal/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/mentions-legales/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/legal/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/mentions-legales/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/mentions-legales/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/legal/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/licences/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/licences/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/licenses/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/licences/"/>
+<loc>https://www.slateinside.com/mentions-legales/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/legal/"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/mentions-legales/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/legal/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/licenses/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/licences/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/licenses/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/licences/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/licenses/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/licenses/"/>
 </url>
 <url>
-<loc>https://www.slateinside.com/code-source/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/code-source/"/>
-<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/source/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/code-source/"/>
+<loc>https://www.slateinside.com/uk/licenses/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/licenses/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/licenses/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/licenses/"/>
 </url>
 <url>
 <loc>https://www.slateinside.com/en/source/</loc>
-<lastmod>2026-12-13</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="https://www.slateinside.com/code-source/"/>
+<lastmod>2026-12-20</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/source/"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/code-source/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/source/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/source/"/>
+</url>
+<url>
+<loc>https://www.slateinside.com/uk/source/</loc>
+<lastmod>2026-12-20</lastmod>
+<xhtml:link rel="alternate" hreflang="en" href="https://www.slateinside.com/en/source/"/>
+<xhtml:link rel="alternate" hreflang="uk" href="https://www.slateinside.com/uk/source/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://www.slateinside.com/en/source/"/>
 </url>
 </urlset>

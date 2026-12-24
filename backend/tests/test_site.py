@@ -156,8 +156,9 @@ HOMES = {"fr": "fr/index.html", "en": "en/index.html"}
 TEXT_ASSETS = (".css", ".js", ".svg")
 
 # 🚨 Since the 1.0 launch (build_pages.V1_LIVE) site/ holds the V1 site of
-# tools/site_v1.py: French at the root, English under /en/, and none of the
-# coming-soon pages listed above. A check written for one of those pages
+# tools/site_v1.py: English under /en/, Ukrainian under /uk/ (tools/site_uk.py),
+# the legal documents in English and French (French at the root), and none of
+# the coming-soon pages listed above. A check written for one of those pages
 # says nothing about the V1 site, so it is skipped and says so; the V1 pages
 # have their own checks in tests/test_site_v1.py. The checks that still
 # mean something for the V1 site -- the download page, the release.json
@@ -170,6 +171,21 @@ coming_soon_only = unittest.skipIf(
 sys.path.insert(0, TOOLS)
 import site_v1_download as V1_DOWNLOAD  # noqa: E402
 import site_v1_text as V1_TEXT  # noqa: E402
+import site_uk as SITE_UK  # noqa: E402
+
+# these stay in English and French, everything else is in English and Ukrainian
+LEGAL_KEYS = ("privacy", "terms", "cookies", "betaterms", "notice")
+# drawn by site-v2 in Ukrainian (src/app/(uk)): site/ only has the English file
+SITE_V2_KEYS = ("home", "team")
+
+
+for _k, _p in V1_TEXT.PAGES.items():  # Ukrainian pages link to the English legal ones
+    _p["path"]["uk"] = _p["path"]["en"] if _k in LEGAL_KEYS else SITE_UK.to_uk(_p["path"]["en"])
+
+
+def other_lang(key):
+    """The second language of a page."""
+    return "fr" if key in LEGAL_KEYS else "uk"
 
 
 def v1_rel(path):
@@ -177,9 +193,9 @@ def v1_rel(path):
 
 
 def v1_pairs():
-    """(fr, en) file of every V1 page, from tools/site_v1_text.PAGES."""
-    return [(v1_rel(p["path"]["fr"]), v1_rel(p["path"]["en"]))
-            for p in V1_TEXT.PAGES.values()]
+    """(second language, en) file of every V1 page that site/ holds in both."""
+    return [(v1_rel(v1_path(key, other_lang(key))), v1_rel(v1_path(key, "en")))
+            for key in V1_TEXT.PAGES if key not in SITE_V2_KEYS]
 
 
 def v1_path(key, lang):
@@ -196,26 +212,27 @@ def site_paths(lang):
     """The page addresses of the site that is in site/, by builder key."""
     if not V1_LIVE:
         return builder().PATHS[lang]
-    return {key: p["path"][lang] for key, p in V1_TEXT.PAGES.items()}
+    return {key: v1_path(key, lang) for key in V1_TEXT.PAGES}
 
 
 def site_pages():
     """Every page file of the site that is in site/."""
     if not V1_LIVE:
         return PAGES
-    return [rel for pair in v1_pairs() for rel in pair] + ["404.html"]
+    return [rel for pair in v1_pairs() for rel in pair] + ["en/index.html", "404.html"]
 
 
 if V1_LIVE:
-    DOWNLOAD_LANG = {v1_rel(v1_path("download", lang)): lang for lang in ("fr", "en")}
+    DOWNLOAD_LANG = {v1_rel(v1_path("download", lang)): lang for lang in ("uk", "en")}
     DOWNLOAD_PAGES = tuple(DOWNLOAD_LANG)
-    LICENSE_PAGES = {v1_rel(v1_path("licenses", lang)): lang for lang in ("fr", "en")}
+    LICENSE_PAGES = {v1_rel(v1_path("licenses", lang)): lang for lang in ("uk", "en")}
 
 
 def trademark():
     """The notice as the page prints it (French typography applied)."""
     tm = load_by_path("slate_legal_text", os.path.join(TOOLS, "legal_text.py")).TRADEMARK
-    return {"fr": builder().french(tm["fr"]), "en": tm["en"]}
+    with open(SITE_UK.CATALOG, encoding="utf-8") as f:
+        return {"uk": json.load(f)[tm["en"]], "en": tm["en"]}
 
 
 def text_assets():
@@ -397,9 +414,9 @@ class SiteTests(unittest.TestCase):
         # its answers come from an AI, in its header line and in the notice.
         # Exactly these sentences, once each.
         js = read("assets/support.js")
-        notice = ("Réponses écrites par une IA sur notre propre serveur.",
+        notice = ("Відповіді пише ШІ на нашому власному сервері.",
                   "Answers are written by an AI on our own server.",
-                  "IA locale sur nos propres serveurs.",
+                  "Локальний ШІ на наших власних серверах.",
                   "Local AI on our own servers.")
         strings = re.findall(r'"([^"]*)"', js)
         for sentence in notice:
@@ -451,20 +468,25 @@ class SiteTests(unittest.TestCase):
         for rel in DOWNLOAD_PAGES:
             page = read(rel)
             lang = DOWNLOAD_LANG[rel]
+            size, date = bp.size_text("en", info["size"]), bp.date_text("en", info["date"])
+            if lang == "uk":  # as translated: 1.9 GB -> 1,9 ГБ; the year and day stay
+                size = size.replace(".", ",").replace("GB", "ГБ")
+                year, month, day = info["date"].split("-")
+                date = re.search(r"%d\s\w+\s%s" % (int(day), year), page)
+                date = date.group(0) if date else "%s %s" % (day, year)
             hrefs = [a.get("href") for t, a in parse(page).tags if t == "a"]
             with self.subTest(page=rel):
                 self.assertIn(info["sha256"], page)
                 self.assertIn(
-                    bp.size_text(lang, info["size"]), page,
+                    size, page,
                     "%s does not print the size tools/release.json gives "
                     "(%d bytes -> %r): rebuild it with "
-                    "tools/build_pages.py" % (rel, info["size"],
-                                              bp.size_text(lang, info["size"])))
+                    "tools/build_pages.py" % (rel, info["size"], size))
                 self.assertIn(
-                    bp.date_text(lang, info["date"]), page,
+                    date, page,
                     "%s does not print the date tools/release.json gives "
                     "(%s -> %r): rebuild it with tools/build_pages.py"
-                    % (rel, info["date"], bp.date_text(lang, info["date"])))
+                    % (rel, info["date"], date))
                 self.assertIn(info["urls"]["r2"], hrefs)
                 if builder().GITHUB_MIRROR:
                     self.assertIn(info["urls"]["github"], hrefs)
@@ -783,19 +805,25 @@ class SiteTests(unittest.TestCase):
     def test_every_page_says_where_its_twin_is(self):
         b = builder()
         if V1_LIVE:
-            # French at the root, English under /en/; x-default is the French one
-            for key, page in V1_TEXT.PAGES.items():
-                for lang in ("fr", "en"):
-                    other = "en" if lang == "fr" else "fr"
-                    path = page["path"][lang]
+            # Ukrainian under /uk/, English under /en/; the French legal documents
+            # at the root. x-default is the English one, but the legal files are
+            # kept as they were: there it is still the French one
+            for key in V1_TEXT.PAGES:
+                if key in SITE_V2_KEYS:
+                    continue  # site-v2 writes these two and their links itself
+                pair = (other_lang(key), "en")
+                for lang in pair:
+                    other = pair[1 - pair.index(lang)]
+                    path = v1_path(key, lang)
                     text = read(v1_rel(path))
                     with self.subTest(lang=lang, page=key):
                         self.assertTrue(path.startswith("/en/") == (lang == "en"), path)
                         self.assertIn('<link rel="canonical" href="%s%s">' % (b.URL, path), text)
                         self.assertIn('hreflang="%s" href="%s%s"'
-                                      % (other, b.URL, page["path"][other]), text)
+                                      % (other, b.URL, v1_path(key, other)), text)
                         self.assertIn('hreflang="x-default" href="%s%s"'
-                                      % (b.URL, page["path"]["fr"]), text)
+                                      % (b.URL, v1_path(key, "fr" if key in LEGAL_KEYS else "en")),
+                                      text)
             return
         for lang in ("fr", "en"):
             other = "en" if lang == "fr" else "fr"
@@ -811,8 +839,9 @@ class SiteTests(unittest.TestCase):
 
     def test_legal_pages_open_with_a_summary_and_contents(self):
         b = builder()
-        for lang in ("fr", "en"):
-            for page in ("privacy", "terms", "notice", "licenses"):
+        for lang in ("fr", "uk", "en"):
+            for page in {"fr": ("privacy", "terms", "notice"), "uk": ("licenses",),
+                         "en": ("privacy", "terms", "notice", "licenses")}[lang]:
                 text = read(site_paths(lang)[page].lstrip("/") + "index.html")
                 with self.subTest(lang=lang, page=page):
                     self.assertIn('class="legal-summary"', text)
@@ -823,46 +852,33 @@ class SiteTests(unittest.TestCase):
                     sections = re.findall(r'<section id="([a-z-]+)"', text)
                     self.assertEqual(targets, sections)
 
-    def test_old_addresses_lead_to_their_v1_page(self):
-        """Every address of the coming-soon site keeps working at launch.
-
-        Links to /fr/... are out there (the launch email, Discord, search
-        engines). The V1 site has French at the root, so nginx must send
-        each old address -- with or without index.html, with or without the
-        final slash -- to the page of the same name, and the old files must
-        be gone from site/ so nothing stale can be served. The old English
-        addresses kept their place. Each address is followed through the
-        rules of deploy/nginx/slate-site.conf, as nginx would, to a file.
-        """
-        if not V1_LIVE:
-            self.skipTest("the coming-soon site is what site/ holds")
-        conf = open(os.path.join(ROOT, "..", "deploy", "nginx", "slate-site.conf"),
-                    encoding="utf-8").read()
-        self.assertIn("absolute_redirect off;", conf)
-        old = {lang: builder().PATHS[lang] for lang in ("fr", "en")}
-        self.assertFalse(os.path.exists(os.path.join(ROOT, "fr")),
-                         "site/fr/ still holds coming-soon pages: rebuild with "
-                         "tools/build_pages.py")
-        for lang in ("fr", "en"):
-            for key, path in old[lang].items():
-                # the roadmap page is gone: its old address leads to What's new
-                want = v1_path("v1" if key == "roadmap" else key, lang)
-                for asked in (path, path + "index.html", path.rstrip("/")):
-                    with self.subTest(old=asked):
-                        got, hops = follow_nginx(conf, asked)
-                        self.assertEqual(got, want, "%s ends at %s after %s" % (asked, got, hops))
-                        if lang == "fr":
-                            self.assertEqual(hops[0][0], 301, hops)
-        # the short English addresses of the beta
-        for asked, key in (("/download/", "download"), ("/roadmap/", "v1")):
-            with self.subTest(old=asked):
-                self.assertEqual(follow_nginx(conf, asked)[0], v1_path(key, "en"))
-        # and the V1 French pages themselves are served, not sent away
-        for key in V1_TEXT.PAGES:
-            path = v1_path(key, "fr")
+    def test_old_french_addresses_lead_to_a_page(self):
+        """Ukrainian replaced French on December 24, 2026. Links to the French
+        pages are out there (the launch email, Discord, search engines), at the
+        root and under /fr/: each must lead to an English page that exists.
+        GitHub Pages cannot redirect, so site-v2/scripts/static-redirects.mjs
+        writes a small page at each address of old-french-routes.json."""
+        here = os.path.join(ROOT, "..", "site-v2")
+        with open(os.path.join(here, "src", "content", "old-french-routes.json"),
+                  encoding="utf-8") as f:
+            old = json.load(f)
+        with open(os.path.join(here, "src", "content", "docs-data.json"), encoding="utf-8") as f:
+            docs = {"/en/docs/%s/" % p["slug"] for p in json.load(f)["pages"]["en"]}
+        native = docs | {"/en/", "/en/docs/", "/en/partners/"}
+        for key, page in V1_TEXT.PAGES.items():
+            path = page["path"]["fr"]
             with self.subTest(page=path):
-                got, hops = follow_nginx(conf, path)
-                self.assertEqual((got, hops), (path, []))
+                if key in LEGAL_KEYS:
+                    self.assertNotIn(path, old)
+                    self.assertTrue(os.path.isfile(os.path.join(ROOT, v1_rel(path))), path)
+                elif key != "home":  # / is the language chooser
+                    self.assertEqual(old.get(path), page["path"]["en"])
+                    self.assertFalse(os.path.exists(os.path.join(ROOT, v1_rel(path))), path)
+        for path, target in old.items():
+            with self.subTest(old=path):
+                target = target.split("#")[0]
+                self.assertTrue(target in native
+                                or os.path.isfile(os.path.join(ROOT, v1_rel(target))), target)
 
     def test_the_old_address_check_can_fail(self):
         # without the /fr/ rules, /fr/telecharger/ is a 404, not a page
@@ -986,7 +1002,7 @@ class FreeSpaceFigureTests(unittest.TestCase):
             return f.read()
 
     def test_both_download_pages_print_the_enforced_figure(self):
-        for parts, unit in ((download_parts("fr"), "Go"), (download_parts("en"), "GB")):
+        for parts, unit in ((download_parts("uk"), "ГБ"), (download_parts("en"), "GB")):
             page = self._page(*parts)
             self.assertIn(
                 f"{self.gb} {unit}", page,
@@ -1002,7 +1018,7 @@ class FreeSpaceFigureTests(unittest.TestCase):
         because the reader cannot tell which to trust. So every figure that
         is followed by the words for free disk space has to be THE figure.
         """
-        patterns = ((download_parts("fr"), r"(\d+)\s*Go\s*d'espace disque libre"),
+        patterns = ((download_parts("uk"), r"(\d+)\s*ГБ\s*вільного місця"),
                     (download_parts("en"), r"(\d+)\s*GB\s*of free disk space"))
         for parts, pattern in patterns:
             found = re.findall(pattern, self._page(*parts))

@@ -9,7 +9,7 @@ import { Stars } from "./stars";
 export type Reply = { text: string; date: string };
 export type Review = { name: string; stars: number; text: string; date: string; reply?: Reply | null };
 
-export const intlLocale = (locale: Locale) => (locale === "fr" ? "fr-CA" : "en-GB");
+export const intlLocale = (locale: Locale) => (locale === "uk" ? "uk-UA" : "en-GB");
 
 function formatDate(date: string, locale: Locale) {
   const d = new Date(`${date}T00:00:00Z`);

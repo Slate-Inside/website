@@ -2,7 +2,7 @@
 
 > **SlateOS is a fork of [Raye Linux](https://github.com/Raye-Linux) 2.0.** This repository comes from [Raye-Linux/website](https://github.com/Raye-Linux/website), renamed and restyled for SlateOS (grey accent, SlateOS logo). Raye Linux's copyright notices and licences are kept as they were; SlateOS's own changes are under the same licences.
 
-The website of SlateOS, French first, English too: static pages, a
+The website of SlateOS, in English and Ukrainian (the legal pages in English and French): static pages, a
 small Python backend for the mailing list (double opt-in), bug reports and
 the help bubble, and the files to deploy it.
 

@@ -19,11 +19,11 @@ export async function generateMetadata({
   const doc = getDocBySlug("en", slug);
   if (!doc) return { title: "Documentation — SlateOS" };
   const enUrl = `https://www.slateinside.com${getDocHref("en", doc.slug)}`;
-  const frUrl = `https://www.slateinside.com${getDocHref("fr", doc.twinSlug)}`;
+  const ukUrl = `https://www.slateinside.com${getDocHref("uk", doc.twinSlug)}`;
   return {
     title: `${doc.title} — SlateOS Docs`,
     description: doc.description,
-    alternates: { canonical: enUrl, languages: { en: enUrl, fr: frUrl } },
+    alternates: { canonical: enUrl, languages: { en: enUrl, uk: ukUrl } },
   };
 }
 

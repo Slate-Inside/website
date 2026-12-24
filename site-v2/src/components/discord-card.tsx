@@ -7,7 +7,7 @@ import { DiscordIcon } from "./ui";
 
 function Counts({ counts, locale }: { counts: DiscordCounts; locale: Locale }) {
   const t = messages[locale].discord;
-  const format = new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA").format;
+  const format = new Intl.NumberFormat(locale === "uk" ? "uk-UA" : "en-CA").format;
   return (
     <p className="discord-counts">
       <span>

@@ -340,7 +340,7 @@ class JoinPagesTests(unittest.TestCase):
         import re
         from slate_site import join_oauth
         site = os.path.join(os.path.dirname(__file__), "..", "..", "site")
-        pages = [p for pat in ("rejoindre/*/index.html", "en/join/*/index.html")
+        pages = [p for pat in ("uk/join/*/index.html", "en/join/*/index.html")
                  for p in glob.glob(os.path.join(site, pat))]
         self.assertGreaterEqual(len(pages), 14)
         for page in pages:

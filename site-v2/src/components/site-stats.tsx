@@ -8,7 +8,7 @@ async function LiveStats({ locale }: { locale: Locale }) {
   const stats = await getSiteStats();
   if (!stats) return null;
   const t = messages[locale].stats;
-  const format = new Intl.NumberFormat(locale === "fr" ? "fr-CA" : "en-CA").format;
+  const format = new Intl.NumberFormat(locale === "uk" ? "uk-UA" : "en-CA").format;
   return (
     <>
       <p className="hero-stats">

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink, Menu, MessageSquare, Search, X } from "lucide-react";
 import type { DocPage, DocSection } from "@/lib/docs";
-import { externalLinks, type Locale } from "@/lib/locales";
+import { type Locale } from "@/lib/locales";
 
 type SidebarDoc = {
   slug: string;
@@ -31,6 +31,7 @@ type DocsLayoutProps = {
     closeMenu: string;
     needHelp: string;
     communityLink: string;
+    communityHref: string;
   };
 };
 
@@ -173,7 +174,7 @@ export function DocsLayout({
               <ExternalLink size={14} aria-hidden="true" />
               {ui.editPage}
             </a>
-            <a className="docs-help-link" href={externalLinks.community}>
+            <a className="docs-help-link" href={ui.communityHref}>
               <MessageSquare size={14} aria-hidden="true" />
               {ui.needHelp} {ui.communityLink}
             </a>

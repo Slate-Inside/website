@@ -32,26 +32,26 @@ def section(rel, anchor="missing"):
 class WindowsMissingTests(unittest.TestCase):
     def test_the_crash_link_target_exists_in_both_languages(self):
         self.assertTrue(section("en/windows-programs"))
-        self.assertTrue(section("programmes-windows"))
+        self.assertTrue(section("uk/windows-programs"))
 
     def test_direct3d_to_vulkan_is_said_to_be_in_slate(self):
-        en, fr = section("en/windows-programs"), section("programmes-windows")
+        en, uk = section("en/windows-programs"), section("uk/windows-programs")
         self.assertNotIn("I haven't started a single game", en)
         self.assertNotIn("not in Slate today", en)
         self.assertIn("DXVK", en)
-        self.assertIn("DXVK", fr)
-        self.assertNotIn("ne sont pas dans Slate aujourd'hui", fr)
+        self.assertIn("DXVK", uk)
+        self.assertNotIn("наразі немає у Slate", uk)
 
     def test_fonts_are_said_to_stand_in_not_to_be_missing(self):
-        en, fr = section("en/windows-programs"), section("programmes-windows")
+        en, uk = section("en/windows-programs"), section("uk/windows-programs")
         self.assertIn("same size", en)
-        self.assertIn("même taille", fr)
+        self.assertIn("того самого розміру", uk)
         self.assertNotIn("gets another font", en)
 
     def test_what_is_really_missing_is_named(self):
-        en, fr = section("en/windows-programs"), section("programmes-windows")
+        en, uk = section("en/windows-programs"), section("uk/windows-programs")
         self.assertIn("WebView2", en)
-        self.assertIn("WebView2", fr)
+        self.assertIn("WebView2", uk)
 
 
 if __name__ == "__main__":

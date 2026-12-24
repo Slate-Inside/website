@@ -10,22 +10,6 @@ type TeamMessages = {
 };
 
 export const teamMessages = {
-  fr: {
-    title: "Équipe · SlateOS",
-    description: "Les personnes qui contribuent au développement, aux traductions et à la communauté de SlateOS.",
-    heading: "L’équipe de SlateOS",
-    intro: "Les personnes qui développent Slate, le traduisent et animent sa communauté.",
-    categories: {
-      team: "Équipe", moderators: "Modération", developers: "Développement",
-      translators: "Traduction", contributors: "Contributions", testers: "Tests",
-    },
-    states: {
-      "not-configured": { title: "L’annuaire de l’équipe arrive bientôt", body: "Les membres de l’équipe et leurs rôles seront présentés ici lorsque l’annuaire sera disponible." },
-      unavailable: { title: "L’annuaire est momentanément indisponible", body: "Nous ne pouvons pas charger la liste de l’équipe pour le moment. Réessayez en rechargeant la page un peu plus tard." },
-      empty: { title: "Aucun membre à afficher pour le moment", body: "L’annuaire est disponible, mais aucun profil n’a encore été publié." },
-      loading: { title: "Chargement de l’équipe…", body: "Récupération de la liste des membres et de leurs rôles." },
-    },
-  },
   en: {
     title: "Team · SlateOS",
     description: "The people contributing to SlateOS development, translations and community.",
@@ -40,6 +24,22 @@ export const teamMessages = {
       unavailable: { title: "The directory is temporarily unavailable", body: "We couldn’t load the team list right now. Please reload the page to try again a little later." },
       empty: { title: "No team members to display yet", body: "The directory is available, but no profiles have been published yet." },
       loading: { title: "Loading the team…", body: "Fetching the list of members and their roles." },
+    },
+  },
+  uk: {
+    title: "Команда · SlateOS",
+    description: "Люди, які допомагають розробляти й перекладати SlateOS та підтримують її спільноту.",
+    heading: "Команда SlateOS",
+    intro: "Люди, які розробляють Slate, перекладають її та дбають про її спільноту.",
+    categories: {
+      team: "Команда", moderators: "Модератори", developers: "Розробники",
+      translators: "Перекладачі", contributors: "Учасники", testers: "Тестувальники",
+    },
+    states: {
+      "not-configured": { title: "Список команди з'явиться незабаром", body: "Тут будуть учасники команди та їхні ролі, коли список стане доступним." },
+      unavailable: { title: "Список тимчасово недоступний", body: "Зараз не вдалося завантажити список команди. Перезавантажте сторінку трохи пізніше." },
+      empty: { title: "Поки що немає кого показати", body: "Список працює, але жодного профілю ще не опубліковано." },
+      loading: { title: "Завантаження команди…", body: "Отримуємо список учасників та їхні ролі." },
     },
   },
 } satisfies Record<Locale, TeamMessages>;

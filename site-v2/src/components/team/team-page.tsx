@@ -26,7 +26,7 @@ export function teamMetadata(locale: Locale): Metadata {
     icons: { icon: "/assets/favicon.svg" },
     alternates: {
       canonical: pageHref("team", locale),
-      languages: { fr: pageHref("team", "fr"), en: pageHref("team", "en"), "x-default": pageHref("team", "en") },
+      languages: { en: pageHref("team", "en"), uk: pageHref("team", "uk"), "x-default": pageHref("team", "en") },
     },
     openGraph: {
       type: "website", siteName: "SlateOS", title: text.title,

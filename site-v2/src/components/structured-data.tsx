@@ -31,7 +31,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
         isAccessibleForFree: true,
         offers: { "@type": "Offer", price: "0", priceCurrency: "CAD" },
         url: `${siteOrigin}${locales[locale].home}`,
-        screenshot: `${siteOrigin}/assets/shots/desktop-${locale}-1600.jpg`,
+        screenshot: `${siteOrigin}/assets/shots/desktop-en-1600.jpg`,
         publisher: { "@id": `${siteOrigin}/#organization` },
       },
     ],

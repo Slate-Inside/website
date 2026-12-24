@@ -34,12 +34,17 @@ function decode(value: string) {
       : ({ amp: "&", quot: '"', apos: "'", lt: "<", gt: ">" }[entity.toLowerCase()] ?? ""));
 }
 
-export function legacyParams(locale: Locale) {
-  return legacyRoutes.filter((entry) => entry.source.startsWith("/en/") === (locale === "en"))
-    .map((entry) => ({ slug: entry.source.slice(locale === "en" ? 4 : 1, -1).split("/") }));
+/** "fr": the legal documents, the only pages still in French, at the root. */
+type LegacyLocale = Locale | "fr";
+const localeOf = (source: string): LegacyLocale =>
+  source.startsWith("/en/") ? "en" : source.startsWith("/uk/") ? "uk" : "fr";
+
+export function legacyParams(locale: LegacyLocale) {
+  return legacyRoutes.filter((entry) => localeOf(entry.source) === locale)
+    .map((entry) => ({ slug: entry.source.slice(locale === "fr" ? 1 : 4, -1).split("/") }));
 }
 
-export function legacyMetadata(pathname: string, locale: Locale): Metadata {
+export function legacyMetadata(pathname: string, locale: LegacyLocale): Metadata {
   const page = getLegacyPage(pathname);
   return {
     metadataBase: new URL(siteOrigin),
@@ -50,8 +55,8 @@ export function legacyMetadata(pathname: string, locale: Locale): Metadata {
     openGraph: {
       type: "website", siteName: "SlateOS", title: page.title,
       description: page.description, url: pathname,
-      locale: locale === "en" ? "en_GB" : "fr_FR",
-      images: [`/assets/shots/desktop-${locale}-1600.jpg`],
+      locale: { en: "en_GB", uk: "uk_UA", fr: "fr_FR" }[locale],
+      images: [`/assets/shots/desktop-${locale === "fr" ? "fr" : "en"}-1600.jpg`],
     },
     twitter: { card: "summary_large_image" },
   };

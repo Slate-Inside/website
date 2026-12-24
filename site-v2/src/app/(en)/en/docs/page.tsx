@@ -11,7 +11,7 @@ export function generateMetadata(): Metadata {
     description: doc?.description ?? "Complete documentation for SlateOS 1.0.",
     alternates: {
       canonical: "https://www.slateinside.com/en/docs/",
-      languages: { en: "https://www.slateinside.com/en/docs/", fr: "https://www.slateinside.com/docs/" },
+      languages: { en: "https://www.slateinside.com/en/docs/", uk: "https://www.slateinside.com/uk/docs/" },
     },
   };
 }

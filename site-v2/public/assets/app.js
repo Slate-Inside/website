@@ -4,19 +4,9 @@
 (function () {
   "use strict";
 
-  var lang = document.documentElement.lang === "en" ? "en" : "fr";
+  var lang = document.documentElement.lang === "uk" ? "uk" : "en";
 
   var TEXT = {
-    fr: {
-      email: "Entrez une adresse courriel valide, par exemple vous@exemple.com.",
-      consent: "Cochez la case pour accepter de recevoir le courriel de lancement.",
-      sending: "Envoi…",
-      network: "Impossible de joindre le serveur. Vérifiez votre connexion, puis réessayez.",
-      doneTitle: "Vérifiez votre boîte de réception",
-      doneText: "Si l'adresse est valide, un courriel de confirmation est en route. "
-        + "Cliquez sur son lien pour finaliser l'inscription. Rien reçu d'ici "
-        + "quelques minutes ? Regardez dans les indésirables."
-    },
     en: {
       email: "Enter a valid email address, for example you@example.com.",
       consent: "Tick the box to agree to get the launch email.",
@@ -26,6 +16,16 @@
       doneText: "If the address is valid, a confirmation email is on its way. "
         + "Click its link to finish signing up. Nothing after a few minutes? "
         + "Have a look in your spam folder."
+    },
+    uk: {
+      email: "Введіть дійсну електронну адресу, наприклад you@example.com.",
+      consent: "Позначте прапорець, щоб погодитися отримати лист про випуск.",
+      sending: "Надсилання…",
+      network: "Не вдалося зв'язатися із сервером. Перевірте з'єднання та спробуйте ще раз.",
+      doneTitle: "Перевірте свою пошту",
+      doneText: "Якщо адреса правильна, лист із підтвердженням уже в дорозі. "
+        + "Натисніть посилання в ньому, щоб завершити підписку. Нічого немає за кілька "
+        + "хвилин? Перевірте папку зі спамом."
     }
   }[lang];
 
@@ -109,7 +109,8 @@
 
       var body = {
         email: value,
-        lang: lang,
+        // the emails exist in English and French only
+        lang: "en",
         consent: true,
         website: form.elements.website.value
       };
@@ -244,9 +245,9 @@
   "use strict";
   var cells = document.querySelectorAll("[data-stat]");
   if (!cells.length || !window.fetch) return;
-  var fr = document.documentElement.lang.indexOf("fr") === 0;
+  var locale = document.documentElement.lang === "uk" ? "uk-UA" : "en-US";
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var num = new Intl.NumberFormat(fr ? "fr-CA" : "en-US");
+  var num = new Intl.NumberFormat(locale);
   var shown = {};
   cells.forEach(function (el) {
     var k = el.getAttribute("data-stat");
@@ -280,7 +281,7 @@
     cells.forEach(function (el) {
       var k = el.getAttribute("data-stat");
       if (k === "date") {
-        el.textContent = new Date(s.date + "T12:00:00Z").toLocaleDateString(fr ? "fr-CA" : "en-US",
+        el.textContent = new Date(s.date + "T12:00:00Z").toLocaleDateString(locale,
           { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
         return;
       }

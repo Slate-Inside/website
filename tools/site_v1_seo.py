@@ -1,5 +1,6 @@
 """What a search engine reads on the V1 site: the sitemap (every page in both
-languages, with its hreflang pair), robots.txt, the IndexNow key file and the
+languages, English and Ukrainian, or English and French for the legal
+documents, with its hreflang pair), robots.txt, the IndexNow key file and the
 schema.org data of each page. Every address is on https://www.slateinside.com
 (build_pages.URL); the bare name redirects to it at the server.
 
@@ -7,13 +8,19 @@ A data block, not a script: the CSP does not apply to it and nothing runs."""
 
 import json
 
+import site_uk
 import site_v1_download as download
 import site_v1_text as V
 
 
 def pages():
-    """(key, fr path, en path) of every page, the home page first."""
-    return [(k, p["path"]["fr"], p["path"]["en"]) for k, p in V.PAGES.items()]
+    """(key, language, other path, en path) of every page, the home page first."""
+    rows = []
+    for k, p in V.PAGES.items():
+        en = p["path"]["en"]
+        rows.append((k, "fr", p["path"]["fr"], en) if en in site_uk.LEGAL
+                    else (k, "uk", site_uk.to_uk(en), en))
+    return rows
 
 
 def lastmod(site):
@@ -25,14 +32,14 @@ def lastmod(site):
 def sitemap(site):
     url, day = site.b.URL, lastmod(site)
     rows = []
-    for key, fr, en in pages():
-        for here in (fr, en):
+    for key, lang, other, en in pages():
+        for here in (en, other):
             rows.append(f"""<url>
 <loc>{url}{here}</loc>
 <lastmod>{day}</lastmod>
-<xhtml:link rel="alternate" hreflang="fr" href="{url}{fr}"/>
 <xhtml:link rel="alternate" hreflang="en" href="{url}{en}"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="{url}{fr}"/>
+<xhtml:link rel="alternate" hreflang="{lang}" href="{url}{other}"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="{url}{en}"/>
 </url>""")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'

@@ -180,7 +180,7 @@ def v1_sections(html_text):
 
 def v1_site_chunks():
     chunks = []
-    for lang in ("fr", "en"):
+    for lang in ("en",):  # site/ has these pages in English and Ukrainian, not in French
         for key in V1_PAGES:
             name = V1_IDS.get(key, key)
             path = v1_path(key, lang)
@@ -293,7 +293,7 @@ def download_path(lang):
 
 def source_files():
     if build_pages.V1_LIVE:
-        files = [os.path.join(SITE, v1_file(k, lang)) for lang in ("fr", "en") for k in V1_PAGES]
+        files = [os.path.join(SITE, v1_file(k, lang)) for lang in ("en",) for k in V1_PAGES]
     else:
         files = [os.path.join(SITE, p[k]) for p in PAGES.values() for k in ("file", "dl_file")]
     for lang in ("fr", "en"):
